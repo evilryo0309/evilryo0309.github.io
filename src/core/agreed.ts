@@ -7,6 +7,7 @@ export const AGREED: readonly string[] = [
   'iae',
   'ledgerly',
   'kinder-track',
+  'ai-coding-crash-course',
   'ian-ags',
   'Linux scheduler',
   'ostep-homework',
