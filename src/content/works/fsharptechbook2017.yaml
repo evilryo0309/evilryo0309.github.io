@@ -2,31 +2,31 @@ name: FSharpTechBook2017
 date: 2020-10-30
 visibility: public
 repo: https://github.com/evilryo0309/FSharpTechBook2017
-stack: ["F#", .NET Core]
+stack: ["F#", .NET 10]
 zh: 跟著一本 2017 年的 F# 書做的練習，內容是第 2 章的八個主控台範例。
 en: Eight console examples from chapter 2 of a 2017 F# book.
 credit: { zh: 範例出自一本 2017 年的 Visual F# 書。, en: The examples come from a 2017 book on Visual F#. }
 built:
   - { zh: 一個方案、八個專案，每個專案只有一支 Program.fs。, en: "One solution with eight projects, each a single Program.fs." }
+  - { zh: "每個範例印出的內容都在 [README](https://github.com/evilryo0309/FSharpTechBook2017#readme) 裡。最後一個用遞迴算費伯納西數列，印出「費伯納西數列第 10 項為 55」。", en: "[The README](https://github.com/evilryo0309/FSharpTechBook2017#readme) shows what each example prints. The last one computes Fibonacci numbers by recursion, and prints that the 10th is 55." }
+  - { zh: "2026 年從 .NET Core 3.1 移到 .NET 10。有一個範例用舊的運算子串接字串，新的 SDK 當成錯誤，所以改用加號。", en: "Moved from .NET Core 3.1 to .NET 10 in 2026. One example joined strings with an old operator, which the new SDK treats as an error, so it now uses a plus sign." }
 learned:
   - { zh: 函數宣告、mutable 變數、Tuple、參照儲存格、字串處理、呼叫 .NET 類別庫和遞迴。, en: "Functions, mutable values, tuples, reference cells, strings, calling .NET libraries, and recursion." }
 code:
-  file: CH02_FSharpSamples08_01/Program.fs
+  file: check-readme.fsx
   lang: fsharp
   text: |
-    let rec Fibonacci index : int32 = 
-        if index <= 2 then
-            // 當計算項數為第一與第二時，停止遞迴，傳回 1
-            1
+    let maskChangingLines project lines =
+        if project <> "CH02_FSharpSamples07_01" then
+            lines
         else
-            // 當計算項數不為第一與第二時，執行遞迴呼叫
-            Fibonacci (index - 2) + 
-            Fibonacci (index - 1)
-  note: { zh: 第八個範例：用遞迴算費伯納西數列。, en: "The eighth example: Fibonacci numbers by recursion." }
+            lines
+            |> List.map (fun line ->
+                let dated = Regex.Replace(line, @"^(今天|明天)是:\d{4}/\d{2}/\d{2}$", "$1是:<date>")
+                Regex.Replace(dated, @"^\d{2,3}$", "<random>"))
+  note: { zh: 這段不是書裡的範例。它在一支檢查腳本裡，腳本會執行八個範例，再和 README 比對。第七個範例會印出今天、明天和一個亂數，每次都不同，所以先遮掉再比。, en: "This is not from the book. It is part of a script that runs the eight examples and compares what they print with the README. The seventh prints today, tomorrow and a random number, which change on every run, so the script masks them first." }
 cover:
   tone: tint
   hue: 262
   scene: pipes
-  caption: { zh: 八個範例，用 F# 的管線運算子串起來。, en: "Eight examples, joined by F#'s pipe operator." }
-pending:
-  - { zh: 八個範例的執行結果, en: What the eight examples print }
+  caption: { zh: 八個範例，畫成八個 F# 的管線運算子。, en: "Eight examples, drawn as eight of F#'s pipe operator." }
