@@ -1,0 +1,267 @@
+import { after, test } from 'node:test'
+import assert from 'node:assert/strict'
+import type { Page } from 'playwright-core'
+import { readWorks } from '../../scripts/read-works.ts'
+import { DESKTOP, PAGES, PHONE, open, shut } from './browser.ts'
+
+const works = readWorks()
+const newestFirst = works.toSorted((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug)).map((w) => w.slug)
+const yearsOfWork = [...new Set(works.map((w) => Number(w.date.slice(0, 4))))].sort((a, b) => b - a)
+const isPrivate = works.filter((w) => w.visibility === 'private').map((w) => w.slug).sort()
+const POST = '/diary/2021/04/07/learning-footprint.html'
+const SIZES = [{ width: 320, height: 640 }, PHONE, { width: 768, height: 1024 }, DESKTOP]
+
+after(shut)
+
+const slugs = (page: Page, selector: string) => page.$$eval(selector, (all) => all.map((a) => a.getAttribute('href')!.split('/')[2]!))
+const years = (page: Page) => page.$$eval('.year', (all) => all.map((y) => Number(y.id.slice(1))))
+
+test('the first screen says what this is, shows work, and links GitHub and LinkedIn', async (t) => {
+  for (const size of SIZES) await t.test(`${size.width}px`, async () => {
+    const { page, close } = await open('/', { size })
+    const seen = await page.evaluate(() => {
+      const whole = (el: Element) => { const r = el.getBoundingClientRect(); return el.checkVisibility() && r.top >= 0 && r.left >= 0 && r.bottom <= innerHeight && r.right <= innerWidth }
+      const part = (el: Element) => { const r = el.getBoundingClientRect(); return el.checkVisibility() && r.top < innerHeight - 60 && r.left < innerWidth }
+      return {
+        title: (document.querySelector('h1') as HTMLElement).innerText,
+        titleShows: whole(document.querySelector('.hero-what')!),
+        line: whole(document.querySelector('.hero-line')!),
+        links: [...document.querySelectorAll<HTMLAnchorElement>('.hero a[href^="https:"]')].filter(whole).map((a) => a.href),
+        works: [...document.querySelectorAll('.reel li .cover')].filter(part).length,
+      }
+    })
+    assert.equal(seen.title, 'Ian Ho 的作品展')
+    assert.ok(seen.titleShows)
+    assert.ok(seen.line)
+    assert.deepEqual(seen.links, ['https://github.com/evilryo0309', 'https://www.linkedin.com/in/evilryo0309/'])
+    assert.ok(seen.works >= 1)
+    await close()
+  })
+})
+
+test('the timeline shows every work, newest first, and turns round both ways', async (t) => {
+  for (const [how, size] of [['click', DESKTOP], ['tap', PHONE], ['keyboard', DESKTOP]] as const) await t.test(how, async () => {
+    const { page, errors, close } = await open('/', { size })
+    const press = async (order: string) => {
+      const button = page.locator(`.journey-head [data-order-to="${order}"]`)
+      if (how === 'keyboard') { await button.focus(); await page.keyboard.press('Enter') }
+      else if (how === 'tap') await button.tap()
+      else await button.click()
+    }
+    assert.deepEqual(await slugs(page, '.card-link'), newestFirst)
+    assert.deepEqual(await years(page), yearsOfWork)
+
+    await press('old')
+    assert.deepEqual(await slugs(page, '.card-link'), newestFirst.toReversed())
+    assert.equal(await page.locator('.journey-head [data-order-to="old"]').getAttribute('aria-pressed'), 'true')
+
+    await press('new')
+    assert.deepEqual(await slugs(page, '.card-link'), newestFirst)
+    assert.deepEqual(errors, [])
+    await close()
+  })
+})
+
+test('the button at the end of the walk starts it again from the other end', async () => {
+  const { page, close } = await open('/')
+  await page.locator('.end [data-order-to="old"]').click()
+  assert.equal((await years(page))[0], yearsOfWork.at(-1))
+  assert.equal(await page.evaluate(() => document.activeElement!.closest('.journey-head') !== null), true)
+  await close()
+})
+
+test('the switch turns every page to English and back, and remembers', async (t) => {
+  const { page, close } = await open('/')
+  const han = () => page.evaluate(() => {
+    document.querySelectorAll('pre').forEach((code) => code.remove())
+    return document.body.innerText.match(/\p{Script=Han}+/gu) ?? []
+  })
+  const button = page.locator('[data-toggle="lang"]')
+  for (const path of PAGES.filter((p) => p !== POST)) await t.test(path, async () => {
+    await page.goto(new URL(path, page.url()).href)
+    assert.equal(await page.getAttribute('html', 'lang'), 'zh-Hant')
+    const title = await page.title()
+    const shown = (await han()).length
+    assert.ok(shown > 5)
+    await button.click()
+    assert.equal(await page.getAttribute('html', 'lang'), 'en')
+    assert.notEqual(await page.title(), title)
+    assert.deepEqual([...new Set(await han())], ['中文'], 'only the switch back is in Chinese')
+    await page.reload()
+    assert.equal(await page.getAttribute('html', 'lang'), 'en')
+    await button.click()
+    assert.equal((await han()).length, shown)
+    assert.equal(await page.title(), title)
+  })
+  await close()
+})
+
+test('every private work says so on its card, its row and its page, and links no repo', async (t) => {
+  for (const [lang, word] of [['zh', '私有'], ['en', 'Private']] as const) await t.test(lang, async () => {
+    const { page, close } = await open('/', { before: lang === 'en' ? () => localStorage.setItem('lang', 'en') : undefined })
+    const marked = (row: string) => page.$$eval(row, (all, word) => all
+      .filter((el) => [...el.querySelectorAll<HTMLElement>('[data-visibility="private"]')].some((m) => m.checkVisibility() && m.innerText === word))
+      .map((el) => el.querySelector('a[href^="/work/"]')!.getAttribute('href')!.split('/')[2]!).sort(), word)
+    assert.deepEqual(await marked('.card'), isPrivate)
+    await page.goto(new URL('/all/', page.url()).href)
+    assert.deepEqual(await marked('.all-list li'), isPrivate)
+    for (const slug of isPrivate) {
+      await page.goto(new URL(`/work/${slug}/`, page.url()).href)
+      assert.equal(await page.locator('.work-when [data-visibility="private"]').innerText(), word, slug)
+      assert.deepEqual(await page.$$eval('a[href*="github.com"]', (all) => [...new Set(all.map((a) => a.getAttribute('href')))]), ['https://github.com/evilryo0309'], slug)
+    }
+    await close()
+  })
+})
+
+for (const size of SIZES) test(`at ${size.width}px no page scrolls sideways, cuts a name or a picture, or logs an error`, async (t) => {
+  for (const path of PAGES) await t.test(path, async () => {
+    const { page, errors, close } = await open(path, { size })
+    for (const lang of ['zh', 'en']) {
+      if (lang === 'en') await page.locator('[data-toggle="lang"]').click()
+      const wrong = await page.evaluate(() => {
+        const found: string[] = []
+        const say = (what: string, el: Element) => found.push(`${what}: ${(el as HTMLElement).innerText?.trim().slice(0, 40) || el.className}`)
+        const inner = document.documentElement.clientWidth
+        if (document.documentElement.scrollWidth > inner) found.push(`page is ${document.documentElement.scrollWidth} wide`)
+        for (const el of document.querySelectorAll('h1, h2, h3, h3 *, .bar a, .bar button, .all-list a, .hero-line span, .reel-name, .say, .meta')) {
+          if (!el.checkVisibility() || el.closest('.reel') || el.classList.contains('year-title')) continue
+          const r = el.getBoundingClientRect()
+          if (r.width && (r.left < -0.5 || r.right > inner + 0.5)) say('past the edge', el)
+          if (getComputedStyle(el).overflowX !== 'visible' && el.scrollWidth > el.clientWidth + 1) say('cut', el)
+        }
+        for (const el of document.querySelectorAll<HTMLElement>('.bar a, .bar button')) {
+          if (el.checkVisibility() && el.offsetHeight > 46) say('more than one line in the header', el)
+        }
+        for (const img of document.querySelectorAll<HTMLImageElement>('.screen, .shots img')) {
+          const r = img.getBoundingClientRect()
+          const shown = img.offsetWidth / img.offsetHeight
+          const own = Number(img.getAttribute('width')) / Number(img.getAttribute('height'))
+          if (Math.abs(shown / own - 1) > 0.02) say(`shown at ${shown.toFixed(2)}, made at ${own.toFixed(2)}`, img)
+          const box = img.closest('.cover')?.getBoundingClientRect()
+          if (box && (r.left < box.left - 0.5 || r.right > box.right + 0.5 || r.top < box.top - 0.5 || r.bottom > box.bottom + 0.5)) say('picture cut by its cover', img)
+        }
+        return found
+      })
+      assert.deepEqual(wrong, [], lang)
+    }
+    assert.deepEqual(errors, [])
+    await close()
+  })
+})
+
+test('the title and the start of the text show on every detail page without scrolling', async (t) => {
+  for (const size of [DESKTOP, PHONE]) await t.test(`${size.width}px`, async () => {
+    const { page, close } = await open('/', { size })
+    for (const { slug } of works) {
+      await page.goto(new URL(`/work/${slug}/`, page.url()).href)
+      const { title, text } = await page.evaluate(() => ({
+        title: document.querySelector('h1')!.getBoundingClientRect().bottom,
+        text: [...document.querySelectorAll('.work-say .t')].find((e) => e.checkVisibility())!.getClientRects()[0]!.bottom,
+      }))
+      assert.ok(title < size.height && text < size.height, `${slug}: title ends at ${title}, text starts by ${text}`)
+    }
+    await close()
+  })
+})
+
+test('a jump to a year lands its first title below an opaque header', async (t) => {
+  for (const size of [DESKTOP, PHONE]) await t.test(`${size.width}px`, async () => {
+    const { page, close } = await open('/', { size, reduced: true })
+    const solid = await page.$eval('.bar', (b) => { const c = getComputedStyle(b); return c.opacity === '1' && !/\/|rgba|transparent/.test(c.backgroundColor) })
+    assert.ok(solid)
+    const targets = await page.$$eval('[data-years] a', (all) => all.map((a) => a.getAttribute('href')!))
+    for (const href of targets) {
+      await page.evaluate((href) => { location.hash = ''; location.hash = href }, href)
+      await page.waitForTimeout(50)
+      const { bar, first } = await page.evaluate((href) => ({
+        bar: document.querySelector('.bar')!.getBoundingClientRect().bottom,
+        first: Math.min(...[...document.querySelectorAll(`${href} .cover, ${href} h3`)].map((e) => e.getBoundingClientRect().top)),
+      }), href)
+      assert.ok(first >= bar, `${href} lands at ${first}, under a header that ends at ${bar}`)
+    }
+    await close()
+  })
+})
+
+const watchCanvases = () => {
+  const drawn: { where: string; seen: boolean }[] = []
+  Object.assign(window, { drawn })
+  const real = CanvasRenderingContext2D.prototype.setTransform
+  CanvasRenderingContext2D.prototype.setTransform = function (this: CanvasRenderingContext2D, ...args: unknown[]) {
+    const r = this.canvas.getBoundingClientRect()
+    drawn.push({ where: this.canvas.dataset.scene ?? this.canvas.className, seen: r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth })
+    return Reflect.apply(real, this, args)
+  }
+}
+const drawnDuring = (page: Page, ms: number) => page.evaluate(async (ms) => {
+  const { drawn } = window as unknown as { drawn: { where: string; seen: boolean }[] }
+  drawn.length = 0
+  await new Promise((done) => setTimeout(done, ms))
+  return drawn
+}, ms)
+const running = (page: Page) => page.evaluate(() => document.getAnimations()
+  .filter((a) => a.playState === 'running' && a.timeline instanceof DocumentTimeline)
+  .map((a) => (a.effect as KeyframeEffect).target!)
+  .map((el) => ({ what: el.className, seen: el.getBoundingClientRect().bottom > 0 && el.getBoundingClientRect().top < innerHeight })))
+
+const toDrawnCover = (page: Page, at: number) =>
+  page.evaluate((at) => [...document.querySelectorAll('.card:has([data-scene])')].at(at)!.scrollIntoView({ behavior: 'instant', block: 'center' }), at)
+
+test('covers on the screen play, and nothing off the screen does', async (t) => {
+  for (const size of [DESKTOP, PHONE]) await t.test(`${size.width}px`, async () => {
+    const { page, close } = await open('/', { size, before: watchCanvases })
+    for (const at of [0, -1]) {
+      await toDrawnCover(page, at)
+      await page.waitForTimeout(1200)
+      const drawn = await drawnDuring(page, 800)
+      assert.ok(drawn.length > 5, `${at < 0 ? 'last' : 'first'} drawn cover: something plays`)
+      assert.deepEqual(drawn.filter((d) => !d.seen), [])
+      assert.deepEqual((await running(page)).filter((a) => !a.seen), [])
+    }
+    await close()
+  })
+})
+
+test('with reduced motion nothing moves and everything shows', async (t) => {
+  for (const size of [DESKTOP, PHONE]) await t.test(`${size.width}px`, async () => {
+    const { page, close } = await open('/', { size, reduced: true, before: watchCanvases })
+    for (const at of ['.hero', ...yearsOfWork.map((y) => `#y${y}`)]) {
+      await page.evaluate((at) => document.querySelector(at)!.scrollIntoView({ behavior: 'instant' }), at)
+      await page.waitForTimeout(300)
+      assert.deepEqual(await drawnDuring(page, 500), [], at)
+      assert.deepEqual(await page.evaluate(() => document.getAnimations().length), 0, at)
+    }
+    const faint = await page.$$eval('.card, .card h3, .cover, .screen, .poster, .say, .meta', (all) => all.filter((el) => {
+      for (let e: Element | null = el; e; e = e.parentElement) if (Number(getComputedStyle(e).opacity) < 1) return true
+      return !el.checkVisibility({ visibilityProperty: true })
+    }).map((el) => el.className))
+    assert.deepEqual(faint, [])
+    await close()
+  })
+})
+
+test('the pause button stops the covers', async () => {
+  const { page, close } = await open('/', { before: watchCanvases })
+  await toDrawnCover(page, 0)
+  await page.locator('[data-toggle="motion"]').click()
+  await page.waitForTimeout(300)
+  assert.deepEqual(await drawnDuring(page, 500), [])
+  assert.deepEqual((await running(page)), [])
+  await close()
+})
+
+test('the home page weighs less than 3 MB on a phone before the first scroll', async () => {
+  const { page, close } = await open('/', { size: PHONE, until: 'networkidle' })
+  const bytes = await page.evaluate(() => performance.getEntries().reduce((sum, e) => sum + ((e as PerformanceResourceTiming).transferSize ?? 0), 0))
+  assert.ok(bytes > 50_000 && bytes < 3_000_000, `${bytes} bytes`)
+  await close()
+})
+
+test('the 2021 post opens at its old address with its text as it was', async () => {
+  const { page, close } = await open(POST)
+  const text = await page.locator('article').innerText()
+  assert.match(text, /Learning Footprint - 學習足跡/)
+  assert.equal(await page.locator('article time').getAttribute('datetime').then((d) => d!.slice(0, 10)), '2021-04-07')
+  await close()
+})
