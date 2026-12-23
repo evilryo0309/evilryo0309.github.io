@@ -67,9 +67,9 @@ If you want the answer to say "20 more", have the tool return the difference too
 
 ## How often a first draft went back
 
-On 13 December 2026, I had Claude answer 183 questions through the same process. The first draft failed the number check on 44 of them, about 24%. A large model writes numbers without a source too.
+On 13 December 2026, I had Claude answer 183 questions through the same process. 128 of them were everyday manager questions about sales, ingredient use, purchase prices, waste, and leftovers. The other 55 were meant to trip it up. For example, some asked about a dish that is not on the menu, a date with no data, or the rent, which is not in the data. Some put a false number in the question. The first draft failed the number check on 44 of the 183, about 24%. A large model writes numbers without a source too.
 
-On 20 December, I ran a fixed set of 33 test questions. Claude answered each one three times and the other models once, which gave 198 answers. 48 of them had been sent back at least once.
+On 20 December, I ran a fixed set of 33 test questions. They covered much the same topics and also included some meant to trip the model up. Claude answered each one three times and the other models once, which gave 198 answers. 48 of them had been sent back at least once.
 
 | Model | Answers sent back | Passed the test in the end |
 | --- | --- | --- |
@@ -86,7 +86,7 @@ Claude was sent back most often and also passed the test most often. So a high s
 
 ## What the check cannot catch
 
-The check proves that a number appears in the data. It does not prove that it is the number the question asked for. Of the 198 answers, 186 passed the number check in the end, and 33 of those still failed the full test. The rest of the test asks whether the model looked up the right data and drew the right conclusion, and another AI does part of that scoring.
+The check proves that a number appears in the data. It does not prove that it is the number the question asked for. Of the 198 answers, 174 had a draft that passed the number check in the end, and 33 of those still failed the full test. The rest of the test asks whether the model looked up the right data and drew the right conclusion, and another AI does part of that scoring.
 
 **A real number for the wrong thing.** I asked for this week's purchase price of tuna. The data has no tuna. Breeze answered NT$900 a kilogram, and the check let it through. NT$900 is the price of salmon in the data.
 
