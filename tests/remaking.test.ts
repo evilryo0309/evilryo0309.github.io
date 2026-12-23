@@ -18,3 +18,20 @@ test('the two works from 2014 are the oldest on the wall', () => {
 test('a work being remade shows no picture as if it were the original', () => {
   for (const w of works.filter((w) => w.remaking)) assert.equal(w.images, undefined, w.name)
 })
+
+test('each work from 2014 says what kind of game it was, in both languages', () => {
+  const said = (name: string) => { const w = works.find((w) => w.name === name)!; return [w.zh, w.en] as const }
+  const [screwZh, screwEn] = said('ScrewMan')
+  assert.match(screwZh, /橫向捲軸.*螺絲.*金幣.*障礙/)
+  assert.match(screwEn, /side-scrolling endless runner.*screw.*coins.*obstacles/)
+  const [zombieZh, zombieEn] = said('ZombieR')
+  assert.match(zombieZh, /3D.*殭屍.*生存恐怖遊戲.*槍/)
+  assert.match(zombieEn, /3D.*zombie.*survival-horror games.*gun/)
+})
+
+test('each work from 2014 still says its old files are being looked for and what happens if they stay lost', () => {
+  for (const w of works.filter((w) => w.date === '2014')) {
+    assert.match(w.zh, /舊檔案.*找.*重做/, w.name)
+    assert.match(w.en, /old files.*build it again/, w.name)
+  }
+})
