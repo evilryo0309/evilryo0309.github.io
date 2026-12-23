@@ -6,9 +6,12 @@ repo: https://github.com/evilryo0309/maven-project
 stack: [Java, Maven]
 zh: Jenkins 課程範例專案的 fork。我用它試 Maven 的 checkstyle 外掛設定，把違規從 5 個修到 0 個。
 en: A fork of a Jenkins course project, where I tried Maven's checkstyle settings and brought its violations from 5 down to 0.
-credit: { zh: 原始專案出自 Udemy 上的一門 Jenkins 課程。, en: The original project comes from a Jenkins course on Udemy. }
+credit:
+  zh: 原始專案是 [fallskygaoyan/maven-project](https://github.com/fallskygaoyan/maven-project)，出自 Udemy 上 Sunny 的 Jenkins 課程。
+  en: The original project is [fallskygaoyan/maven-project](https://github.com/fallskygaoyan/maven-project), from Sunny's Jenkins course on Udemy.
 built:
   - { zh: 試了幾個 checkstyle 外掛版本，照警告補上 Javadoc、final 和 package-info.java。, en: "Tried several versions of the checkstyle plugin, then added the Javadoc, the final keywords and the package-info.java it asked for." }
+  - { zh: "2019 年的修改都在[和原始專案的比較](https://github.com/fallskygaoyan/maven-project/compare/master...evilryo0309:maven-project:f36cfb9)裡。", en: "All of the 2019 changes are in [the comparison with the original](https://github.com/fallskygaoyan/maven-project/compare/master...evilryo0309:maven-project:f36cfb9)." }
 learned:
   - { zh: 修掉警告也會帶進新的警告：第一次修正清掉原本的 5 個，卻多了 4 個，又改了三次才歸零。, en: "Fixing warnings can add warnings. My first fix cleared the original 5 and brought in 4 new ones, and it took three more commits to reach zero." }
 code:
@@ -20,9 +23,7 @@ code:
        * @return 字符串
        */
       public final String person(final String someone) {
-        return String.format("Hello, %s!", someone);
-      }
-  note: { zh: 歸零之後的樣子。, en: "How it looked at zero." }
+  note: { zh: 這五行是我改的：補上 Javadoc，方法和參數加上 final。方法的內容是原始專案的，沒有動。, en: "The five lines I changed. I added the Javadoc and made the method and its parameter final. The method body is the original's." }
 cover:
   tone: paper
   hue: 28

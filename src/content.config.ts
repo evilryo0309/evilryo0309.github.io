@@ -13,7 +13,6 @@ const date = z.union([z.string(), z.number(), z.date()])
 const code = z.object({
   file: z.string(),
   lang: z.string(),
-  branch: z.string().optional(),
   text: z.string(),
   note: both,
 }).strict()
@@ -29,6 +28,7 @@ const works = defineCollection({
       remaking: z.boolean().default(false),
       highlight: z.boolean().default(false),
       repo: z.url().optional(),
+      branch: z.string().optional(),
       mentions: z.array(z.url()).default([]),
       site: z.url().optional(),
       demo: z.url().optional(),

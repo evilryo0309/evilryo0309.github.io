@@ -75,6 +75,12 @@ test('new files alone give new pages', async (t) => {
     assert.match(page, /href="\/cases\/launch\/"/)
   })
 
+  await t.test('a work kept on a side branch links to that branch, for its code and for its excerpt', () => {
+    const page = read('work/ostep-homework/index.html')
+    assert.match(page, />Code<[\s\S]{0,40}<a href="https:\/\/github\.com\/evilryo0309\/ostep-homework\/tree\/playground">/)
+    assert.match(page, /href="https:\/\/github\.com\/evilryo0309\/ostep-homework\/blob\/playground\/file-integrity\/hw\/check-xor\.c"/)
+  })
+
   await t.test('the old address and the Pages switch are still there', () => {
     assert.ok(existsSync(join(copy, 'dist/.nojekyll')))
     assert.ok(existsSync(join(copy, 'dist/diary/2021/04/07/learning-footprint.html')))

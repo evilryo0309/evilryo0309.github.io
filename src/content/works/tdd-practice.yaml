@@ -6,10 +6,14 @@ repo: https://github.com/evilryo0309/tdd-practice
 stack: ["C#", Unity, NUnit]
 zh: 在 Unity 裡練習測試驅動開發，用 34 個測試做出一條生命值愛心列。
 en: Test-driven development practice in Unity, building a heart health bar with 34 tests.
-credit: { zh: 跟著 Infallible Code 的「TDD in Unity」系列影片做的。, en: 'Made while following the "TDD in Unity" video series by Infallible Code.' }
+credit:
+  zh: 跟著 Infallible Code 的 [TDD in Unity](https://youtu.be/R1aO4Tmw3zA) 系列影片做的。大部分程式碼和[系列的原始碼](https://github.com/charlieamat/tdd-in-unity)相同。
+  en: Made while following the [TDD in Unity](https://youtu.be/R1aO4Tmw3zA) video series by Infallible Code. Most of the code is the same as [the series' source](https://github.com/charlieamat/tdd-in-unity).
 built:
   - { zh: 一條用愛心表示的血條，血量以四分之一顆愛心為單位。, en: "A health bar made of hearts, counted in quarters of a heart." }
   - { zh: 34 個通過的 NUnit 測試，分成玩家、單顆愛心和整排愛心三組。, en: "34 passing NUnit tests, in three groups: the player, one heart, and the row of hearts." }
+  - { zh: 系列的原始碼有 31 個測試。這裡多了 3 個，測整排愛心怎麼扣血。, en: "The series' source has 31 tests. This one has 3 more, for how the row of hearts takes damage." }
+  - { zh: 不裝 Unity 也能跑測試。`dotnet test` 用一個小替身代替 Unity，GitHub Actions 也這樣跑。, en: "The tests run without Unity. `dotnet test` uses a small stand-in for it, and so does GitHub Actions." }
 learned:
   - { zh: 把遊戲邏輯從 MonoBehaviour 抽出來，不用進遊戲就能測試。, en: "Moving game logic out of MonoBehaviour, so it can be tested without running the game." }
   - { zh: 用 Test Data Builder 組測試資料，讓測試讀起來像一句話。, en: "Building test data with test data builders, so a test reads like a sentence." }
@@ -28,7 +32,7 @@ code:
 
         Assert.AreEqual(0.75f, Target.fillAmount);
     }
-  note: { zh: 扣兩格血：最後一顆只剩四分之一，剩下的傷害會往前一顆扣。, en: "Two quarters of damage: the last heart has only one quarter left, so the rest comes off the heart before it." }
+  note: { zh: 多出來的 3 個測試之一。扣兩格血時，最後一顆只剩四分之一，剩下的傷害會往前一顆扣。, en: "One of the 3 extra tests. It takes two quarters of damage. The last heart has only one quarter left, so the rest comes off the heart before it." }
 cover:
   tone: tint
   hue: 12
