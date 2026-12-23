@@ -46,6 +46,12 @@ const absolute = (path: string) => new URL(path, Astro.site).href
           viewTransition.ready.catch(() => {})
           viewTransition.skipTransition()
         })
+        // A game page has no @view-transition rule, so Chrome rejects the page turn there, and Unity's loader takes that as its own failure.
+        addEventListener('pageswap', ({ viewTransition, activation }) => {
+          if (!viewTransition || !activation?.entry.url || !new URL(activation.entry.url).pathname.startsWith('/demos/')) return
+          viewTransition.ready.catch(() => {})
+          viewTransition.skipTransition()
+        })
       })()
     </script>
     <noscript><style is:inline>.switches, .order, .again { display: none !important }</style></noscript>
