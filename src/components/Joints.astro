@@ -1,0 +1,6 @@
+---
+import { joints } from '../core/fit.ts'
+interface Props { text: string }
+const { text } = Astro.props
+---
+{joints(text).map((part, i) => <>{i > 0 && <wbr />}{part}</>)}

@@ -26,6 +26,7 @@ en: One line saying what it is.
 | --- | --- |
 | `site`、`demo` | 上線的網站、可以玩的 demo |
 | `built`、`learned` | 做了什麼、學到什麼 |
+| `gallery` | 連到另一頁畫廊的連結，和放在連結上面的幾張圖 |
 | `code` | 一段真的程式碼，和它的說明 |
 | `images` | 畫面截圖，放在 `src/assets/shots/`，只用示範資料 |
 | `cover` | 封面的底色、色相和動畫（`src/core/scenes/`） |
@@ -46,6 +47,19 @@ date: 2027-02-14
 ```
 
 文章在 `/articles/<資料夾>/`，案例在 `/cases/<資料夾>/`，作品頁會自己連過去。
+
+## Shader 畫廊
+
+`/shaders/` 每個 shader 一格。說明寫在 `src/content/shaders.yaml`，畫面在 `src/assets/shaders/`，檔名和 shader repo 的 `Assets/` 一樣。`npm test` 會擋下少一格、多一格或少一張圖的情況。
+
+畫面是 Unity 拍的，不是手動截圖。重拍要有 Unity 6.7 和它的 WebGL 模組、Chrome 和 ffmpeg：
+
+```
+node scripts/shaders/shoot.ts <shader repo 的資料夾>             # 全部重拍
+node scripts/shaders/shoot.ts <shader repo 的資料夾> CH8/Glass   # 只拍一個
+```
+
+它會把 repo 複製到暫存資料夾再 build，不會動到原本的專案。全部重拍時一定重新 build，只拍一個時用上次的 build，所以改過 shader 要全部重拍。鏡頭、轉動和影片長度在 `scripts/shaders/shots.ts`。shader repo 多了或少了檔案時，它會停下來說是哪一個。
 
 ## build 會擋下來的事
 

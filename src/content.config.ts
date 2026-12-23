@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content'
-import { glob } from 'astro/loaders'
+import { file, glob } from 'astro/loaders'
 import { z } from 'astro/zod'
 import { entryProblems, type Entry } from './core/entry.ts'
 import { PENDING } from './core/pending.ts'
@@ -36,6 +36,7 @@ const works = defineCollection({
       credit: both.optional(),
       built: z.array(both).default([]),
       learned: z.array(both).default([]),
+      gallery: both.extend({ href: z.string().startsWith('/'), images: z.array(image()).min(1) }).optional(),
       code: z.union([code, z.object({ none: both }).strict()]).optional(),
       pending: z.array(z.union([z.enum(PENDING), both])).default([]),
       cover: z.object({
@@ -61,4 +62,9 @@ const writing = defineCollection({
   }).strict(),
 })
 
-export const collections = { works, writing }
+const shaders = defineCollection({
+  loader: file('./src/content/shaders.yaml'),
+  schema: both.extend({ id: z.string(), shaders: z.array(both.extend({ name: z.string() })) }),
+})
+
+export const collections = { works, writing, shaders }

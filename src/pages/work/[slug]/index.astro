@@ -52,6 +52,13 @@ const caption = w.images.length === 1 ? w.images[0] : w.images.length ? undefine
       </figure>
     </div>
 
+    {w.gallery && (
+      <a class="to-gallery" href={w.gallery.href}>
+        <span class="to-gallery-strip">{w.gallery.images.map((img) => <Picture src={img} formats={['avif']} fallbackFormat="webp" widths={[360]} alt="" loading="lazy" />)}</span>
+        <T zh={w.gallery.zh} en={w.gallery.en} />
+      </a>
+    )}
+
     {(w.built.length > 0 || w.learned.length > 0) && (
       <div class="work-notes">
         {w.built.length > 0 && <section><h2><T zh="做了什麼" en="What I made" /></h2><ul>{w.built.map((b) => <li><T {...b} /></li>)}</ul></section>}

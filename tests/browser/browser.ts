@@ -10,7 +10,7 @@ export const PAGES = readdirSync(dist, { recursive: true, encoding: 'utf8' })
   .map((file) => `/${file.split(sep).join('/').replace(/index\.html$/, '')}`)
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml',
-  '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2',
+  '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2', '.mp4': 'video/mp4',
 }
 
 const servers = [{}, { 'cache-control': 'max-age=600' }].map((caching) => createServer((request, response) => {
