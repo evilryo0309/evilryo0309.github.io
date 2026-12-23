@@ -2,7 +2,7 @@ import { after, test } from 'node:test'
 import assert from 'node:assert/strict'
 import type { Page } from 'playwright-core'
 import { readWorks } from '../../scripts/read-works.ts'
-import { DESKTOP, PAGES, PHONE, open, origin, shut } from './browser.ts'
+import { DESKTOP, PAGES, PHONE, cachedOrigin, open, origin, shut } from './browser.ts'
 
 const works = readWorks()
 const newestFirst = works.toSorted((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug)).map((w) => w.slug)
@@ -176,31 +176,78 @@ for (const size of SIZES) test(`at ${size.width}px no page scrolls sideways, cut
   })
 })
 
-/** The first frame, and so the reveal, can come after the load event. */
+/** Says whether the page came in with its animation. The first frame, and so the reveal, can come after the load event. */
 const watchTurn = () => {
-  const turned = new Promise<boolean>((done) => addEventListener('pagereveal', (e) => {
+  const turned = () => new Promise<boolean>((done) => addEventListener('pagereveal', (e) => {
     const { viewTransition } = e as Event & { viewTransition: { finished: Promise<void> } | null }
-    done(viewTransition ? viewTransition.finished.then(() => true) : false)
-  }))
-  Object.assign(window, { turned })
+    let moved = false
+    let over = !viewTransition
+    viewTransition?.finished.then(() => { over = true })
+    const look = () => {
+      moved ||= document.getAnimations().some((a) => (a.effect as KeyframeEffect).pseudoElement?.startsWith('::view-transition'))
+      if (over) done(moved)
+      else requestAnimationFrame(look)
+    }
+    look()
+  }, { once: true }))
+  Object.assign(window, { turned: turned() })
+  addEventListener('pageshow', (e) => { if (e.persisted) Object.assign(window, { turned: turned() }) })
+}
+const turnedWithMotion = (page: Page) => page.evaluate(() => (window as unknown as { turned: Promise<boolean> }).turned)
+
+const WALK = ['.card-link[href="/work/ledgerly/"]', '.beside a', '.bar .name', '.reel a', '.bar a[href="/all/"]', '.all-list a[href="/work/iae/"]', '.beside a']
+async function followLinks(page: Page, size: typeof PHONE) {
+  const moved: string[] = []
+  const still: string[] = []
+  for (const link of WALK) {
+    const target = page.locator(link).first()
+    const path = await target.getAttribute('href')
+    await (size === PHONE ? target.tap() : target.click())
+    await page.waitForURL(new URL(path!, page.url()).href)
+    ;(await turnedWithMotion(page) ? moved : still).push(`${link} to ${path}`)
+  }
+  return { moved, still }
 }
 
-test('every link followed turns the page with its animation and logs no error, with nothing cached', async (t) => {
-  const walk = ['.card-link[href="/work/ledgerly/"]', '.beside a', '.bar .name', '.reel a', '.bar a[href="/all/"]', '.all-list a[href="/work/iae/"]', '.beside a']
-  for (const size of [DESKTOP, PHONE]) await t.test(`${size.width}px`, async () => {
-    const { page, errors, close } = await open('/', { size, before: watchTurn })
-    const still: string[] = []
-    for (const link of walk) {
-      const target = page.locator(link).first()
-      const path = await target.getAttribute('href')
-      await (size === PHONE ? target.tap() : target.click())
-      await page.waitForURL(origin + path)
-      if (!await page.evaluate(() => (window as unknown as { turned: Promise<boolean> }).turned)) still.push(`${link} to ${path}`)
-    }
-    assert.deepEqual(errors, [])
-    assert.deepEqual(still, [])
-    await close()
+for (const [how, from] of [['nothing cached', origin], ['files cached', cachedOrigin]] as const) {
+  test(`every link followed turns the page with its animation and logs no error, with ${how}`, async (t) => {
+    for (const size of [DESKTOP, PHONE]) await t.test(`${size.width}px`, async () => {
+      const { page, errors, close } = await open('/', { size, from, before: watchTurn })
+      assert.deepEqual((await followLinks(page, size)).still, [])
+      assert.deepEqual(errors, [])
+      await close()
+    })
   })
+
+  test(`with motion paused, a link followed turns the page at once and logs no error, with ${how}`, async (t) => {
+    for (const size of [DESKTOP, PHONE]) await t.test(`${size.width}px`, async () => {
+      const { page, errors, close } = await open('/', { size, from, before: watchTurn })
+      await page.locator('[data-toggle="motion"]').click()
+      const { moved } = await followLinks(page, size)
+      assert.deepEqual({ moved, errors }, { moved: [], errors: [] })
+      await close()
+    })
+  })
+}
+
+test('going back shows the page with the motion and language chosen since', async () => {
+  const { page, errors, close } = await open('/', { before: watchTurn })
+  const { origin: home } = new URL(page.url())
+  const now = () => page.evaluate(() => ({ motion: document.documentElement.dataset.motion, lang: document.documentElement.lang, title: document.title }))
+  await page.locator('.bar a[href="/all/"]').click()
+  await page.waitForURL(`${home}/all/`)
+  await turnedWithMotion(page)
+  await page.locator('[data-toggle="motion"]').click()
+  await page.locator('[data-toggle="lang"]').click()
+  await page.evaluate(() => history.back())
+  await page.waitForURL(`${home}/`, { waitUntil: 'commit' })
+  assert.equal(await turnedWithMotion(page), false)
+  const { title, ...chosen } = await now()
+  assert.deepEqual(chosen, { motion: 'off', lang: 'en' })
+  assert.doesNotMatch(title, /作品/)
+  assert.deepEqual(await running(page), [])
+  assert.deepEqual(errors, [])
+  await close()
 })
 
 test('the title and the start of the text show on every detail page without scrolling', async (t) => {
