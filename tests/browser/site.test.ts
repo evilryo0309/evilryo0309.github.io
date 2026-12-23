@@ -382,7 +382,8 @@ test('the pictures in a cover float only while they are on the screen', async (t
         await justOff(cover, side)
         await page.waitForTimeout(300)
         const inside = await cover.evaluate((card) => [...card.querySelectorAll('.float')].map((el) => el.getBoundingClientRect()).filter((r) => r.bottom > 0 && r.top < innerHeight).map((r) => Math.round(Math.min(r.bottom, innerHeight - r.top))))
-        assert.deepEqual(inside, [], `${name}: the scroll left its pictures on the screen by this many px, not just ${side} it`)
+        const atEnd = await page.evaluate(() => scrollY + innerHeight >= document.documentElement.scrollHeight - 1)
+        if (!(side === 'above' && atEnd && cover === covers.at(-1))) assert.deepEqual(inside, [], `${name}: the scroll left its pictures on the screen by this many px, not just ${side} it`)
         assert.deepEqual((await running(page)).filter((a) => !a.seen), [], `${name}: its pictures are just ${side} the screen`)
       }
       await cover.evaluate((card) => card.scrollIntoView({ behavior: 'instant', block: 'center' }))
