@@ -22,6 +22,10 @@ test('no work links to this site by its full address, which opens nothing before
   assert.deepEqual(linked.map((w) => w.slug), [])
 })
 
+test('the scheduler experiment stands at the date Ian gave it', () => {
+  assert.equal(works.find((w) => w.slug === 'linux-scheduler')?.date, '2026-05-30')
+})
+
 test('no two works share a drawn cover', () => {
   const scenes = works.flatMap((w) => (w.cover as { scene?: string } | undefined)?.scene ?? [])
   assert.equal(new Set(scenes).size, scenes.length)

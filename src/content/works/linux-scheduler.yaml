@@ -1,5 +1,5 @@
 name: Linux scheduler
-date: 2026-03-07
+date: 2026-05-30
 visibility: private
 stack: [C, Linux kernel]
 zh: 一個關於作業系統排程的實驗：幾個一樣忙的行程搶同一顆 CPU，如果排程器偏心其中一個，它能快多少？在 Linux 6.8 上，它從 9.4 秒縮短到 3.0 秒，其他行程這段時間幾乎都在等。
