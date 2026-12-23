@@ -46,6 +46,10 @@ const absolute = (path: string) => new URL(path, Astro.site).href
           viewTransition.ready.catch(() => {})
           viewTransition.skipTransition()
         })
+        // A demo takes no part in the page turn. The turn then ends there as an error, and Unity's loader stops the game.
+        addEventListener('pageswap', ({ viewTransition, activation }) => {
+          if (viewTransition && new URL(activation.entry.url).pathname.startsWith('/demos/')) viewTransition.skipTransition()
+        })
       })()
     </script>
     <noscript><style is:inline>.switches, .order, .again { display: none !important }</style></noscript>
