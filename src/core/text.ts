@@ -1,5 +1,5 @@
 const CODE = /`([^`]+)`/g
-const LINK = /\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g
+const LINK = /\[([^\]]+)\]\((https:\/\/[^)\s]+|\/(?!\/)[^)\s]*)\)/g
 
 export const inline = (text: string): string => text
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')

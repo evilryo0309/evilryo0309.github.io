@@ -9,8 +9,20 @@ test('project text keeps its code marks and links, and nothing else becomes html
   assert.equal(inline('<b>&'), '&lt;b&gt;&amp;')
 })
 
+test('a link to a file of this site starts at its root, so it opens wherever the site is served', () => {
+  assert.equal(inline('[這段 GIF](/clips/a.gif)是示範'), '<a href="/clips/a.gif">這段 GIF</a>是示範')
+  assert.equal(inline('[all](/)'), '<a href="/">all</a>')
+})
+
+test('a link that names another host without https stays text', () => {
+  assert.equal(inline('[x](//a.b/c)'), '[x](//a.b/c)')
+  assert.equal(inline('[x](http://a.b/)'), '[x](http://a.b/)')
+  assert.equal(inline('[x](javascript:alert(1))'), '[x](javascript:alert(1))')
+})
+
 test('where no markup fits, the text stays and its marks go', () => {
   assert.equal(plain('在 `playground` 分支，[網站](https://a.b/)還開著'), '在 playground 分支，網站還開著')
+  assert.equal(plain('[這段 GIF](/clips/a.gif)是示範'), '這段 GIF是示範')
 })
 
 test('the disc never sweeps faster than its limit, so quick scrolling cannot make it flash', () => {

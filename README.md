@@ -36,6 +36,8 @@ en: One line saying what it is.
 | `mentions` | 文字裡連到的其他 repo。只有 public 的作品能寫 |
 | `highlight`、`remaking` | 放進首頁的精選、標成「重製中」 |
 
+`zh`、`en` 和其他文字欄位可以寫 `[字](網址)` 的連結。連到這個網站自己的檔案時從 `/` 寫起，例如 `[GIF](/clips/paper-boat.gif)`，檔案放在 `public/clips/`。不要寫完整的網址，那樣在上線前和本機預覽時打不開，`npm test` 會擋下來。
+
 ## 加一篇文章或案例頁
 
 在 `src/content/writing/` 開一個資料夾，放 `zh.md` 和 `en.md`。兩個檔都要有 `title` 和 `summary`，`zh.md` 還要有這三行：
