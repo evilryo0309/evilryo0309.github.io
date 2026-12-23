@@ -3,6 +3,7 @@ date: 2026-12-23
 dateNote: { zh: 重做完成的日期。原作是 2018 年, en: the date of the remake. The original is from 2018 }
 visibility: public
 repo: https://github.com/evilryo0309/block-breaker
+demo: /demos/block-breaker/
 stack: [Unity, "C#", WebGL]
 zh: 2018 年上 Unity 課時做的打磚塊，2026 年重做成瀏覽器遊戲。磚塊繞著中間的轉盤排成一圈一圈，一共四關，球在碰到擋板之前連續打掉越多塊，分數越高。[這段 9 秒的 GIF](/clips/block-breaker.gif) 是第一關。
 en: A brick-breaking game from a Unity course in 2018, remade in 2026 as a browser game. The bricks are rings around a dial, through four levels, and each brick you break before the ball meets the paddle again is worth more. [This 9-second GIF](/clips/block-breaker.gif) is level one.
@@ -32,4 +33,3 @@ images:
   - file: ../../assets/shots/block-breaker.png
     zh: 第四關「鐘擺」，在電腦瀏覽器裡的樣子。外圈那塊有刻度的磚塊打不掉，會像鐘擺一樣來回擺。
     en: "Level four in a computer's browser. The brick with tick marks on the outer edge cannot be broken, and swings like a pendulum."
-pending: [demo]

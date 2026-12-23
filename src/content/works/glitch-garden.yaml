@@ -3,6 +3,7 @@ date: 2026-12-23
 dateNote: { zh: 做完的日期。2018 年開始，當時只做到選單, en: the date it was finished. It began in 2018 and stopped at its menus }
 visibility: public
 repo: https://github.com/evilryo0309/glitch-garden
+demo: /demos/glitch-garden/
 stack: [Unity, "C#", WebGL]
 zh: 2018 年上 Unity 課時開的塔防遊戲，當時只做到選單，2026 年才做完，在瀏覽器裡玩。錢就是時間，每秒賺一分鐘。用賺來的時間種植物，擋住故障，守住家裡的三盞燈，一共四關。[這段 11 秒的 GIF](/clips/glitch-garden.gif) 是第三關。
 en: A lane defence game begun in a Unity course in 2018. It stopped at its menus, and was finished in 2026 as a browser game. Time is the money, and you earn a minute every second. You spend the minutes on plants that hold off the glitches and guard the three lights at home, through four levels. [This 11-second GIF](/clips/glitch-garden.gif) is level three.
@@ -32,4 +33,3 @@ images:
   - file: ../../assets/shots/glitch-garden.png
     zh: 第四關「整點」，在電腦瀏覽器裡的樣子。左邊的大數字是現在能花的分鐘，最上面那條路的石頭快被大塊咬破了。
     en: "Level four in a computer's browser. The large number is the minutes left to spend. In the top lane, a big glitch has almost bitten through a stone."
-pending: [demo]
