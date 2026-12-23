@@ -311,6 +311,30 @@ test('the home page weighs less than 3 MB on a phone before the first scroll', a
   await close()
 })
 
+test('a chart tells its lines apart without colour and names a log axis', async (t) => {
+  const read = (page: Page) => page.$$eval('.chart', (charts) => charts.filter((chart) => chart.checkVisibility()).map((chart) => {
+    const dashes = (line: string) => [...new Set([...chart.querySelectorAll(`g.${line} path:not([class])`)].map((path) => getComputedStyle(path).strokeDasharray))].join()
+    const keys = [...chart.querySelectorAll('.chart-key span')]
+    const ticks = [...chart.querySelector('.chart-x')!.querySelectorAll('span')].map((tick) => ({ at: parseFloat(tick.style.left) / 100, value: Number(tick.textContent!.replace(',', '')) }))
+    const first = ticks[0]!.value, span = ticks.at(-1)!.value - first
+    return {
+      lines: keys.map((key) => dashes(key.className)),
+      keys: keys.map((key) => getComputedStyle(key, '::before').backgroundImage !== 'none'),
+      even: ticks.every((tick) => Math.abs(tick.at - (tick.value - first) / span) < 0.02),
+      caption: chart.querySelector('figcaption')!.textContent!,
+    }
+  }))
+  for (const path of PAGES.filter((p) => p.startsWith('/articles/') || p.startsWith('/cases/'))) for (const [lang, log] of [['zh', /橫軸[^。]*對數刻度/], ['en', /Across:[^.]*log scale/]] as const) await t.test(`${path} ${lang}`, async () => {
+    const { page, close } = await open(path, { before: lang === 'en' ? () => localStorage.setItem('lang', 'en') : undefined })
+    for (const chart of await read(page)) {
+      assert.equal(new Set(chart.lines).size, chart.lines.length, `lines drawn alike: ${chart.lines.join(' | ')}`)
+      assert.deepEqual(chart.keys, chart.lines.map((dash) => dash !== 'none'), 'the key shows each line as it is drawn')
+      if (!chart.even) assert.match(chart.caption, log)
+    }
+    await close()
+  })
+})
+
 test('the 2021 post opens at its old address with its text as it was', async () => {
   const { page, close } = await open(POST)
   const text = await page.locator('article').innerText()
