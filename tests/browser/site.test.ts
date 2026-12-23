@@ -176,10 +176,14 @@ for (const size of SIZES) test(`at ${size.width}px no page scrolls sideways, cut
   })
 })
 
-const watchTurn = () => addEventListener('pagereveal', (e) => {
-  const { viewTransition } = e as Event & { viewTransition: { finished: Promise<void> } | null }
-  Object.assign(window, { turned: viewTransition ? viewTransition.finished.then(() => true) : false })
-})
+/** The first frame, and so the reveal, can come after the load event. */
+const watchTurn = () => {
+  const turned = new Promise<boolean>((done) => addEventListener('pagereveal', (e) => {
+    const { viewTransition } = e as Event & { viewTransition: { finished: Promise<void> } | null }
+    done(viewTransition ? viewTransition.finished.then(() => true) : false)
+  }))
+  Object.assign(window, { turned })
+}
 
 test('every link followed turns the page with its animation and logs no error, with nothing cached', async (t) => {
   const walk = ['.card-link[href="/work/ledgerly/"]', '.beside a', '.bar .name', '.reel a', '.bar a[href="/all/"]', '.all-list a[href="/work/iae/"]', '.beside a']
@@ -191,7 +195,7 @@ test('every link followed turns the page with its animation and logs no error, w
       const path = await target.getAttribute('href')
       await (size === PHONE ? target.tap() : target.click())
       await page.waitForURL(origin + path)
-      if (!await page.evaluate(() => (window as unknown as { turned: Promise<boolean> | false }).turned)) still.push(`${link} to ${path}`)
+      if (!await page.evaluate(() => (window as unknown as { turned: Promise<boolean> }).turned)) still.push(`${link} to ${path}`)
     }
     assert.deepEqual(errors, [])
     assert.deepEqual(still, [])
