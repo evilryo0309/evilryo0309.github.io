@@ -2,7 +2,7 @@ import { after, test } from 'node:test'
 import assert from 'node:assert/strict'
 import type { Page } from 'playwright-core'
 import { readWorks } from '../../scripts/read-works.ts'
-import { DESKTOP, PAGES, PHONE, open, shut } from './browser.ts'
+import { DESKTOP, PAGES, PHONE, open, origin, shut } from './browser.ts'
 
 const works = readWorks()
 const newestFirst = works.toSorted((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug)).map((w) => w.slug)
@@ -39,6 +39,15 @@ test('the first screen says what this is, shows work, and links GitHub and Linke
   })
 })
 
+test('the first highlight shows its whole name on the first screen', async (t) => {
+  for (const size of [...SIZES, { width: 375, height: 667 }]) for (const lang of ['zh', 'en']) await t.test(`${size.width}px ${lang}`, async () => {
+    const { page, close } = await open('/', { size, before: lang === 'en' ? () => localStorage.setItem('lang', 'en') : undefined })
+    const bottom = await page.locator('.reel-name').first().evaluate((name) => name.getBoundingClientRect().bottom)
+    assert.ok(bottom <= size.height, `ends at ${bottom} on a screen ${size.height} high`)
+    await close()
+  })
+})
+
 test('the timeline shows every work, newest first, and turns round both ways', async (t) => {
   for (const [how, size] of [['click', DESKTOP], ['tap', PHONE], ['keyboard', DESKTOP]] as const) await t.test(how, async () => {
     const { page, errors, close } = await open('/', { size })
@@ -68,6 +77,23 @@ test('the button at the end of the walk starts it again from the other end', asy
   assert.equal((await years(page))[0], yearsOfWork.at(-1))
   assert.equal(await page.evaluate(() => document.activeElement!.closest('.journey-head') !== null), true)
   await close()
+})
+
+test('the last work stays at full strength when the walk ends', async (t) => {
+  for (const size of SIZES) for (const order of ['new', 'old']) await t.test(`${size.width}px, ${order} first`, async () => {
+    const { page, close } = await open(order === 'old' ? '/?from=2014' : '/', { size })
+    const card = page.locator('.card').last()
+    await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }))
+    await page.waitForTimeout(200)
+    const { seen, opacity } = await card.evaluate((card) => {
+      let opacity = 1
+      for (let el: Element | null = card; el; el = el.parentElement) opacity *= Number(getComputedStyle(el).opacity)
+      return { seen: card.getBoundingClientRect().bottom > 0, opacity }
+    })
+    assert.ok(seen)
+    assert.equal(opacity, 1)
+    await close()
+  })
 })
 
 test('the switch turns every page to English and back, and remembers', async (t) => {
@@ -146,6 +172,33 @@ for (const size of SIZES) test(`at ${size.width}px no page scrolls sideways, cut
       assert.deepEqual(wrong, [], lang)
     }
     assert.deepEqual(errors, [])
+    await close()
+  })
+})
+
+/** The first frame, and so the reveal, can come after the load event. */
+const watchTurn = () => {
+  const turned = new Promise<boolean>((done) => addEventListener('pagereveal', (e) => {
+    const { viewTransition } = e as Event & { viewTransition: { finished: Promise<void> } | null }
+    done(viewTransition ? viewTransition.finished.then(() => true) : false)
+  }))
+  Object.assign(window, { turned })
+}
+
+test('every link followed turns the page with its animation and logs no error, with nothing cached', async (t) => {
+  const walk = ['.card-link[href="/work/ledgerly/"]', '.beside a', '.bar .name', '.reel a', '.bar a[href="/all/"]', '.all-list a[href="/work/iae/"]', '.beside a']
+  for (const size of [DESKTOP, PHONE]) await t.test(`${size.width}px`, async () => {
+    const { page, errors, close } = await open('/', { size, before: watchTurn })
+    const still: string[] = []
+    for (const link of walk) {
+      const target = page.locator(link).first()
+      const path = await target.getAttribute('href')
+      await (size === PHONE ? target.tap() : target.click())
+      await page.waitForURL(origin + path)
+      if (!await page.evaluate(() => (window as unknown as { turned: Promise<boolean> }).turned)) still.push(`${link} to ${path}`)
+    }
+    assert.deepEqual(errors, [])
+    assert.deepEqual(still, [])
     await close()
   })
 })
