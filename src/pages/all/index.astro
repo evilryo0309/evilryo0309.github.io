@@ -1,9 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro'
 import Cover from '../../components/Cover.astro'
+import Joints from '../../components/Joints.astro'
 import Marks from '../../components/Marks.astro'
 import T from '../../components/T.astro'
-import { joints } from '../../core/fit.ts'
 import { plain } from '../../core/text.ts'
 import { loadWorks, stackLine } from '../../works.ts'
 const { works } = await loadWorks()
@@ -21,7 +21,7 @@ const { works } = await loadWorks()
           <ul>
             {its.map((w) => (
               <li><a href={w.href} data-slug={w.slug} style={`--h:${w.coverHue}`}>
-                <span class="all-name">{joints(w.name).map((part, i) => <>{i > 0 && <wbr />}{part}</>)}</span>
+                <span class="all-name"><Joints text={w.name} /></span>
                 <span class="all-stack"><T {...stackLine(w)} /></span>
                 <span class="all-flag"><Marks w={w} /></span>
                 <time datetime={w.date}>{w.date.slice(5)}</time>
