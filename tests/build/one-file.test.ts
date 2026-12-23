@@ -51,6 +51,10 @@ test('a work nobody agreed to show stops the build', () => {
 test('new files alone give new pages', async (t) => {
   const head = (title: string, extra = '') => `---\ntitle: ${title}\nsummary: ${title}\n${extra}---\n`
   put('src/content/works/paper-boat.yaml', work({}))
+  put('src/content/works/sealed-boat.yaml', work({
+    name: 'sealed-boat', visibility: 'private', repo: '',
+    code: "{ file: src/fold.ts, lang: ts, text: 'fold(paper)', note: { zh: 摺一次。, en: One fold. } }",
+  }))
   put('src/content/writing/folds/zh.md', head('摺法', "kind: article\nwork: tdd-practice\ndate: '2027-03-01'\n") + '## 第一摺\n\n內文。\n\n```csharp\nint a = 1;\n```\n')
   put('src/content/writing/folds/en.md', head('Folds') + '## First fold\n\nText.\n')
   put('src/content/writing/launch/zh.md', head('下水', "kind: case\nwork: tdd-practice\ndate: '2027-03-02'\n") + '過程。\n')
@@ -79,6 +83,12 @@ test('new files alone give new pages', async (t) => {
     const page = read('work/ostep-homework/index.html')
     assert.match(page, />Code<[\s\S]{0,40}<a href="https:\/\/github\.com\/evilryo0309\/ostep-homework\/tree\/playground">/)
     assert.match(page, /href="https:\/\/github\.com\/evilryo0309\/ostep-homework\/blob\/playground\/file-integrity\/hw\/check-xor\.c"/)
+  })
+
+  await t.test('a code sample from a work with no repo names its file and links nowhere', () => {
+    const page = read('work/sealed-boat/index.html')
+    assert.match(page, /<p class="work-file">src\/fold\.ts<\/p>/)
+    assert.doesNotMatch(page, /href="undefined/)
   })
 
   await t.test('quotes stay straight, because the Chinese font draws curly ones a full character wide', () => {
