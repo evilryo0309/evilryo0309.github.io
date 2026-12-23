@@ -293,6 +293,25 @@ html .is-asleep .float { animation-play-state: paused; }
 :is(.routes-app, .routes-gate, .routes-end)::before { position: absolute; bottom: calc(100% + 6px); left: calc(50% - 7px); height: calc(var(--gap) - 12px); }
 .routes-map .routes-gate::before { left: calc(25% - 7px - clamp(14px, 3vw, 28px) / 4); }
 .routes figcaption { margin-top: 14px; font-size: 14px; }
+.prose > .chart { margin-block: 36px; }
+.chart > p, .chart figcaption { font-size: 15px; }
+.chart-key { display: flex; flex-wrap: wrap; gap: 2px 24px; margin: 4px 0 14px; }
+.chart figcaption, .chart-run > p, .chart-x, .chart-y { color: var(--soft); }
+.chart-old { --series: var(--ink); }
+.chart-new { --series: var(--tint); stroke-dasharray: 5 3; }
+.chart-key span::before { content: ''; display: inline-block; width: 20px; height: 3px; margin-right: 8px; vertical-align: middle; background: var(--series); }
+.chart-key .chart-new::before { background: repeating-linear-gradient(90deg, var(--series) 0 5px, transparent 5px 8px); }
+.chart-runs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 20px 32px; }
+.chart-run > p { font-size: 14px; }
+.chart-plot { position: relative; margin: 8px 18px 34px 30px; font: 13px/1 var(--latin); font-variant-numeric: tabular-nums; }
+.chart-plot svg { display: block; width: 100%; height: 220px; overflow: visible; }
+.chart-plot path { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.chart-plot .chart-band { fill: var(--series); fill-opacity: 0.18; stroke: none; }
+.chart-plot .chart-dot { stroke-width: 7; stroke-linecap: round; stroke-dasharray: none; }
+.chart-plot .chart-grid { stroke: var(--line); stroke-width: 1; }
+.chart-plot .chart-mark { stroke: var(--soft); stroke-width: 1; }
+.chart-x span { position: absolute; top: calc(100% + 10px); translate: -50%; }
+.chart-y span { position: absolute; right: calc(100% + 8px); translate: 0 50%; }
 
 .post { min-height: 100svh; display: grid; align-content: center; gap: 44px; padding: calc(var(--bar) + 40px) var(--gutter) 80px; }
 .post article p { max-width: 40em; }
