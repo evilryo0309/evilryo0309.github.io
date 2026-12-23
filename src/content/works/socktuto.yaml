@@ -1,0 +1,18 @@
+name: SockTuto
+date: 2022-06-19
+dateNote: { zh: 第一個 commit, en: the first commit }
+visibility: public
+repo: https://github.com/evilryo0309/SockTuto
+remaking: true
+stack: [C++, Linux, epoll]
+zh: 跟著課程練習 C++ socket，一路做到小型 HTTP 伺服器。後來我自己把它擴充成可以放網站的版本，但那一版沒有存下來，現在正在重做。
+en: C++ socket exercises that follow a course, up to a small HTTP server. I later extended it into a version that could serve a website, but I never saved that version, so I am building it again.
+credit: { zh: repo 裡的練習是跟著課程做的。, en: The exercises in the repo follow a course. }
+code:
+  none: { zh: repo 裡是課程的練習，所以這裡先不放程式碼。等重做的版本完成，再放我自己寫的部分。, en: "The repo holds the course exercises, so there is no code here yet. When the remake is done, I will show the part I wrote myself." }
+cover:
+  tone: paper
+  caption: { zh: 封面是第一個 commit 的日期，不是伺服器的畫面。, en: "The cover shows the date of the first commit, not a picture of the server." }
+pending:
+  - { zh: 重做的伺服器，支援簡單的 PHP, en: "The remade server, with simple PHP support" }
+  - { zh: 一頁我自己設計、由它送出的網頁, en: "A page of my own design, served by it" }
