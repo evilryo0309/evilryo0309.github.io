@@ -5,6 +5,9 @@ import { join } from 'node:path'
 import { readWorks } from '../scripts/read-works.ts'
 import type { Both } from '../src/core/entry.ts'
 
+const works = readWorks()
+const work = (slug: string) => works.find((w) => w.slug === slug)!
+
 const FIRST_MADE = {
   zombier: '2014', screwman: '2015', 'first-steps-in-unity': '2017', 'block-breaker': '2018', 'glitch-garden': '2018', 'laser-defender': '2018', datingapp: '2022', socktuto: '2022',
 }
@@ -30,6 +33,19 @@ test('the English caption says so when a picture or a clip is in Chinese', () =>
       .map((i) => i.file.split('/').at(-1))
   })
   assert.deepEqual(silent, [])
+})
+
+test('nonnai says in English that its demo is in Chinese, and why its two sets of scores do not compare', () => {
+  const { demoNote, learned } = work('nonnai') as unknown as { demoNote: Both; learned: Both[] }
+  assert.match(demoNote.en, /in Chinese/)
+  const trained = learned.find((l) => l.zh.includes('訓練'))!
+  assert.match(trained.zh, /30 題.*不能.*33 題.*比/)
+  assert.match(trained.en, /30 questions.*do not compare.*33/)
+})
+
+test('rebel.software says which part was mine', () => {
+  const built = work('rebel-software').built as Both[]
+  assert.ok(built.some(({ zh, en }) => /主要是我做的/.test(zh) && /my work/.test(en)))
 })
 
 test('no article title sets 重 next to 量 where it would read as the word for weight', () => {

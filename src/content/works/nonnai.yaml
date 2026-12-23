@@ -19,8 +19,8 @@ built:
 learned:
   - zh: 數字查得到來源，不代表用對了地方。把上週的份數寫成這週的，檢查照樣會過。
     en: "A number with a source can still be the wrong number. If the answer gives last week's count as this week's, the check lets it through."
-  - zh: 我拿 Claude 的回答再訓練 qwen3.5-4b，成績反而變差，30 題從過 20 題掉到 17 題。它學會 Claude 的句型，沒學會什麼時候不能那樣說。
-    en: "Training qwen3.5-4b on Claude's answers made it worse. It went from passing 20 of 30 questions to 17. It learned how Claude phrases things, but not when those phrases are wrong."
+  - zh: 我拿 Claude 的回答再訓練 qwen3.5-4b，成績反而變差，從過 20 題掉到 17 題。那時的考卷只有 30 題，所以不能和上面 33 題的分數直接比。它學會 Claude 的句型，沒學會什麼時候不能那樣說。
+    en: "Training qwen3.5-4b on Claude's answers made it worse. It went from passing 20 questions to 17. The test had only 30 questions then, so these scores do not compare with the ones out of 33 above. It learned how Claude phrases things, but not when those phrases are wrong."
 cover: { tone: tint, hue: 38 }
 images:
   - file: ../../assets/shots/nonnai.png

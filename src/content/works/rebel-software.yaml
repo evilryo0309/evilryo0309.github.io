@@ -7,6 +7,7 @@ zh: 和夥伴一起做的接案與教學平台。網站已經上線，課程還�
 en: A freelance and teaching platform, built with a partner. The site is live, and the courses are still in preparation. They are about system design, and how to explain and write down the reason for each architecture decision.
 built:
   - { zh: 和夥伴一起做了中英文網站，介紹外包開發和技術顧問，也可以用 email 索取一份免費的系統設計檢查清單。, en: "With a partner, a site in Chinese and English for development and consulting work, with a free system design checklist sent by email." }
+  - { zh: 教學的部分主要是我做的：課程、課文和測驗的頁面，還沒有開放。, en: "The teaching side is mostly my work: the course, lesson and quiz pages, which are not open yet." }
 cover:
   tone: paper
   hue: 18
