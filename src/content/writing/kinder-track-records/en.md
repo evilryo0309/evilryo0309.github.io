@@ -7,7 +7,7 @@ summary: This kindergarten roll-call app has no server of its own. Someone with 
 
 The app is a web page, and its code goes to every device that opens it. A button missing from the screen does not mean that nobody can do what the button does. Anyone can write a small program that sends requests straight to the database.
 
-I have 272 tests that do exactly this. They never open the app. They talk to the database directly, and check that it refuses what it should refuse and still accepts what it should accept. Here are eight of the attacks.
+I have 419 tests that do exactly this. They never open the app. They talk to the database directly, and check that it refuses what it should refuse and still accepts what it should accept. Here are eight of the attacks.
 
 ### Someone who was never invited signs in
 
@@ -69,13 +69,13 @@ The ninth was \"the time must be the server\'s\". The tests still passed without
 
 These are from a fresh run on my computer on 2026-12-23. Everything passed.
 
-- 272 tests send requests straight to the database.
-- Another 543 tests make the app\'s own code read and write the database. Together that is 815 tests. They all use a local copy of the database service, with the app\'s real access rules and made-up data.
+- 419 tests send requests straight to the database. Of these, 148 are about colour themes and personal settings, not about the children.
+- Another 396 tests make the app\'s own code read and write the database. Together that is 815 tests. They all use a local copy of the database service, with the app\'s real access rules and made-up data.
 - 2,287 tests need no database, and their coverage is 100%.
 
-That 100% leaves out an important part. Of the 152 source files, 19 are not counted. The 543 tests above run 13 of those, the ones that talk to the database. The other 6 either need a real browser, for signing in, shrinking a photo or downloading a file, or only connect the parts to each other.
+That 100% leaves out an important part. Of the 152 source files, 19 are not counted. The 396 tests above run 13 of those, the ones that talk to the database. The other 6 either need a real browser, for signing in, shrinking a photo or downloading a file, or only connect the parts to each other.
 
-Coverage does not count the access rules either, because they are not written in TypeScript. So the 100% cannot tell you whether the children\'s records are safe. The 272 tests can, together with the experiment above.
+Coverage does not count the access rules either, because they are not written in TypeScript. So the 100% cannot tell you whether the children\'s records are safe. The 419 tests can, together with the experiment above.
 
 ## Why there is no server, and what that costs
 
