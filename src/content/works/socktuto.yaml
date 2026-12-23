@@ -12,7 +12,7 @@ credit:
 built:
   - { zh: 首頁有四扇門，兩扇是故意要闖的：一扇想爬出網站的資料夾，一扇在網址裡夾一條指令。伺服器會告訴你它怎麼擋。, en: "The front page has four doors, and two are break-ins. One tries to climb out of the site's folder, the other hides a command in the address. The server shows you how it stops them." }
   - { zh: 舊的練習會照網址執行指令，每次連線還漏掉一個檔案代號。重寫的版本連續回答 1000 個請求，開著的檔案前後都是 5 個。, en: "The old exercise could be made to run a command from an address, and it leaked an open file on every connection. The rewrite answers 1000 requests in a row and has 5 files open before and after." }
-  - { zh: 62 個測試都是啟動真的伺服器、送真的請求，也在記憶體和執行緒檢查工具底下跑過。, en: "All 62 tests start the real server and send it real requests. They also pass under tools that check memory and threads." }
+  - { zh: 64 個測試都是啟動真的伺服器、送真的請求，也在記憶體和執行緒檢查工具底下跑過。, en: "All 64 tests start the real server and send it real requests. They also pass under tools that check memory and threads." }
   - { zh: 它只回答自己這台電腦，所以沒有線上版。照 README 的步驟，用 Linux 或 WSL 就能跑起來。, en: "It answers only the computer it runs on, so there is no online version. The steps in the README start it on Linux or WSL." }
 learned:
   - { zh: 不要先檢查路徑、再打開檔案，因為中間那一瞬間檔案可能被換掉。讓 Linux 核心一邊走路徑一邊擋，就沒有這個空檔。, en: "Checking a path first and opening it afterwards leaves a moment when the file can be swapped. Letting the Linux kernel refuse the path while it opens the file leaves no such gap." }
