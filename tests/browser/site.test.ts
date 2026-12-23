@@ -323,6 +323,30 @@ test('covers on the screen play, and nothing off the screen does', async (t) => 
   })
 })
 
+test('the pictures in a cover float only while they are on the screen', async (t) => {
+  for (const size of [DESKTOP, PHONE]) await t.test(`${size.width}px`, async () => {
+    const { page, close } = await open('/', { size })
+    const covers = await page.locator('.journey .card:has(.float)').all()
+    assert.ok(covers.length > 0)
+    for (const cover of covers) {
+      const name = await cover.locator('.card-link').getAttribute('href')
+      for (const side of ['below', 'above'] as const) {
+        await cover.evaluate((card, side) => {
+          const r = card.querySelector('.float')!.getBoundingClientRect()
+          const clear = Math.max(8, r.height * 0.05)
+          scrollBy({ top: side === 'below' ? r.top - innerHeight - clear : r.bottom + clear, behavior: 'instant' })
+        }, side)
+        await page.waitForTimeout(300)
+        assert.deepEqual((await running(page)).filter((a) => !a.seen), [], `${name}: its pictures are just ${side} the screen`)
+      }
+      await cover.evaluate((card) => card.scrollIntoView({ behavior: 'instant', block: 'center' }))
+      await page.waitForTimeout(300)
+      assert.ok((await running(page)).some((a) => a.what === 'float' && a.seen), `${name}: its pictures float in the middle of the screen`)
+    }
+    await close()
+  })
+})
+
 test('with reduced motion nothing moves and everything shows', async (t) => {
   for (const size of [DESKTOP, PHONE]) await t.test(`${size.width}px`, async () => {
     const { page, close } = await open('/', { size, reduced: true, before: watchCanvases })
