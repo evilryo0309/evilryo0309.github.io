@@ -5,7 +5,7 @@ highlight: true
 demo: /demos/nonnai/
 demoNote:
   zh: 示範版。餐廳和資料都是虛構的，回答是錄好的重播。背後沒有模型，也沒有伺服器，所以只能選題目，不能自己打。
-  en: "A demo. The restaurant and its data are made up, and the answers are recordings. There is no model and no server behind it, so you pick a question and cannot type your own."
+  en: "A demo. The restaurant and its data are made up, and the answers are recordings. There is no model and no server behind it, so you pick a question and cannot type your own. The demo is in Chinese."
 stack: [Python, FastAPI, Next.js, SQLite, { zh: 本地 LLM, en: local LLM }]
 zh: 一個還在實驗的 AI agent：如果跑在餐廳自己的主機上，它能不能回答店長「成本為什麼變高、哪道菜最常被剩下」？計算都交給工具做，回答前會逐一驗證每個數字。目前只在我的筆電上、用模擬資料跑過。
 en: "An experiment: could an AI agent on a restaurant's own machine tell the manager why costs went up, or which dish is left over most? Tools do the arithmetic, and every number is checked before it answers. So far it has only run on my laptop, on simulated data."
@@ -25,9 +25,9 @@ cover: { tone: tint, hue: 38 }
 images:
   - file: ../../assets/shots/nonnai.png
     zh: 用模擬資料和錄製的模型回覆，回答培根蛋黃麵這週賣了幾份。右側的紀錄裡，第一版草稿沒通過數字驗證，重寫後才通過。
-    en: Answering, on simulated data with recorded model replies, how many carbonaras sold this week. In the log on the right, the first draft fails the number check and the rewrite passes.
+    en: Answering, on simulated data with recorded model replies, how many carbonaras sold this week. In the log on the right, the first draft fails the number check and the rewrite passes. The screen is in Chinese.
 clip:
   file: ../../assets/clips/nonnai.gif
   still: ../../assets/clips/nonnai.png
   zh: 問它哪道菜最常被剩下。第一版草稿的 12% 找不到來源，被擋下來重寫，第二版才送出。再問哪個員工放最多培根，它不回答。資料是模擬的，回答是錄好的重播。
-  en: "Asked which dish is left over most, its first draft says 12%, a number with no source. The check stops it, and the rewrite goes out. Asked which employee uses the most bacon, it declines. The data is simulated and the answers are recordings."
+  en: "Asked which dish is left over most, its first draft says 12%, a number with no source. The check stops it, and the rewrite goes out. Asked which employee uses the most bacon, it declines. The data is simulated, the answers are recordings, and the screen is in Chinese."

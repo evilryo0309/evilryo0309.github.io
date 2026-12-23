@@ -19,6 +19,19 @@ test('a work made years ago and remade in 2026 stands at the year it was first m
   }
 })
 
+const IN_CHINESE = ['block-breaker', 'datingapp', 'first-steps-in-unity', 'glitch-garden', 'kinder-track', 'laser-defender', 'ledgerly', 'linux-kernel-support', 'nonnai', 'screwman', 'socktuto', 'zombier']
+const IN_ENGLISH = ['text101.png']
+
+test('the English caption says so when a picture or a clip is in Chinese', () => {
+  const silent = IN_CHINESE.flatMap((slug) => {
+    const { images, clip } = work(slug) as unknown as { images: (Both & { file: string })[]; clip?: (Both & { file: string }) | (Both & { file: string })[] }
+    return [...images, ...[clip ?? []].flat()]
+      .filter((i) => !IN_ENGLISH.some((name) => i.file.endsWith(name)) && !/Chinese/.test(i.en))
+      .map((i) => i.file.split('/').at(-1))
+  })
+  assert.deepEqual(silent, [])
+})
+
 test('no article title sets 重 next to 量 where it would read as the word for weight', () => {
   const title = readFileSync(join(import.meta.dirname, '../src/content/writing/measuring-again/zh.md'), 'utf8').match(/^title: (.*)$/m)![1]!
   assert.match(title, /重新量/)

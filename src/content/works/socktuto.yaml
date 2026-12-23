@@ -32,10 +32,10 @@ cover: { tone: dark, hue: 304 }
 images:
   - file: ../../assets/shots/socktuto-home.png
     zh: 伺服器送出的首頁。指針走一圈，就是它回答一次請求的五個步驟。
-    en: The front page, sent by the server. One turn of the hand is the five steps of answering a request.
+    en: The front page, sent by the server. One turn of the hand is the five steps of answering a request. The page is mostly in Chinese.
   - file: ../../assets/shots/socktuto-command.png
     zh: 在網址裡夾一條指令。它只變成一個名字，什麼都沒有執行。鐘是 PHP 畫的。
-    en: A command hidden in the address. It becomes a name, and nothing runs. PHP drew the clock.
+    en: A command hidden in the address. It becomes a name, and nothing runs. PHP drew the clock. The page is mostly in Chinese.
   - file: ../../assets/shots/socktuto-outside.png
     zh: 想爬出網站的資料夾，得到的是 403。
-    en: Trying to climb out of the site's folder gets a 403.
+    en: Trying to climb out of the site's folder gets a 403. The page is mostly in Chinese.

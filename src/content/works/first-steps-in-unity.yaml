@@ -40,10 +40,10 @@ cover: { tone: tint, hue: 250 }
 images:
   - file: ../../assets/shots/number-wizard.png
     zh: number-wizard 猜到第四次。圓盤上橘色的一段是還有可能的數字。
-    en: number-wizard on its fourth guess. The orange part of the dial is the numbers still possible.
+    en: number-wizard on its fourth guess. The orange part of the dial is the numbers still possible. The game is in Chinese here.
   - file: ../../assets/shots/number-wizard-ui.png
     zh: number-wizard-ui 還剩一次機會。下面的圓點是電腦還能猜幾次。
-    en: number-wizard-ui with one guess left. The dots count the guesses the computer still has.
+    en: number-wizard-ui with one guess left. The dots count the guesses the computer still has. The game is in Chinese here.
   - file: ../../assets/shots/text101.png
     zh: text101 的越獄故事走到第七個場景，要決定撬鎖還是上樓。
     en: "The prison story in text101 at its seventh scene: pick the lock, or climb the stairs."
