@@ -4,8 +4,8 @@ import { readWorks } from '../scripts/read-works.ts'
 
 const works = readWorks()
 
-test('only ZombieR is marked as being remade', () => {
-  assert.deepEqual(works.filter((w) => w.remaking).map((w) => w.name), ['ZombieR'])
+test('no work is marked as being remade', () => {
+  assert.deepEqual(works.filter((w) => w.remaking).map((w) => w.name), [])
 })
 
 test('ZombieR from 2014 and ScrewMan from 2015 are the oldest on the wall', () => {
@@ -47,6 +47,29 @@ test('ScrewMan links to its source and its playable demo, and its clip says it s
   assert.deepEqual([w.visibility, w.repo, w.demo, w.pending], ['public', 'https://github.com/evilryo0309/ScrewMan', '/demos/screwman/', undefined])
   const clip = w.clip as { zh: string; en: string }
   assert.match(clip.zh, /重做的版本/)
+  assert.match(clip.en, /the remake/)
+})
+
+test('ZombieR says it was made around 2014, its files are lost, and it was remade from memory in 2026 for the love of it', () => {
+  const w = works.find((w) => w.name === 'ZombieR')!
+  assert.match(w.zh, /2014 年左右.*檔案已經遺失。因為還是喜歡，2026 年憑記憶重做/)
+  assert.match(w.en, /made around 2014.*files are lost.*remade it from memory in 2026.*, for the love of it\./)
+  assert.doesNotMatch(w.zh + w.en, /ScrewMan/)
+})
+
+test('ZombieR says its art is new, and its picture says it is not of the original', () => {
+  const w = works.find((w) => w.name === 'ZombieR')!
+  assert.match(w.zh, /畫面和聲音都是新的/)
+  assert.match(w.en, /The art and the sound are new/)
+  const pictures = (w.images ?? []) as { zh: string; en: string }[]
+  assert.deepEqual(pictures.map((p) => [/不是當年的畫面/.test(p.zh), /not a picture of the original/.test(p.en)]), [[true, true]])
+})
+
+test('ZombieR links to its source and its playable demo, and its clip says it shows the remake', () => {
+  const w = works.find((w) => w.name === 'ZombieR')!
+  assert.deepEqual([w.visibility, w.repo, w.demo, w.pending], ['public', 'https://github.com/evilryo0309/ZombieR', '/demos/zombier/', undefined])
+  const clip = w.clip as { zh: string; en: string }
+  assert.match(clip.zh, /重做版/)
   assert.match(clip.en, /the remake/)
 })
 
