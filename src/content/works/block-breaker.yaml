@@ -1,0 +1,35 @@
+name: Block Breaker
+date: 2026-12-23
+dateNote: { zh: 重做完成的日期。原作是 2018 年, en: the date of the remake. The original is from 2018 }
+visibility: public
+repo: https://github.com/evilryo0309/block-breaker
+stack: [Unity, "C#", WebGL]
+zh: 2018 年上 Unity 課時做的打磚塊，2026 年重做成瀏覽器遊戲。磚塊繞著中間的轉盤排成一圈一圈，一共四關，球在碰到擋板之前連續打掉越多塊，分數越高。[這段 9 秒的 GIF](/clips/block-breaker.gif) 是第一關。
+en: A brick-breaking game from a Unity course in 2018, remade in 2026 as a browser game. The bricks are rings around a dial, through four levels, and each brick you break before the ball meets the paddle again is worth more. [This 9-second GIF](/clips/block-breaker.gif) is level one.
+credit:
+  zh: 原作是跟著 GameDev.tv 的 [The Complete Unity Developer](https://gdev.tv/cudgithub) 課程做的。
+  en: The original was made while taking [The Complete Unity Developer](https://gdev.tv/cudgithub) by GameDev.tv.
+built:
+  - { zh: 2018 年有三關，磚塊一排一排的，掉一顆球就結束，也沒有分數。現在每關三顆球，磚塊是環，第二關起會轉。, en: "The 2018 version had three levels of straight rows, one ball and no score. Now each level gives three balls, the bricks are rings, and from level two they turn." }
+  - { zh: 前三關從 2018 年的三關長出來，第四關是新的。, en: "The first three levels grew out of the three from 2018. The fourth is new." }
+  - { zh: 球不會一直彈來彈去下不來。有一個測試把球放在一整圈打不掉的磚塊上面，用 300 個不同的亂數各玩一次，球每次都在 10 秒內回來。, en: "The ball always comes back down. One test puts it above a full ring of bricks that cannot break, plays 300 different random runs, and sees it return within 10 seconds in each." }
+  - { zh: 圖由程式畫，聲音由程式合成。課程附的圖、字型和聲音都換掉了。, en: "Code draws the shapes and makes the sounds. The course's art, fonts and audio are all replaced." }
+  - { zh: 手機拖曳移動擋板，電腦用滑鼠或鍵盤。, en: "On a phone, drag to move the paddle. On a computer, use the mouse or the keys." }
+code:
+  file: Assets/BlockBreaker/Rules/Round.cs
+  lang: csharp
+  text: |
+    private bool TurnAround(in Touch touch)
+    {
+        if (!Ball.Bounce(touch, Speed)) return false;
+        Ball.Turn((dice.Next() * 2f - 1f) * RandomTurn);
+        Ball.KeepSteep(Flattest);
+        return true;
+    }
+  note: { zh: 每次反彈都隨機偏一點點，而且不會太接近水平，所以球不會一直走同一條路。, en: "Each bounce turns the ball a little at random and never leaves it too flat, so it cannot repeat one path forever." }
+cover: { tone: dark, hue: 300 }
+images:
+  - file: ../../assets/shots/block-breaker.png
+    zh: 第四關「鐘擺」，在電腦瀏覽器裡的樣子。外圈那塊有刻度的磚塊打不掉，會像鐘擺一樣來回擺。
+    en: "Level four in a computer's browser. The brick with tick marks on the outer edge cannot be broken, and swings like a pendulum."
+pending: [demo]
