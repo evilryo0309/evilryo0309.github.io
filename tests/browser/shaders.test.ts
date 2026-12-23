@@ -12,6 +12,7 @@ after(shut)
 
 const fetched = (page: Page, type: RegExp) => page.evaluate(({ source }) =>
   performance.getEntriesByType('resource').map((e) => e.name).filter((name) => new RegExp(source).test(name)), { source: type.source })
+const PICTURE = /\.(avif|webp)$/
 const walk = async (page: Page) => {
   for (const tile of await page.locator('.tile').all()) {
     await tile.evaluate((el) => el.scrollIntoView({ behavior: 'instant', block: 'center' }))
@@ -49,9 +50,34 @@ for (const size of [DESKTOP, PHONE]) for (const lang of ['zh', 'en']) test(`ever
   await close()
 })
 
-test('a phone loads the pictures near the screen and no clip it cannot see', async () => {
-  const { page, close } = await open('/shaders/', { size: PHONE, until: 'networkidle' })
-  const pictures = await fetched(page, /\.(avif|webp)$/)
+/** Waits for the pictures on the screen to show, then for half a second in which no other picture arrives. */
+const settle = async (page: Page) => {
+  await page.waitForFunction(() => {
+    const onScreen = [...document.querySelectorAll<HTMLImageElement>('.tile img')].filter((img) => {
+      const { top, bottom } = img.getBoundingClientRect()
+      return bottom > 0 && top < innerHeight
+    })
+    return onScreen.length > 0 && onScreen.every((img) => img.complete && img.naturalWidth > 0)
+  })
+  const arrived = async () => (await fetched(page, PICTURE)).length
+  for (let before = -1, now = await arrived(); now !== before; now = await arrived()) {
+    before = now
+    await page.waitForTimeout(500)
+  }
+}
+
+/** Holds the first layout back until the network has gone quiet, as a busy machine can. Lazy pictures start at that layout. */
+const layOutLate = () => {
+  const hide = new CSSStyleSheet()
+  hide.replaceSync('html { display: none }')
+  document.adoptedStyleSheets = [hide]
+  addEventListener('load', () => setTimeout(() => { document.adoptedStyleSheets = [] }, 1000))
+}
+
+for (const late of [false, true]) test(`a phone loads the pictures near the screen and no clip it cannot see${late ? ', also when its first layout comes late' : ''}`, async () => {
+  const { page, close } = await open('/shaders/', { size: PHONE, until: 'networkidle', before: late ? layOutLate : undefined })
+  await settle(page)
+  const pictures = await fetched(page, PICTURE)
   assert.ok(pictures.length > 0 && pictures.length < ids.length / 2, `${pictures.length} pictures`)
   const seen = (await clips(page)).filter((c) => c.share > 0).length
   assert.ok((await fetched(page, /\.mp4$/)).length <= seen)
