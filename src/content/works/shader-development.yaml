@@ -12,6 +12,16 @@ built:
   - { zh: 最後兩章改寫 vertex 和 fragment shader，做描邊、玻璃、波浪和 Plasma。, en: "The last two chapters move to vertex and fragment shaders, for outlines, glass, waves and plasma." }
 learned:
   - { zh: 自訂光照模型、透明混合，以及在 vertex 階段移動頂點做出描邊和波浪。, en: "Custom lighting models, alpha blending, and moving vertices to make outlines and waves." }
+gallery:
+  href: /shaders/
+  zh: 看 49 個 shader 的畫面
+  en: See all 49 shaders
+  images:
+    - ../../assets/shaders/CH4/Cutoff.webp
+    - ../../assets/shaders/CH6/Holograms.webp
+    - ../../assets/shaders/CH6/Wall.webp
+    - ../../assets/shaders/CH8/SimpleOutline.webp
+    - ../../assets/shaders/CH8/Plasma.webp
 code:
   file: Assets/CH7/VFColouredMat.shader
   lang: hlsl
@@ -29,5 +39,3 @@ cover:
   hue: 345
   scene: shaders
   caption: { zh: 49 顆球，繞著同一盞燈。, en: Forty-nine spheres under one moving light. }
-pending:
-  - { zh: 網頁版 shader 畫廊, en: A web gallery of the shaders }

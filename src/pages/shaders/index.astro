@@ -1,0 +1,57 @@
+---
+import type { ImageMetadata } from 'astro'
+import { getCollection } from 'astro:content'
+import { Picture } from 'astro:assets'
+import Base from '../../layouts/Base.astro'
+import Joints from '../../components/Joints.astro'
+import T from '../../components/T.astro'
+import { loadWorks } from '../../works.ts'
+
+const w = (await loadWorks()).works.find((w) => w.slug === 'shader-development')!
+const chapters = (await getCollection('shaders')).sort((a, b) => a.id.localeCompare(b.id))
+const count = chapters.reduce((sum, c) => sum + c.data.shaders.length, 0)
+const stills = import.meta.glob<ImageMetadata>('../../assets/shaders/*/*.webp', { eager: true, import: 'default' })
+const clips = import.meta.glob<string>('../../assets/shaders/*/*.mp4', { eager: true, import: 'default', query: '?url' })
+---
+<Base title={{ zh: `${count} 個 shader｜Ian Ho`, en: `${count} shaders | Ian Ho` }} description={`Ian Ho 跟著課程寫的 ${count} 個 Unity shader，一個一格，每一格都有畫面和原始碼。`} hue={w.hue}>
+  <main id="main" class="gallery">
+    <div class="gallery-top">
+      <h1><T zh={`${count} 個 shader`} en={`${count} shaders`} /></h1>
+      <div>
+        <p><T zh="我跟著 Penny de Byl 的線上課程 Shader Development from Scratch for Unity with Cg 寫了這些 shader。每一格是一個檔案，畫面都是 Unity 用 repo 裡的場景算出來的。" en="I wrote these shaders while following Penny de Byl's online course, Shader Development from Scratch for Unity with Cg. Each tile is one file, and Unity rendered every picture from the scenes in the repo." /></p>
+        <p><a href={w.href}><T zh="這件作品的介紹" en="About this work" /></a></p>
+        <nav aria-label="章節 Chapters">{chapters.map((c) => <a href={`#${c.id}`}>{c.id}</a>)}</nav>
+      </div>
+    </div>
+
+    {chapters.map(({ id: chapter, data }) => (
+      <section class="chapter" id={chapter} aria-labelledby={`${chapter}-title`}>
+        <h2 id={`${chapter}-title`}><span>{chapter}</span> <T zh={data.zh} en={data.en} /></h2>
+        <ul>
+          {data.shaders.map(({ name, zh, en }) => {
+            const id = `${chapter}/${name}`
+            const still = stills[`../../assets/shaders/${id}.webp`]!
+            const clip = clips[`../../assets/shaders/${id}.mp4`]
+            return (
+              <li class="tile" id={id}>
+                <div class="tile-view">
+                  <Picture src={still} formats={['avif']} fallbackFormat="webp" widths={[360, 720]} sizes="(max-width: 860px) 46vw, 23vw" alt={`${name} 的畫面`} data-alt-en={`${name} in Unity`} loading="lazy" />
+                  {clip && <video data-src={clip} muted loop playsinline preload="none" aria-hidden="true"></video>}
+                </div>
+                <h3><Joints text={name} /></h3>
+                <p><T zh={zh} en={en} /></p>
+                <a href={`${w.repo}/blob/HEAD/Assets/${id}.shader`}><Joints text={`${id}.shader`} /></a>
+              </li>
+            )
+          })}
+        </ul>
+      </section>
+    ))}
+
+    <section class="gallery-notes">
+      <h2><T zh="這些畫面怎麼來的" en="How the pictures were made" /></h2>
+      <p><T zh="這個專案是用 Unity 2020.3 寫的，畫面是用 Unity 6.7 的網頁版 build 拍的。為了看清楚每個 shader，鏡頭重新擺過，大部分的背景也換成深色。" en="The project was written in Unity 2020.3, and the pictures come from a web build made with Unity 6.7. To show each shader clearly, the camera was moved and most backgrounds are dark." /></p>
+      <p><T zh="有兩格和 repo 不完全一樣。`AllProps` 沒有任何場景用過，它的材質是為了拍照做的。`ColourVF` 有一個顏色沒填，在網頁上會整片變黑，所以拍照用的那份先填了 0。" en="Two tiles differ from the repo. No scene uses `AllProps`, so its material was made for the picture. `ColourVF` leaves one colour unset, and the web draws that as black, so the copy in the picture sets it to 0." /></p>
+    </section>
+  </main>
+</Base>
