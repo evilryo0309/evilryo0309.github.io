@@ -91,13 +91,22 @@ test('new files alone give new pages', async (t) => {
     assert.doesNotMatch(page, /href="undefined/)
   })
 
-  await t.test('a demo on the sister host is a link on the page, shown with its full address', () => {
-    assert.match(read('work/sealed-boat/index.html'), /<a href="\/demos\/sealed-boat\/">evilryo0309\.github\.io\/demos\/sealed-boat<\/a>/)
+  await t.test('a demo on the sister host is a button on the page, and opens in the language of the page', () => {
+    const page = read('work/sealed-boat/index.html')
+    assert.match(page, /<a class="t play" lang="zh-Hant" href="\/demos\/sealed-boat\/">/)
+    assert.match(page, /<a class="t play" lang="en" href="\/demos\/sealed-boat\/\?lang=en">/)
   })
 
-  await t.test('what a visitor should know about a demo stands in the row of its link', () => {
-    const row = read('work/sealed-boat/index.html').match(/<dt>Demo<\/dt>.*?<\/dd>/s)![0]
-    assert.match(row, /船是虛構的。[\s\S]*The boat is made up\./)
+  await t.test('what a visitor should know about a demo stands with its button', () => {
+    const plays = read('work/sealed-boat/index.html').match(/<div class="plays">.*?<\/div>/s)![0]
+    assert.match(plays, /船是虛構的。[\s\S]*The boat is made up\./)
+  })
+
+  await t.test('a link preview, which is read without running the page, holds both languages', () => {
+    const words = (file: string, name: string) => read(file).match(new RegExp(`<meta (?:name|property)="${name}" content="([^"]*)"`))![1]
+    assert.equal(words('work/paper-boat/index.html', 'description'), 'A paper boat. 一艘紙船。')
+    assert.equal(words('work/paper-boat/index.html', 'og:description'), 'A paper boat. 一艘紙船。')
+    assert.equal(words('articles/folds/index.html', 'og:title'), 'Folds｜摺法｜Ian Ho')
   })
 
   await t.test('quotes stay straight, because the Chinese font draws curly ones a full character wide', () => {

@@ -24,8 +24,9 @@ en: One line saying what it is.
 
 | 欄位 | 用途 |
 | --- | --- |
-| `site`、`demo` | 上線的網站、可以玩的 demo。放在 [demos](https://github.com/evilryo0309/demos) 的寫成 `/demos/paper-boat/` |
-| `demoNote` | 寫在 demo 連結下面的說明，例如資料是虛構的、沒有連到真的後端 |
+| `site`、`demo` | 上線的網站、可以玩的 demo。放在 [demos](https://github.com/evilryo0309/demos) 的寫成 `/demos/paper-boat/`，作品頁會有試玩的按鈕，英文頁會自己加上 `?lang=en`。有好幾個時寫成清單，每個寫 `name` 和 `href` |
+| `demoInChinese` | demo 沒有英文版時寫 `true`，英文頁就不加 `?lang=en` |
+| `demoNote` | 寫在試玩按鈕下面的說明，例如資料是虛構的、沒有連到真的後端 |
 | `built`、`learned` | 做了什麼、學到什麼 |
 | `gallery` | 連到另一頁畫廊的連結，和放在連結上面的幾張圖 |
 | `code` | 一段真的程式碼，和它的說明 |

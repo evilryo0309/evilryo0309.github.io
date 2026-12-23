@@ -68,6 +68,7 @@ const absolute = (path: string) => new URL(path, Astro.site).href
       <nav aria-label="主選單 Main">
         <a href="/" aria-current={here === '/' ? 'page' : undefined}><T zh="作品" en="Work" /></a>
         <a href="/all/" aria-current={here === '/all/' ? 'page' : undefined}><T zh="清單" en="List" /></a>
+        <a href="/demos/"><T zh="試玩" en="Play" /></a>
         <a href="https://github.com/evilryo0309">GitHub</a>
         <a class="wide" href="https://www.linkedin.com/in/evilryo0309/">LinkedIn</a>
       </nav>
