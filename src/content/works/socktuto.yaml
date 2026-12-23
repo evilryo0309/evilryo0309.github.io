@@ -1,18 +1,41 @@
 name: SockTuto
 date: 2022-06-19
-dateNote: { zh: 第一個 commit, en: the first commit }
+dateNote: { zh: 第一個 commit。siteserver 是 2026 年重寫的, en: "the first commit. The server was rewritten in 2026" }
 visibility: public
 repo: https://github.com/evilryo0309/SockTuto
-remaking: true
-stack: [C++, Linux, epoll]
-zh: 跟著課程練習 C++ socket，一路做到小型 HTTP 伺服器。後來我自己把它擴充成可以放網站的版本，但那一版沒有存下來，現在正在重做。
-en: C++ socket exercises that follow a course, up to a small HTTP server. I later extended it into a version that could serve a website, but I never saved that version, so I am building it again.
-credit: { zh: repo 裡的練習是跟著課程做的。, en: The exercises in the repo follow a course. }
+stack: [C++, Linux, PHP]
+zh: 用 C++ 寫的小型網站伺服器，可以送出網頁，也可以跑簡單的 PHP。2022 年我跟著課程練習 socket，後來自己擴充成可以放網站的版本，但那一版沒有存下來。2026 年我從頭重寫了一個，補上舊練習的漏洞，再設計一頁讓它自己送出來。
+en: A small web server in C++ that sends web pages and runs simple PHP. In 2022 I followed a course on sockets, then extended the exercises into a version that could host a site, but I never saved that version. I rewrote it from scratch in 2026, closed the holes of the old exercise, and designed a page for it to serve.
+credit:
+  zh: "`src/` 裡的練習是跟著課程做的。`siteserver/` 是自己重寫的，沒有搬用課程的程式碼。"
+  en: "The exercises in `src/` follow a course. `siteserver/` is my own rewrite, with no course code in it."
+built:
+  - { zh: 首頁有四扇門，兩扇是故意要闖的：一扇想爬出網站的資料夾，一扇在網址裡夾一條指令。伺服器會告訴你它怎麼擋。, en: "The front page has four doors, and two are break-ins. One tries to climb out of the site's folder, the other hides a command in the address. The server shows you how it stops them." }
+  - { zh: 舊的練習會照網址執行指令，每次連線還漏掉一個檔案代號。重寫的版本連續回答 1000 個請求，開著的檔案前後都是 5 個。, en: "The old exercise could be made to run a command from an address, and it leaked an open file on every connection. The rewrite answers 1000 requests in a row and has 5 files open before and after." }
+  - { zh: 62 個測試都是啟動真的伺服器、送真的請求，也在記憶體和執行緒檢查工具底下跑過。, en: "All 62 tests start the real server and send it real requests. They also pass under tools that check memory and threads." }
+  - { zh: 它只回答自己這台電腦，所以沒有線上版。照 README 的步驟，用 Linux 或 WSL 就能跑起來。, en: "It answers only the computer it runs on, so there is no online version. The steps in the README start it on Linux or WSL." }
+learned:
+  - { zh: 不要先檢查路徑、再打開檔案，因為中間那一瞬間檔案可能被換掉。讓 Linux 核心一邊走路徑一邊擋，就沒有這個空檔。, en: "Checking a path first and opening it afterwards leaves a moment when the file can be swapped. Letting the Linux kernel refuse the path while it opens the file leaves no such gap." }
+  - { zh: 與其想辦法把指令裡的危險字元濾乾淨，不如根本不經過 shell。, en: "Skipping the shell altogether beats trying to filter out every dangerous character." }
 code:
-  none: { zh: repo 裡是課程的練習，所以這裡先不放程式碼。等重做的版本完成，再放我自己寫的部分。, en: "The repo holds the course exercises, so there is no code here yet. When the remake is done, I will show the part I wrote myself." }
-cover:
-  tone: paper
-  caption: { zh: 封面是第一個 commit 的日期，不是伺服器的畫面。, en: "The cover shows the date of the first commit, not a picture of the server." }
-pending:
-  - { zh: 重做的伺服器，支援簡單的 PHP, en: "The remade server, with simple PHP support" }
-  - { zh: 一頁我自己設計、由它送出的網頁, en: "A page of my own design, served by it" }
+  file: siteserver/src/site.cpp
+  lang: cpp
+  text: |
+    Handle open_beneath(int folder, const std::string& file) {
+        open_how how{};
+        how.flags = O_RDONLY | O_CLOEXEC | O_NONBLOCK | O_NOCTTY;
+        how.resolve = RESOLVE_BENEATH | RESOLVE_NO_MAGICLINKS;
+        return Handle(static_cast<int>(syscall(SYS_openat2, folder, file.empty() ? "." : file.c_str(), &how, sizeof how)));
+    }
+  note: { zh: 打開檔案的地方。RESOLVE_BENEATH 請核心拒絕任何離開網站資料夾的路，包含指向外面的連結。, en: "Where a file is opened. RESOLVE_BENEATH asks the kernel to refuse any path that leaves the site's folder, links included." }
+cover: { tone: dark, hue: 304 }
+images:
+  - file: ../../assets/shots/socktuto-home.png
+    zh: 伺服器送出的首頁。指針走一圈，就是它回答一次請求的五個步驟。
+    en: The front page, sent by the server. One turn of the hand is the five steps of answering a request.
+  - file: ../../assets/shots/socktuto-command.png
+    zh: 在網址裡夾一條指令。它只變成一個名字，什麼都沒有執行。鐘是 PHP 畫的。
+    en: A command hidden in the address. It becomes a name, and nothing runs. PHP drew the clock.
+  - file: ../../assets/shots/socktuto-outside.png
+    zh: 想爬出網站的資料夾，得到的是 403。
+    en: Trying to climb out of the site's folder gets a 403.
