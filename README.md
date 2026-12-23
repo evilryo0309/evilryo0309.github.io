@@ -1,32 +1,79 @@
 # evilryo0309.github.io
 
-我較早的部落格，用 Jekyll 架在 GitHub Pages 上。現在的文章寫在 [blog](https://github.com/evilryo0309/blog)。
+Ian Ho 的作品展：<https://evilryo0309.github.io>。從 2014 年開始的 side project，做出新的就加上去。
 
-*English: My earlier blog, a Jekyll site for GitHub Pages started in April 2021, which the [blog](https://github.com/evilryo0309/blog) repo has since replaced.*
+*English: Ian Ho's gallery of side projects since 2014. It opens in Chinese, with a switch to English. Each work is one file in `src/content/works/`.*
 
-## 這是什麼
+## 加一件作品
 
-2021 年 4 月開的 Jekyll 部落格，副標是「Journey of my game development. 我的遊戲開發之旅。」內容不多：
+在 `src/content/works/` 放一個 YAML 檔，檔名就是網址。`paper-boat.yaml` 會變成 `/work/paper-boat/`。最少要寫這些：
 
-- `_posts/` 有一篇文章〈Learning Footprint - 學習足跡〉，中英對照，寫下開這個部落格的原因：做完教學卻沒留下原始碼和筆記很可惜，所以從這裡重新開始。
-- `_drafts/` 有兩篇草稿：一篇是 Jekyll 內建的範例文章，一篇只有標題。
-- `about.markdown` 列了十一個遊戲系列的名稱，中英對照。
+```yaml
+name: paper-boat
+date: 2027-02-14          # 只知道年份就寫 2027
+visibility: public        # public、private，或沒有上傳過的 unpublished
+repo: https://github.com/evilryo0309/paper-boat   # 只有 public 能寫，而且一定要寫
+stack: [Unity, "C#"]
+zh: 一句話說它是什麼。
+en: One line saying what it is.
+```
 
-## 我做了什麼
+首頁、清單、作品頁和封面都會自己長出來。沒有圖片時，封面用日期畫一張。
 
-用 Jekyll 的預設樣板起站，改了 `_config.yml` 的站台設定，寫了第一篇文章。commit 集中在 2021 年 4 月 5 日到 17 日。
+要再多寫一點，可以加下面這些欄位。每個欄位的格式在 `src/content.config.ts`，寫錯時 build 會停下來，並說是哪個欄位。
 
-## 技術
+| 欄位 | 用途 |
+| --- | --- |
+| `site`、`demo` | 上線的網站、可以玩的 demo |
+| `built`、`learned` | 做了什麼、學到什麼 |
+| `code` | 一段真的程式碼，和它的說明 |
+| `images` | 畫面截圖，放在 `src/assets/shots/`，只用示範資料 |
+| `cover` | 封面的底色、色相和動畫（`src/core/scenes/`） |
+| `credit` | 跟著誰的教材做的 |
+| `pending` | 還沒放上來的東西，頁面會寫明還沒有。寫 `demo`、`pictures`、`learned`、`article` 或 `case`，東西放上來後會自己消失；也可以用自己的話寫，放上來後自己刪 |
+| `mentions` | 文字裡連到的其他 repo。只有 public 的作品能寫 |
+| `highlight`、`remaking` | 放進首頁的精選、標成「重製中」 |
 
-- Jekyll，透過 `github-pages` gem
-- `minima` 佈景主題
-- `jekyll-feed` 外掛
+## 加一篇文章或案例頁
+
+在 `src/content/writing/` 開一個資料夾，放 `zh.md` 和 `en.md`。兩個檔都要有 `title` 和 `summary`，`zh.md` 還要有這三行：
+
+```yaml
+kind: article      # article 或 case
+work: tdd-practice # 它在講哪件作品，寫作品檔的檔名
+date: 2027-02-14
+```
+
+文章在 `/articles/<資料夾>/`，案例在 `/cases/<資料夾>/`，作品頁會自己連過去。
+
+## build 會擋下來的事
+
+- 私有作品的檔案或頁面裡出現 GitHub repo 的連結。
+- 2026-12-23 以前的作品不在 `src/core/agreed.ts` 的名單裡。那天我看過所有舊作品，選出要放的。想放別的舊作品，要先加進名單。那天之後做的新作品不用動名單。
+- 連到我自己的某個 repo，但沒有作品把它寫在 `repo` 或 `mentions`。
+- 站內連結或圖片打不開、作品沒有自己的頁面、頁面裡有 email。
 
 ## 怎麼執行
 
-需要 Ruby 與 Bundler。
+需要 Node 22.22 以上。瀏覽器測試用電腦上的 Chrome。
 
 ```
-bundle install
-bundle exec jekyll serve
+npm ci
+npm run dev            # 開發
+npm run build          # 產生 dist/，並檢查連結和上面的規則
+npm test               # 規則和計算的測試
+npm run test:build     # 用一份複製品，加一個檔再 build
+npm run test:browser   # 用 Chrome 看 dist/，要先 build
 ```
+
+## 怎麼上線
+
+`main` 有新的 commit 時，`.github/workflows/site.yml` 會 build、跑完所有測試，再放上 GitHub Pages。測試沒過就不會上線。PR 只跑測試。
+
+第一次要先改一個設定：這個 repo 的 Settings → Pages → Source 選「GitHub Actions」。
+
+## 技術
+
+Astro 產生靜態頁面，封面動畫是 canvas，沒有前端框架，也沒有伺服器。字型是 Anybody、思源黑體和思源宋體，每次 build 只留用到的字。
+
+2021 年這裡是我的 Jekyll 部落格，唯一的一篇文章還在[原來的網址](https://evilryo0309.github.io/diary/2021/04/07/learning-footprint.html)。
