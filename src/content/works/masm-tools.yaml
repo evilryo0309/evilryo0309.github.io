@@ -1,0 +1,18 @@
+name: MASM-tools
+date: 2021-04-04
+visibility: public
+repo: https://github.com/evilryo0309/MASM-tools
+stack: [MASM, DOS]
+zh: 學 MASM 組合語言時從網路上收集的 DOS 工具，不是我寫的程式。
+en: DOS tools I collected from the web while learning MASM assembly, not my own code.
+built:
+  - { zh: 依版本分成 5.x 和 6.x 兩個資料夾，裡面是組譯器、連結器、除錯器和編輯器。, en: "Two folders, 5.x and 6.x, holding assemblers, linkers, debuggers and an editor." }
+learned:
+  - { zh: 當時學的是 MASM 組合語言。這裡只有工具，沒有練習的程式。, en: "MASM assembly was what I was learning. Only the tools are here, not any practice programs." }
+code:
+  none: { zh: 這裡沒有程式碼可看，因為裡面沒有一行是我寫的。, en: "No code to show here, because none of it is mine." }
+cover:
+  tone: dark
+  hue: 145
+  scene: bits
+  caption: { zh: 四個暫存器，一位一位往左轉。, en: "Four registers, rotated left one bit at a time." }

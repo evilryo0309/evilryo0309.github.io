@@ -1,0 +1,20 @@
+name: iae
+date: 2026-10-09
+visibility: private
+highlight: true
+stack: [Rust, TypeScript, { zh: Windows 桌面程式, en: Windows desktop app }]
+zh: 讀進 git repo，把好幾個系統畫成一張可以縮放的地圖。人可以禁止兩個系統相連，之後只要有程式接上那條線，檢查就會指出來。[這段 20 秒的 GIF](/clips/iae.gif)用一家虛構的公司示範。目前是能用的原型。想看的話，可以[到 LinkedIn 跟我要 demo](https://www.linkedin.com/in/evilryo0309/)。
+en: Reads git repos and draws many systems as one map you can zoom. People can forbid a link between two systems, and a check then flags any code that makes it. [This 20-second GIF](/clips/iae.gif) shows it on a made-up company. It is a working prototype. To see it, [ask me for a demo on LinkedIn](https://www.linkedin.com/in/evilryo0309/).
+built:
+  - { zh: 一張從程式碼畫出來的地圖，看得到系統、資料夾，還有它們之間傳來傳去的資料表。, en: "A map drawn from the code, with the systems, their folders and the tables they read from each other." }
+  - { zh: 禁止兩個系統相連的規則，一定要寫理由。訂規則之前就有的連線先放行，之後新增的才算違規。, en: "Rules that forbid a link between two systems, each with a reason. Links that were there before the rule pass, and new ones break it." }
+  - { zh: 一個命令列檢查，有違規就不給過，並且印出是哪個檔案的第幾行。, en: "A command-line check that fails on a broken rule and prints the file and the line." }
+cover: { tone: dark, hue: 205 }
+images:
+  - file: ../../assets/shots/iae-rule.png
+    zh: 虛構公司 acme 的地圖一角，整張圖只有 27 個檔案。規則不准 shop-reports 再讀 orders-pipeline 的資料表，紅色虛線是新接上、違規的那一條。圖裡這幾個 repo 沒有測試，所以標著 0% tested。
+    en: Part of the map of acme, a made-up company. The whole map is only 27 files. The rule stops shop-reports from adding reads of orders-pipeline tables. The red dashed line is a new read that breaks it. These repos have no tests, so the labels say 0% tested.
+  - file: ../../assets/shots/iae-fastapi.png
+    zh: 換成立體的畫法，讀的是別人的開源專案 FastAPI，地圖上有 1,250 個檔案。藍色箭頭指向被 import 的資料夾，粉紅色是互相 import 的資料夾。
+    en: The 3D view, reading FastAPI, an open-source project by other people, with 1,250 files on the map. Blue arrows point at the folder being imported. Pink ones join folders that import each other.
+pending: [article]

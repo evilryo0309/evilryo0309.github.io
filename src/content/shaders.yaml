@@ -1,0 +1,187 @@
+# The gallery at /shaders/, in the order of the lessons. Each name is a file in the shader repo's Assets/<id>/.
+- id: CH1
+  zh: 第一個 shader
+  en: A first shader
+  shaders:
+    - name: MyFirstShader
+      zh: 顏色、自發光和法線各給一個固定的值，整隻兔子共用。
+      en: One colour, one glow and one normal, shared by the whole bunny.
+
+- id: CH2
+  zh: 屬性
+  en: Properties
+  shaders:
+    - name: AllProps
+      zh: 練習每一種屬性：顏色、範圍、貼圖、環境貼圖、數字和向量。
+      en: "Practice with every kind of property: colour, range, texture, cube map, number and vector."
+    - name: PackedPractice
+      zh: 把一個顏色的藍色和 alpha 填進紅色和綠色，兔子就變黃了。
+      en: Puts a colour's blue and alpha into red and green, and the bunny turns yellow.
+    - name: PropertiesChallenge2
+      zh: 紅色和藍色照貼圖，綠色一律開到最大。
+      en: Takes red and blue from the texture and turns green all the way up.
+    - name: PropertiesChallenge3
+      zh: 貼圖乘上純綠色，只剩下綠色通道。
+      en: The texture times pure green, so only the green channel is left.
+    - name: PropertiesChallenge4
+      zh: 兩張貼圖，一張是表面的顏色，一張是會自己發亮的地方。
+      en: Two textures, one for the surface and one for the parts that glow.
+
+- id: CH3
+  zh: 法線與反射
+  en: Normals and reflections
+  shaders:
+    - name: Basic
+      zh: 只貼一張貼圖。它不寫入深度，所以身體後面的部分會透到前面來。
+      en: One texture and no more. It writes no depth, so parts behind the body show in front of it.
+    - name: BumpDiffuse
+      zh: 貼圖加上法線貼圖，平滑的表面看起來有凹凸。
+      en: A texture plus a normal map, so a smooth surface looks bumpy.
+    - name: BumpedEnv
+      zh: 再加上環境貼圖的反射。反射很亮，貼圖幾乎看不到了。
+      en: Adds a reflected cube map, so bright that the texture almost disappears.
+    - name: BumpReflection
+      zh: 拿掉貼圖，表面只剩凹凸和反射。
+      en: Drops the texture and keeps only the bumps and the reflection.
+    - name: ShowNormalToAlbedo
+      zh: 把法線的 x、y、z 當成紅、綠、藍畫出來。
+      en: Paints the normal's x, y and z as red, green and blue.
+    - name: ShowWorldReflectionToAlbedo
+      zh: 同樣的畫法，畫的是反射的方向。
+      en: Paints the direction of the reflection in the same way.
+
+- id: CH4
+  zh: 內積與邊緣光
+  en: Dot products and rim light
+  shaders:
+    - name: DotProduct
+      zh: 視線和法線的內積放進紅色。正對鏡頭的地方偏白，邊緣偏青。
+      en: The dot product of view and normal becomes red. What faces the camera is pale, and the edges are cyan.
+    - name: Rim
+      zh: 只有邊緣發出青色的光。它沒有給表面顏色，所以身體是全黑的。
+      en: Only the edge glows teal. It sets no surface colour, so the body is black.
+    - name: Cutoff
+      zh: 照高度把邊緣光切成紅綠條紋。
+      en: Cuts the rim light into red and green stripes by height.
+    - name: CutoffWithDiffuse
+      zh: 同樣的條紋加上貼圖，條紋的寬度可以調。
+      en: The same stripes over a texture, with a width you can change.
+
+- id: CH5
+  zh: 光照模型
+  en: Lighting models
+  shaders:
+    - name: BasicLambert
+      zh: 手寫的 Lambert 光照，亮度只看表面和光的夾角。
+      en: Lambert lighting written by hand. Brightness depends only on the angle to the light.
+    - name: BasicBlinn
+      zh: Unity 內建的 Blinn-Phong 光照，多了一塊高光。
+      en: Unity's own Blinn-Phong lighting, which adds a highlight.
+    - name: BasicBlinnCustomLight
+      zh: 手寫的 Blinn 光照，再乘上時間的 sin，所以會忽明忽暗。影片快轉約 6 倍。
+      en: Blinn lighting written by hand, times a sine of the time, so it fades in and out. The clip runs about 6 times faster.
+    - name: StandardPBR
+      zh: Unity 的 Standard 光照，光滑度來自貼圖，所以花紋會反光。
+      en: Unity's Standard lighting. Smoothness comes from a texture, so the pattern shines.
+    - name: StandardSpecPBR
+      zh: 換成 Specular 的版本，光滑度和貼圖相反。
+      en: The specular version, with the smoothness of the texture inverted.
+    - name: ToonRamp
+      zh: 用一張漸層貼圖把明暗切成幾階，像卡通一樣。
+      en: A ramp texture cuts the shading into a few steps, like a cartoon.
+    - name: ToonRampAlbedo
+      zh: 表面的顏色也從同一張漸層貼圖來，看的是和鏡頭的夾角。
+      en: The surface takes its colour from the ramp too, by its angle to the camera.
+
+- id: CH6
+  zh: 混合與 stencil buffer
+  en: Blending and the stencil buffer
+  shaders:
+    - name: Leaves
+      zh: 照貼圖的 alpha 決定透明度，葉子以外的地方就不見了。
+      en: The texture's alpha sets how solid it is, so only the leaves show.
+    - name: Holograms
+      zh: 邊緣發光，中間透明。先畫一次深度，才不會看到身體裡面。
+      en: A glowing edge and a clear middle. A depth pass comes first, so the inside does not show.
+    - name: BlendTest
+      zh: 這面方格板的顏色會和它後面的畫面相乘。
+      en: The tiled panel multiplies its colours with whatever is behind it.
+    - name: Transparent
+      zh: 用 alpha 混合，正反兩面都畫，所以轉到背面也看得到。
+      en: Alpha blending with both sides drawn, so the tree still shows from behind.
+    - name: BasicTextureBlend
+      zh: 貼上一顆星星。貼花夠亮的地方會蓋過原本的貼圖。
+      en: Adds a star. Where the decal is bright, it covers the base texture.
+    - name: Hole
+      zh: 和 Wall 是同一個效果的兩半。洞不畫任何顏色，只在 stencil buffer 留下記號。
+      en: Half of one effect, with Wall. The hole draws no colour and only leaves a mark in the stencil buffer.
+    - name: Wall
+      zh: 和 Hole 是同一個效果的兩半。牆跳過有記號的地方，後面的兔子就露出來了。
+      en: Half of one effect, with Hole. The wall skips the marked places, and the bunnies behind it show.
+    - name: StencilWindow
+      zh: 和 BumpDiffuseStencil 是同一個效果的兩半。盒子前後的窗各在 stencil buffer 留下自己的數字，所以從側面看是空的。
+      en: Half of one effect, with BumpDiffuseStencil. The windows at the front and the back each leave their own number in the stencil buffer. From the side, the box is empty.
+    - name: BumpDiffuseStencil
+      zh: 和 StencilWindow 是同一個效果的兩半。東西只在數字相同的窗裡出現，前面是兔子，後面是球。
+      en: Half of one effect, with StencilWindow. Things show only through the window with their number, a bunny at the front and a ball at the back.
+
+- id: CH7
+  zh: Vertex 與 fragment shader
+  en: Vertex and fragment shaders
+  shaders:
+    - name: BasicVF
+      zh: Unity 範本裡的 vertex 和 fragment shader，只有貼圖，沒有光。
+      en: Unity's template for a vertex and fragment shader. A texture and no light.
+    - name: ColourVF
+      zh: 顏色就是像素在畫面上的位置，越右邊越紅，越上面越綠。
+      en: Each pixel is coloured by its place on the screen, redder to the right and greener to the top.
+    - name: VFMat
+      zh: 右邊那塊板子抓下整個畫面，用 sin 改過座標再畫一次。
+      en: The pane on the right grabs the whole screen and draws it again with a sine in its coordinates.
+    - name: VFDiffuse
+      zh: 在每個頂點上算光，還沒有影子。
+      en: Works out the light at each vertex. No shadows yet.
+    - name: VFDiffuseShadows
+      zh: 同樣的光加上影子，會投影到地上，也會落在自己身上。
+      en: The same light with shadows, on the floor and on the bunny itself.
+    - name: VFColouredMat
+      zh: 把貼圖座標變成紅色和綠色，再乘上貼圖。
+      en: Turns texture coordinates into red and green, then multiplies them with the texture.
+    - name: VFDiffuseColouredShadows
+      zh: 和 VFDiffuseShadows 同一個場景，但兔子身上的影子是紅色的。
+      en: The same scene as VFDiffuseShadows, but the shadows on the bunny are red.
+
+- id: CH8
+  zh: 移動頂點與貼圖
+  en: Moving vertices and textures
+  shaders:
+    - name: Extrude
+      zh: 每個頂點都沿著法線往外推，兔子就胖了一圈。
+      en: Pushes every vertex out along its normal, and the bunny gets fat.
+    - name: SimpleOutline
+      zh: 先畫一隻大一點的紅兔子，再把原本的兔子蓋上去。
+      en: Draws a slightly bigger red bunny first, then the real one over it.
+    - name: AdOutline
+      zh: 只畫放大那隻的背面，所以臉上也有線，不只外圍。
+      en: Draws only the back faces of the bigger one, so there are lines on the face too.
+    - name: Glass
+      zh: 抓下後面的畫面，用法線貼圖推歪，再染上彩色玻璃的顏色。
+      en: Grabs the screen behind it, bends it with a normal map and tints it like stained glass.
+    - name: Waves
+      zh: 兩個 sin 讓頂點上下移動，平面就有了波浪。
+      en: Two sines move the vertices up and down, so a flat plane gets waves.
+    - name: UVScroll
+      zh: 貼圖座標跟著時間走，水就流動了。
+      en: The texture coordinates move with time, and the water flows.
+    - name: UVScrollWater
+      zh: 水和泡沫兩張貼圖疊在一起，泡沫走得慢一半。
+      en: Water and foam in two textures, with the foam at half the speed.
+    - name: UVScrollWaterWaves
+      zh: 把 UVScrollWater 的水和 Waves 的波浪放進同一個 shader。
+      en: The water of UVScrollWater with the movement of Waves, in one shader.
+    - name: Plasma
+      zh: 把幾個 sin 加起來變成顏色，算的是物體在場景裡的位置。
+      en: Adds a few sines into a colour, from the position in the scene.
+    - name: VFPlasma
+      zh: 同樣的算式，算的是像素在畫面上的位置。
+      en: The same sum, from the place of the pixel on the screen.

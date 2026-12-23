@@ -1,0 +1,37 @@
+name: ostep-homework
+date: 2026-03-05
+dateNote: { zh: 我自己的第一個 commit, en: my own first commit }
+visibility: public
+highlight: true
+repo: https://github.com/evilryo0309/ostep-homework
+branch: playground
+mentions: [https://github.com/evilryo0309/ostep-code]
+stack: [C, Python]
+zh: 作業系統教科書 OSTEP 官方作業的 fork。我的解答在 `playground` 分支，涵蓋 CPU 排程、虛擬記憶體、執行緒和檔案系統。
+en: A fork of the official homework for OSTEP, the operating systems textbook, with my answers on the `playground` branch. They cover CPU scheduling, virtual memory, threads and file systems.
+credit:
+  zh: "課本是 Remzi H. Arpaci-Dusseau 和 Andrea C. Arpaci-Dusseau 寫的 [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/)。題目和模擬器也是他們的，出自[他們的作業 repo](https://github.com/remzi-arpacidusseau/ostep-homework)。"
+  en: "The book is [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/) by Remzi H. Arpaci-Dusseau and Andrea C. Arpaci-Dusseau. The questions and simulators are theirs too, from [their homework repo](https://github.com/remzi-arpacidusseau/ostep-homework)."
+built:
+  - { zh: 33 個章節各有一個 hw 資料夾，放解答、截圖和自己寫的程式。, en: "An hw folder in each of 33 chapters, with answers, screenshots and programs of my own." }
+  - { zh: "另外把第 2 章的官方範例程式重新排版、補上註解，放在 [ostep-code](https://github.com/evilryo0309/ostep-code/tree/playground/intro)。", en: "The official chapter 2 samples, reformatted and commented, in [ostep-code](https://github.com/evilryo0309/ostep-code/tree/playground/intro)." }
+learned:
+  - { zh: 磁碟的尋軌調快，總時間不一定變短。省下的時間常常只是變成等碟片轉到位。, en: "A faster disk seek does not always shorten the total. The time saved is often spent waiting for the platter to come round." }
+code:
+  file: file-integrity/hw/check-xor.c
+  lang: c
+  text: |
+    while ((bytes_read = fread(buffer, 1, BUFFER_SIZE, fp)) > 0)
+    {
+        for (size_t i = 0; i < bytes_read; i++)
+        {
+            checksum ^= buffer[i];
+        }
+    }
+  note: { zh: 第 45 章的習題：把檔案的每個位元組 XOR 起來當檢查碼。, en: "From chapter 45: XOR every byte of a file into one checksum." }
+cover:
+  tone: tint
+  hue: 62
+  scene: gantt
+  caption: { zh: 一顆 CPU 輪流執行四個行程。, en: One CPU takes turns with four processes. }
+pending: [article]

@@ -1,0 +1,14 @@
+name: ian-ags
+date: 2026-08-16
+visibility: private
+stack: [Python, Markdown]
+zh: 我的 Claude Code 工作設定，包含 skills、agents 和 hooks，其中大部分 skills 改自別人的專案。程式可以交給 agent 寫，什麼樣的改動不能過，由我先定成檢查。
+en: My Claude Code setup of skills, agents and hooks, with most of the skills adapted from other people's projects. Agents can write the code. I decide up front which changes must not pass, and turn that into checks.
+built:
+  - { zh: 一個看測試有沒有被動手腳的檢查。改動裡有測試被刪掉或被跳過，它就不給過。, en: "A check on the tests themselves. It fails a change that deletes a test or skips one." }
+  - { zh: 一個部署腳本，可以先試跑，也可以回復到上一次部署。, en: "A deploy script that can do a dry run first, and can roll back to the deploy before." }
+cover: { tone: tint, hue: 285 }
+images:
+  - file: ../../assets/shots/ian-ags-check.png
+    zh: 在一個示範用的小 repo 裡實際跑的結果。會員九折被改成八折，抓得到這個錯的測試卻被標成 skip，所以測試還是顯示 OK。檢查發現多了一個 skip，就擋下這個改動。
+    en: Real output from a small demo repo. A 10% member discount became 20%, and the test that would catch it was marked as skipped, so the tests still say OK. The check sees the new skip and stops the change.

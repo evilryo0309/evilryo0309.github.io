@@ -1,0 +1,12 @@
+name: ScrewMan
+date: 2014
+visibility: unpublished
+remaking: true
+zh: 我早期做的 2D 橫向捲軸跑酷遊戲，2014 年的作品。主角長得像一支螺絲，名字就是這樣來的。他一直往右跑，地圖邊跑邊生成，沒有終點，沿路吃金幣、躲障礙物。當年沒有放上 GitHub。我正在找舊檔案，找到就整理好放上來；如果找不到，就重做一次。
+en: An early game of mine from 2014, a 2D side-scrolling endless runner. The hero looks like a screw, which gave the game its name. He runs to the right through a map that is generated as he goes, picks up coins and dodges obstacles. It was never uploaded to GitHub. I am looking for the old files. If I find them, I will tidy them up and show them here. If not, I will build it again.
+cover:
+  tone: dark
+  hue: 235
+  scene: screw
+  caption: { zh: 照名字畫的一支螺絲，不是當年作品的畫面。, en: "A screw drawn from the name, not a picture of the original." }
+pending: [work]

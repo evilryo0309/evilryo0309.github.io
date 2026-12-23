@@ -1,0 +1,12 @@
+name: ZombieR
+date: 2014
+visibility: unpublished
+remaking: true
+zh: 3D 的恐怖殭屍生存遊戲，和 ScrewMan 同一年做的。我小時候很喜歡生存恐怖遊戲，所以自己做了一個。只有一個場景，玩家拿著一把槍，殭屍一波一波追過來，目標是活得愈久愈好。它也沒有放上 GitHub。舊檔案還在找，先替它留一個位置；如果找不到，也會重做一次。
+en: A 3D horror game about surviving zombies, made the same year as ScrewMan. I loved survival-horror games as a child, so I made one of my own. It has one scene. The player holds a gun, zombies keep coming in waves, and the aim is to survive as long as possible. It was never uploaded to GitHub either. I am still looking for the old files, and this keeps its place until then. If I cannot find them, I will build it again too.
+cover:
+  tone: tint
+  hue: 128
+  scene: hand
+  caption: { zh: 照名字畫的一隻手，不是當年作品的畫面。, en: "A hand drawn from the name, not a picture of the original." }
+pending: [work]

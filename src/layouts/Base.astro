@@ -1,0 +1,72 @@
+---
+import '../styles/site.css'
+import T from '../components/T.astro'
+import type { Both } from '../core/entry.ts'
+interface Props { title: Both; description: string; hue: number }
+const { title, description, hue } = Astro.props
+const here = Astro.url.pathname
+const absolute = (path: string) => new URL(path, Astro.site).href
+---
+<!doctype html>
+<html lang="zh-Hant" data-lang="zh" data-order="new" data-motion="off" data-title-zh={title.zh} data-title-en={title.en} style={`--h:${hue};--page-h:${hue}`}>
+  <head>
+    <meta charset="utf-8" />
+    {/* Not in site.css: the browser can draw the new page before that file arrives, and then it drops the transition. */}
+    <style is:inline>
+      @view-transition { navigation: auto; }
+      @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title.zh}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Ian Ho" />
+    <meta name="theme-color" content="#140c05" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ian Ho" />
+    <meta property="og:title" content={title.zh} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={absolute(here)} />
+    <meta property="og:image" content={absolute('/share.png')} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={absolute(here)} />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preload" href="/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/serif-tc.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      (() => {
+        const root = document.documentElement
+        const read = (k) => { try { return localStorage.getItem(k) } catch { return null } }
+        if (read('lang') === 'en') { root.dataset.lang = root.lang = 'en'; document.title = root.dataset.titleEn }
+        root.dataset.motion = read('motion') || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on')
+        // Not in main.ts: the browser can start the page turn before that file arrives.
+        addEventListener('pagereveal', ({ viewTransition }) => {
+          if (!viewTransition || root.dataset.motion === 'on') return
+          viewTransition.ready.catch(() => {})
+          viewTransition.skipTransition()
+        })
+      })()
+    </script>
+    <noscript><style is:inline>.switches, .order, .again { display: none !important }</style></noscript>
+  </head>
+  <body>
+    <a class="skip" href="#main"><T zh="跳到內容" en="Skip to content" /></a>
+    <header class="bar">
+      <a class="name" href="/">Ian Ho</a>
+      <span class="now" data-now aria-hidden="true"><canvas></canvas><span data-now-year></span></span>
+      <nav aria-label="主選單 Main">
+        <a href="/" aria-current={here === '/' ? 'page' : undefined}><T zh="作品" en="Work" /></a>
+        <a href="/all/" aria-current={here === '/all/' ? 'page' : undefined}><T zh="清單" en="List" /></a>
+        <a href="https://github.com/evilryo0309">GitHub</a>
+        <a class="wide" href="https://www.linkedin.com/in/evilryo0309/">LinkedIn</a>
+      </nav>
+      <div class="switches">
+        <button type="button" data-toggle="motion" class="motion"><span class="when-on"><T zh="暫停動畫" en="Pause motion" /></span><span class="when-off"><T zh="播放動畫" en="Play motion" /></span></button>
+        <button type="button" data-toggle="lang"><span class="t" lang="zh-Hant"><span lang="en"><span class="long">English</span><span class="short">EN</span></span></span><span class="t" lang="en"><span lang="zh-Hant">中文</span></span></button>
+      </div>
+    </header>
+    <slot />
+    <script>import '../client/main.ts'</script>
+  </body>
+</html>

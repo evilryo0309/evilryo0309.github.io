@@ -1,0 +1,28 @@
+name: kinder-track
+date: 2026-09-25
+visibility: private
+highlight: true
+stack: [TypeScript, React, Vite, Firebase]
+zh: 給一間幼兒園用的點名 PWA。老師在平板上點名，也可以替孩子選一隻怪獸或恐龍當夥伴；行政人員可以看所有班級、修正紀錄、匯出 CSV。
+en: A roll-call app for one kindergarten, built for tablets. Teachers take the roll and can pick a monster or a dinosaur as each child's buddy. Office staff see every class, correct records and export CSV.
+built:
+  - zh: 點名頁先把每個孩子顯示成出席，家長請過假的顯示成請假。老師只改不一樣的，再一次送出。
+    en: "The roll-call screen starts with every child shown as present, or on leave if a parent has asked for it. The teacher changes only what differs and sends it all at once."
+  - zh: 辦公室的今日總覽。老師一送出，各班人數就更新。
+    en: "The office's overview of the day. The numbers for a class change as soon as its teacher sends the roll."
+  - zh: 每次改點名都留下紀錄，寫明誰在什麼時候改成什麼。這些紀錄不能刪。
+    en: "Every change to a mark leaves a record of who changed it, when, and to what. Nobody can delete these records."
+learned:
+  - zh: 這個 app 沒有自己的伺服器，懂技術的人可以跳過畫面，直接對資料庫送要求。所以誰能看、誰能改，都寫在資料庫的存取規則裡，也有測試照這個方法去試。
+    en: "The app has no server of its own, so someone with the skills can skip its screens and talk straight to the database. Who may read and who may write is therefore set in the access rules at the database, and tests try to get in the same way."
+  - zh: 第一版不做離線點名。一個班可以有好幾位老師，離線時各記各的，連上線就得決定聽誰的。沒有網路時，它直接說沒有存到。
+    en: "The first version does not take the roll offline. A class can have more than one teacher, and two offline rolls would leave the app to pick a winner. With no internet, it says the mark was not saved."
+cover: { tone: tint, hue: 88 }
+images:
+  - { file: ../../assets/shots/kinder-track-roll-call.png, zh: 點名，示範資料, en: "Roll call, demo data" }
+  - { file: ../../assets/shots/kinder-track-circle.png, zh: 早安圈，示範資料, en: "Morning circle, demo data" }
+clip:
+  file: ../../assets/clips/kinder-track.gif
+  still: ../../assets/clips/kinder-track.png
+  zh: 左邊是老師的平板，兩個孩子改成遲到後送出。右邊是辦公室的螢幕，人數跟著更新。孩子、班級和老師都是虛構的。
+  en: "On the left, a teacher's tablet: two children are changed to late and the roll is sent. On the right, the office screen gets the new numbers. The children, classes and teachers are made up."
