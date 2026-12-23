@@ -19,6 +19,7 @@ export const AGREED: readonly string[] = [
   'ScrewMan',
   'ZombieR',
   'SockTuto',
+  'Laser Defender',
 ]
 
 export const isAgreed = (name: string, date: string): boolean => date > AGREED_ON || AGREED.includes(name)
