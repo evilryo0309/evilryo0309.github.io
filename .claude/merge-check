@@ -1,0 +1,6 @@
+npm ci
+npm test
+npm run build
+npm run check
+npm run test:build
+npm run test:browser
