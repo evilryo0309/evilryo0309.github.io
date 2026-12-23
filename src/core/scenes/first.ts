@@ -1,27 +1,5 @@
 import { H, W, type Point, type Scene, type Shape } from '../scene.ts'
-import { TAU, ease, frac, mix, range, swell } from '../kit.ts'
-
-const screw: Scene = {
-  seconds: 8, still: 0.1,
-  draw: (t) => {
-    const cx = 220
-    const out: Shape[] = [{ k: 'r', x: 0, y: 196, w: W, h: H - 196, fill: 'mute' }]
-    const half = 44
-    const pitch = 26
-    out.push({ k: 'r', x: cx - half + 10, y: 104, w: half * 2 - 20, h: H, fill: 'main' })
-    range(11).forEach((i) => {
-      const y = 104 + (i + frac(t * 6)) * pitch - pitch
-      if (y < 100) return
-      out.push({ k: 'p', close: true, pts: [[cx - half, y + 13], [cx + half, y - 3], [cx + half, y + 7], [cx - half, y + 23]], fill: 'accent' })
-    })
-    const wide = 104
-    out.push({ k: 'p', close: true, pts: [[cx - wide, 82], [cx + wide, 82], [cx + half - 10, 122], [cx - half + 10, 122]], fill: 'main' })
-    out.push({ k: 'r', x: cx - wide, y: 46, w: wide * 2, h: 30, r: 14, fill: 'main' }, { k: 'r', x: cx - wide, y: 62, w: wide * 2, h: 21, fill: 'main' })
-    const slot = Math.cos(t * 6 * TAU)
-    out.push({ k: 'r', x: cx - 15 + slot * 62, y: 42, w: mix(30, 18, Math.abs(slot)), h: 24, fill: 'ground' })
-    return out
-  },
-}
+import { TAU, ease, mix, range, swell } from '../kit.ts'
 
 const hand: Scene = {
   seconds: 9, still: 0.42,
@@ -49,4 +27,4 @@ const hand: Scene = {
   },
 }
 
-export const first = { screw, hand }
+export const first = { hand }
