@@ -58,3 +58,12 @@ test('started from the oldest work, the days run forward', () => {
   assert.equal(dayAtScroll(anchors, 200), dayNumber('2026-01-06'))
   assert.equal(dayAtScroll(anchors, 999), dayNumber('2026-01-11'))
 })
+
+test('between works of different years the date is that of the nearer work, never a year with no work', () => {
+  const anchors = [
+    { y: 0, day: dayNumber('2026-03-05') },
+    { y: 100, day: dayNumber('2022-06-19') },
+  ]
+  assert.equal(dayAtScroll(anchors, 45), dayNumber('2026-03-05'))
+  assert.equal(dayAtScroll(anchors, 55), dayNumber('2022-06-19'))
+})

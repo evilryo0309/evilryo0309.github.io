@@ -206,6 +206,8 @@ html .is-asleep .float { animation-play-state: paused; }
 .work-notes li + li { margin-top: 12px; }
 .work-code { max-width: 980px; }
 :is(.work-code, .prose) pre { margin-top: 18px; padding: 22px 26px; border-radius: 5px; font: 15px/1.7 ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; background: oklch(0.115 0.018 var(--h)) !important; }
+/* The theme draws comments half transparent, which is too faint to read. */
+pre span[style*='#8B8B8B94'] { color: #8b8b8b !important; }
 :is(.work-code, .prose) pre code { font: inherit; color: inherit; }
 .work-file { margin-top: 10px; font-size: 14px; overflow-wrap: anywhere; }
 .shots { display: flex; gap: 28px; align-items: flex-start; }
@@ -375,11 +377,13 @@ html .is-asleep .float { animation-play-state: paused; }
   .card-solo { container-type: inline-size; }
   .dock { display: none; }
   .work { display: flex; flex-direction: column; }
-  .work-top { display: block; padding: 0; }
-  .work-intro { padding: 20px var(--gutter) 0; }
+  .work-top { display: flex; flex-direction: column; gap: 0; padding: 20px 0 0; }
+  .work-intro { display: contents; }
+  .work-intro > * { margin-inline: var(--gutter); }
+  .work-intro > :is(.work-say, .plays, dl) { order: 1; }
   .work-name { margin-top: 10px; }
   .work-say, .work-say [lang='en'] { font-size: 17px; margin-top: 18px; }
-  .work-cover { margin-top: 32px; }
+  .work-cover { margin-top: 20px; }
   .work-cover .cover { border-radius: 0; }
   .work-cover figcaption { padding: 14px var(--gutter) 0; }
   .work-dial { display: none; }
