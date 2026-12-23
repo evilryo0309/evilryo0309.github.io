@@ -1,6 +1,6 @@
 name: Block Breaker
-date: 2026-12-23
-dateNote: { zh: 重做完成的日期。原作是 2018 年, en: the date of the remake. The original is from 2018 }
+date: 2018
+dateNote: { zh: 原作的年份。這個版本是 2026 年重做的, en: the year of the original. This version was remade in 2026 }
 visibility: public
 repo: https://github.com/evilryo0309/block-breaker
 demo: /demos/block-breaker/
@@ -37,4 +37,4 @@ clip:
 images:
   - file: ../../assets/shots/block-breaker.png
     zh: 第四關「鐘擺」，在電腦瀏覽器裡的樣子。外圈那塊有刻度的磚塊打不掉，會像鐘擺一樣來回擺。
-    en: "Level four in a computer's browser. The brick with tick marks on the outer edge cannot be broken, and swings like a pendulum."
+    en: "Level four in a computer's browser. The brick with tick marks on the outer edge cannot be broken, and swings like a pendulum. The game is in Chinese here."

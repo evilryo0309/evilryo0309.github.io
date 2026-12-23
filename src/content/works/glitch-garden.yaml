@@ -1,6 +1,6 @@
 name: Glitch Garden
-date: 2026-12-23
-dateNote: { zh: 做完的日期。2018 年開始，當時只做到選單, en: the date it was finished. It began in 2018 and stopped at its menus }
+date: 2018
+dateNote: { zh: 開始做的年份。當時只做到選單，2026 年才做完, en: the year it began. It stopped at its menus then and was finished in 2026 }
 visibility: public
 repo: https://github.com/evilryo0309/glitch-garden
 demo: /demos/glitch-garden/
@@ -37,4 +37,4 @@ clip:
 images:
   - file: ../../assets/shots/glitch-garden.png
     zh: 第四關「整點」，在電腦瀏覽器裡的樣子。左邊的大數字是現在能花的分鐘，最上面那條路的石頭快被大塊咬破了。
-    en: "Level four in a computer's browser. The large number is the minutes left to spend. In the top lane, a big glitch has almost bitten through a stone."
+    en: "Level four in a computer's browser. The large number is the minutes left to spend. In the top lane, a big glitch has almost bitten through a stone. The game is in Chinese here."

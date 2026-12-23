@@ -41,7 +41,7 @@ const works = defineCollection({
       built: z.array(both).default([]),
       learned: z.array(both).default([]),
       gallery: both.extend({ href: z.string().startsWith('/'), images: z.array(image()).min(1) }).optional(),
-      code: z.union([code, z.object({ none: both }).strict()]).optional(),
+      code: code.optional(),
       pending: z.array(z.union([z.enum(PENDING), both])).default([]),
       cover: z.object({
         tone: z.enum(['dark', 'tint', 'paper']).default('dark'),

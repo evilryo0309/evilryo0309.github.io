@@ -1,6 +1,6 @@
 name: First steps in Unity
-date: 2026-12-23
-dateNote: { zh: 重做完成的日期。原作是 2017 到 2018 年, en: the date of the remakes. The originals are from 2017 and 2018 }
+date: 2017
+dateNote: { zh: 第一個原作的年份。有一個是 2018 年的，這些版本都是 2026 年重做的, en: "the year of the first originals. One is from 2018, and these versions were all remade in 2026" }
 visibility: public
 repo: https://github.com/evilryo0309/number-wizard
 mentions:
@@ -53,10 +53,10 @@ clip:
 images:
   - file: ../../assets/shots/number-wizard.png
     zh: number-wizard 猜到第四次。圓盤上橘色的一段是還有可能的數字。
-    en: number-wizard on its fourth guess. The orange part of the dial is the numbers still possible.
+    en: number-wizard on its fourth guess. The orange part of the dial is the numbers still possible. The game is in Chinese here.
   - file: ../../assets/shots/number-wizard-ui.png
     zh: number-wizard-ui 還剩一次機會。下面的圓點是電腦還能猜幾次。
-    en: number-wizard-ui with one guess left. The dots count the guesses the computer still has.
+    en: number-wizard-ui with one guess left. The dots count the guesses the computer still has. The game is in Chinese here.
   - file: ../../assets/shots/text101.png
     zh: text101 的越獄故事走到第七個場景，要決定撬鎖還是上樓。
     en: "The prison story in text101 at its seventh scene: pick the lock, or climb the stairs."

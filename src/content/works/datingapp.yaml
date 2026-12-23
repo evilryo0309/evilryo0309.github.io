@@ -1,6 +1,6 @@
 name: DatingApp
-date: 2026-12-23
-dateNote: { zh: 加上自己的功能和新設計的日期。課程是 2022 年 10 月到 12 月跟著做的, en: the date of my own feature and the new design. I followed the course from October to December 2022 }
+date: 2022-10-29
+dateNote: { zh: 第一個 commit，當時跟著課程做。自己的功能和新設計是 2026 年加上的, en: "the first commit, made along the course. My own feature and the new design were added in 2026" }
 visibility: public
 repo: https://github.com/evilryo0309/DatingApp
 stack: ["C#", ASP.NET Core, Angular, SQLite]
@@ -37,7 +37,7 @@ clip:
 images:
   - file: ../../assets/shots/datingapp-members.png
     zh: 會員頁。每個人先給你看一句自己寫的話。
-    en: The members page. Each person shows you a line they wrote.
+    en: The members page. Each person shows you a line they wrote. The site is in Chinese.
   - file: ../../assets/shots/datingapp-line.png
     zh: 寧寧的頁面。滑到哪一句，就可以從哪一句接下去。
-    en: One member's page. Point at any line to answer it.
+    en: One member's page. Point at any line to answer it. The site is in Chinese.

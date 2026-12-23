@@ -9,8 +9,6 @@ built:
   - { zh: 依版本分成 5.x 和 6.x 兩個資料夾，裡面是組譯器、連結器、除錯器和編輯器。, en: "Two folders, 5.x and 6.x, holding assemblers, linkers, debuggers and an editor." }
 learned:
   - { zh: 當時學的是 MASM 組合語言。這裡只有工具，沒有練習的程式。, en: "MASM assembly was what I was learning. Only the tools are here, not any practice programs." }
-code:
-  none: { zh: 這裡沒有程式碼可看，因為裡面沒有一行是我寫的。, en: "No code to show here, because none of it is mine." }
 cover:
   tone: dark
   hue: 145

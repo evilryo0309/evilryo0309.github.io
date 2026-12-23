@@ -1,6 +1,6 @@
 name: Laser Defender
-date: 2026-12-23
-dateNote: { zh: 重做完成的日期。原作是 2018 年, en: the date of the remake. The original is from 2018 }
+date: 2018
+dateNote: { zh: 原作的年份。這個版本是 2026 年重做的, en: the year of the original. This version was remade in 2026 }
 visibility: public
 highlight: true
 repo: https://github.com/evilryo0309/laser-defender
@@ -12,11 +12,11 @@ credit:
   zh: 原作是跟著 GameDev.tv 的 [The Complete Unity Developer](https://gdev.tv/cudgithub) 課程做的。
   en: The original was made while taking [The Complete Unity Developer](https://gdev.tv/cudgithub) by GameDev.tv.
 built:
-  - { zh: 2018 年的版本是一波敵人一直重來，敵人只會往正下方開火。現在有四關和一個結局，站著不動會被瞄準，最後輸掉。, en: "The 2018 version repeated one wave forever, and the enemies only fired straight down. Now there are four levels and an ending, and a ship that stands still is aimed at and loses." }
+  - { zh: 2018 年的版本是一波敵人一直重來，敵人只會往正下方開火。現在有四關和一個結局，站著不動會被瞄準，最後輸掉。, en: "The 2018 version repeated one wave forever, and the enemies only fired straight down. Now there are four levels and an ending, and the enemies aim at a ship that stands still." }
   - { zh: 新的畫面。飛船腳下是一個大轉盤，分數寫在盤面上，擊落敵人時轉盤會往前走。, en: "A new look. The ship flies above a large dial that shows the score and turns as enemies go down." }
   - { zh: 圖由程式畫，聲音由程式合成。課程附的圖、字型和聲音都換掉了。, en: "Code draws the shapes and makes the sounds. The course's art, fonts and audio are all replaced." }
   - { zh: 手機按住發射、拖曳移動，電腦用鍵盤或滑鼠。, en: "On a phone, hold to fire and drag to move. On a computer, use the keys or the mouse." }
-  - { zh: 遊戲規則不能用到 Unity，用到就編譯不過，所以規則可以單獨測試。, en: "The game's rules cannot use Unity, or they do not compile, so tests can run them on their own." }
+  - { zh: 遊戲規則不能用到 Unity，用到就編譯不過，所以規則可以單獨測試。, en: "The game's rules are kept free of Unity (a rule that uses it does not compile), so tests can run them on their own." }
 code:
   file: Assets/LaserDefender/Rules/Battle.cs
   lang: csharp
@@ -37,4 +37,4 @@ clip:
 images:
   - file: ../../assets/shots/laser-defender.png
     zh: 第四關「大轉盤」，在電腦瀏覽器裡的樣子。大的那個敵人是這一關的頭目，外圈是它剩下的血量。
-    en: Level four in a computer's browser. The large enemy is the boss, and the ring around it is the health it has left.
+    en: Level four in a computer's browser. The large enemy is the boss, and the ring around it is the health it has left. The game is in Chinese here.
