@@ -1,6 +1,6 @@
 ---
 title: Drawing less of the map barely saved any memory
-summary: The iae map used too much memory on an integrated GPU. I guessed that it drew too much, and I was wrong. It went over the limit because it kept 128 copies of the same font image.
+summary: The iae map used too much memory on an integrated GPU. I guessed that it drew too much, and I was wrong. It went over the limit because it kept up to 128 copies of the same font image.
 ---
 
 iae draws code as a map you can zoom. Before I built the real version, I wanted to know one thing. Could web technology draw a very large codebase without running out of memory?
@@ -27,7 +27,7 @@ This also explains why my first guess was wrong. However few regions I drew, the
 
 The drawing library counted 1.3 MB for each copy. When I compared memory before and after the fix, each copy I removed had saved about 4 MB on the Intel Arc, three times what the library counted. The extra memory is outside what the library counts, and I did not look into why there is so much of it. The numbers from the library alone would have made the problem look smaller than it was.
 
-## One copy for every tile
+## One copy shared by every tile
 
 The fix was a single change. All tiles now share one font image. I compared the opening map on the Intel Arc, and every pixel was the same as before.
 
