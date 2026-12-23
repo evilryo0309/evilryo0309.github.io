@@ -10,7 +10,7 @@ images:
   - { file: ../../assets/shots/ledgerly-add.png, zh: 記帳，示範資料, en: "Adding an expense, demo data" }
   - { file: ../../assets/shots/ledgerly-reports.png, zh: 報表，示範資料, en: "Reports, demo data" }
   - { file: ../../assets/shots/ledgerly-budgets.png, zh: 預算，示範資料, en: "Budgets, demo data" }
+  - { file: ../../assets/shots/ledgerly-claude.png, zh: 跟 Claude 說一聲，它透過 MCP server 記下一筆 680 元的外食，App 的紀錄裡就有了。對話是用腳本重現的，這家人和金額都是虛構的, en: "Asked in Chinese to log NT$680 of dining out, Claude adds it through the MCP server, and it shows up in the app's history. A script re-created the conversation, and the family and the money are made up" }
 pending:
   - gif
   - demo
-  - { zh: 用 MCP server 記一筆帳的畫面, en: A picture of an expense added through its MCP server }
