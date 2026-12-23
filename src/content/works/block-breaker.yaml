@@ -1,6 +1,6 @@
 name: Block Breaker
-date: 2026-12-23
-dateNote: { zh: 重做完成的日期。原作是 2018 年, en: the date of the remake. The original is from 2018 }
+date: 2018
+dateNote: { zh: 原作的年份。這個版本是 2026 年重做的, en: the year of the original. This version was remade in 2026 }
 visibility: public
 repo: https://github.com/evilryo0309/block-breaker
 demo: /demos/block-breaker/

@@ -1,6 +1,6 @@
 name: First steps in Unity
-date: 2026-12-23
-dateNote: { zh: 重做完成的日期。原作是 2017 到 2018 年, en: the date of the remakes. The originals are from 2017 and 2018 }
+date: 2017
+dateNote: { zh: 第一個原作的年份。有一個是 2018 年的，這些版本都是 2026 年重做的, en: "the year of the first originals. One is from 2018, and these versions were all remade in 2026" }
 visibility: public
 repo: https://github.com/evilryo0309/number-wizard
 mentions:
