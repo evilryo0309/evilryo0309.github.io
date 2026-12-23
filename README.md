@@ -24,7 +24,7 @@ en: One line saying what it is.
 
 | 欄位 | 用途 |
 | --- | --- |
-| `site`、`demo` | 上線的網站、可以玩的 demo |
+| `site`、`demo` | 上線的網站、可以玩的 demo。放在 [demos](https://github.com/evilryo0309/demos) 的寫成 `/demos/paper-boat/` |
 | `built`、`learned` | 做了什麼、學到什麼 |
 | `gallery` | 連到另一頁畫廊的連結，和放在連結上面的幾張圖 |
 | `code` | 一段真的程式碼，和它的說明 |
@@ -38,6 +38,8 @@ en: One line saying what it is.
 | `highlight`、`remaking` | 放進首頁的精選、標成「重製中」 |
 
 `zh`、`en` 和其他文字欄位可以寫 `[字](網址)` 的連結。連到這個網站自己的檔案時從 `/` 寫起，例如 `[GIF](/clips/paper-boat.gif)`，檔案放在 `public/clips/`。不要寫完整的網址，那樣在上線前和本機預覽時打不開，`npm test` 會擋下來。
+
+`/demos/` 底下是 [demos](https://github.com/evilryo0309/demos) 那個 repo 發布的，不在這裡的 build 裡，所以 build 不檢查那些連結，本機預覽時也打不開。demo 上線以後，才把連結寫進作品。
 
 ## 加一篇文章或案例頁
 

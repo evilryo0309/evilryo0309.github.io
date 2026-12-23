@@ -19,4 +19,4 @@ const files = new Map(
 const problems = siteProblems(files, works)
 for (const p of problems) console.error(`✗ ${p}`)
 if (problems.length) process.exit(1)
-console.log(`✓ ${works.length} works on ${[...files.keys()].filter((f) => f.endsWith('.html')).length} pages; every link opens and every work is an agreed one`)
+console.log(`✓ ${works.length} works on ${[...files.keys()].filter((f) => f.endsWith('.html')).length} pages; every link within the site opens and every work is an agreed one`)
