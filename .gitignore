@@ -1,5 +1,7 @@
-_site
-.sass-cache
-.jekyll-cache
-.jekyll-metadata
-vendor
+node_modules
+dist
+.astro
+# Written by `npm run assets` before every build.
+public/fonts
+public/share.png
+src/generated

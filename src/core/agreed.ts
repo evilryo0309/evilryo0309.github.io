@@ -1,0 +1,22 @@
+export const AGREED_ON = '2026-12-23'
+
+export const AGREED: readonly string[] = [
+  'nonnai',
+  'studio',
+  'rebel.software',
+  'iae',
+  'ledgerly',
+  'kinder-track',
+  'ian-ags',
+  'Linux scheduler',
+  'ostep-homework',
+  'ShaderDevelopmentFromScratchForUnityWithCg',
+  'MASM-tools',
+  'FSharpTechBook2017',
+  'maven-project',
+  'tdd-practice',
+  'ScrewMan',
+  'ZombieR',
+]
+
+export const isAgreed = (name: string, date: string): boolean => date > AGREED_ON || AGREED.includes(name)
