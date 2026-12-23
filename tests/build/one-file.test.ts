@@ -54,7 +54,7 @@ test('new files alone give new pages', async (t) => {
   put('src/content/writing/folds/zh.md', head('摺法', "kind: article\nwork: tdd-practice\ndate: '2027-03-01'\n") + '## 第一摺\n\n內文。\n\n```csharp\nint a = 1;\n```\n')
   put('src/content/writing/folds/en.md', head('Folds') + '## First fold\n\nText.\n')
   put('src/content/writing/launch/zh.md', head('下水', "kind: case\nwork: tdd-practice\ndate: '2027-03-02'\n") + '過程。\n')
-  put('src/content/writing/launch/en.md', head('Launch') + 'How it went.\n')
+  put('src/content/writing/launch/en.md', head('Launch') + "How it went. It's afloat.\n")
   const { status, output } = build()
   assert.equal(status, 0, output)
 
@@ -79,6 +79,10 @@ test('new files alone give new pages', async (t) => {
     const page = read('work/ostep-homework/index.html')
     assert.match(page, />Code<[\s\S]{0,40}<a href="https:\/\/github\.com\/evilryo0309\/ostep-homework\/tree\/playground">/)
     assert.match(page, /href="https:\/\/github\.com\/evilryo0309\/ostep-homework\/blob\/playground\/file-integrity\/hw\/check-xor\.c"/)
+  })
+
+  await t.test('quotes stay straight, because the Chinese font draws curly ones a full character wide', () => {
+    assert.match(read('cases/launch/index.html'), /It's afloat\./)
   })
 
   await t.test('the old address and the Pages switch are still there', () => {
