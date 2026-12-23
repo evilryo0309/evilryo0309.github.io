@@ -1,0 +1,25 @@
+name: ai-coding-crash-course
+date: 2026-09-19
+visibility: private
+stack: [TypeScript, React, React Router, SQLite]
+zh: 課程裡有一個做儀表板的練習，這是我的版本。講師打開一頁，就能看到每門課的收入、學生數、完成率和測驗分數，還有等著回答的問題。[這段 14 秒的 GIF](https://evilryo0309.github.io/clips/ai-coding-crash-course.gif) 是它在電腦和手機上的樣子，裡面的人和課都是編的。
+en: My version of the course's dashboard exercise. An instructor opens one page and sees the revenue, students, completion and quiz scores of every course, and the questions that wait for an answer. [This 14-second GIF](https://evilryo0309.github.io/clips/ai-coding-crash-course.gif) shows it on a computer and on a phone, with made-up people and courses.
+credit:
+  zh: 練習和整個課程平台都來自 Matt Pocock 的 [AI Coding Crash Course](https://www.aihero.dev/workshops/ai-coding-crash-course)。
+  en: The exercise and the course platform around it are from [AI Coding Crash Course](https://www.aihero.dev/workshops/ai-coding-crash-course) by Matt Pocock.
+built:
+  - { zh: 一排總數：收入、學生數、完成率和測驗分數。修了好幾門課的學生只算一個人。, en: "A row of totals for revenue, students, completion and quiz scores. A student who takes several courses counts once." }
+  - { zh: 一張比較每門課的表格。還沒有人做過測驗的課寫「—」，不寫 0%。, en: "A table that compares the courses. A course whose quizzes nobody has taken shows a dash, not 0%." }
+  - { zh: 等最久的三個問題，和總共還有幾題沒回答。, en: "The three questions that have waited longest, and how many wait in all." }
+  - { zh: 跟這個網站同一套樣子的重新設計。完成率和測驗分數畫成圓盤，在手機上表格的每一列會變成一塊。, en: "A redesign in the same style as this site. Completion and quiz scores are discs, and on a phone each table row becomes a block." }
+cover: { tone: tint, hue: 72 }
+images:
+  - file: ../../assets/shots/dashboard-wide.png
+    zh: 儀表板的上半頁，示範資料
+    en: The top of the dashboard, demo data
+  - file: ../../assets/shots/dashboard-table.png
+    zh: 比較每門課的表格和等著回答的問題，示範資料
+    en: The table of courses and the questions that wait, demo data
+  - file: ../../assets/shots/dashboard-phone.png
+    zh: 手機上的樣子，示範資料
+    en: On a phone, demo data
