@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { screensIn } from '../src/core/frame.ts'
+import { screensIn, wakeAt } from '../src/core/frame.ts'
 
 const COVER = 11 / 8
 const sets = { 'one wide window': [1280 / 780], 'one phone': [0.49], 'three phones': [0.49, 0.49, 0.49], 'a tablet and a phone': [900 / 978, 900 / 1439], 'three windows': [1.6, 1.6, 1.6] }
@@ -15,3 +15,9 @@ for (const [name, ratios] of Object.entries(sets)) {
     assert.ok(height > 20, 'too small to see')
   })
 }
+
+test('a cover wakes once its pictures show by more than they drift', () => {
+  for (const [height, shown] of [[78, 0.1412], [50, 0.27], [20, 0.408]] as const) {
+    assert.ok(Math.abs(wakeAt(height) - shown) < 1e-9, `pictures ${height}% of the cover high: ${wakeAt(height)}`)
+  }
+})
