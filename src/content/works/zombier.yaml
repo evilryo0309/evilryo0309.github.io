@@ -1,12 +1,36 @@
 name: ZombieR
 date: 2014
-visibility: unpublished
-remaking: true
-zh: 3D 的恐怖殭屍生存遊戲，和 ScrewMan 同一年做的。我小時候很喜歡生存恐怖遊戲，所以自己做了一個。只有一個場景，玩家拿著一把槍，殭屍一波一波追過來，目標是活得愈久愈好。它也沒有放上 GitHub。舊檔案還在找，先替它留一個位置；如果找不到，也會重做一次。
-en: A 3D horror game about surviving zombies, made the same year as ScrewMan. I loved survival-horror games as a child, so I made one of my own. It has one scene. The player holds a gun, zombies keep coming in waves, and the aim is to survive as long as possible. It was never uploaded to GitHub either. I am still looking for the old files, and this keeps its place until then. If I cannot find them, I will build it again too.
-cover:
-  tone: tint
-  hue: 128
-  scene: hand
-  caption: { zh: 照名字畫的一隻手，不是當年作品的畫面。, en: "A hand drawn from the name, not a picture of the original." }
-pending: [work]
+dateNote: { zh: 原作大約的年份。這個版本是 2026 年重做的, en: about the year of the original. This version was remade in 2026 }
+visibility: public
+repo: https://github.com/evilryo0309/ZombieR
+demo: /demos/zombier/
+stack: [Unity, "C#", WebGL]
+zh: 3D 的恐怖殭屍生存遊戲，2014 年左右做的。我小時候很喜歡生存恐怖遊戲，所以自己做了一個。只有一個場景，玩家拿著一把槍，殭屍一波一波追過來，目標是活得愈久愈好。當年的檔案已經遺失。因為還是喜歡，2026 年憑記憶重做成瀏覽器遊戲。場景、槍和一直來的殭屍照舊，畫面和聲音都是新的。
+en: A 3D horror game about surviving zombies, made around 2014. I loved survival-horror games as a child, so I made one of my own. It has one scene. The player holds a gun, zombies keep coming in waves, and the aim is to survive as long as possible. The old files are lost, so I remade it from memory in 2026 as a browser game, for the love of it. The one scene, the gun and the endless zombies are as they were. The art and the sound are new.
+built:
+  - { zh: 墓園是重做時新加的，排成一個時鐘。每 25 秒敲一次，每敲一次就來更多。兩點開始有跑的，四點開始有大隻的。, en: "New in the remake: a graveyard laid out as a clock. It strikes every 25 seconds, and each hour sends more. Runners come from two o'clock and big ones from four." }
+  - { zh: 提燈的光就是體力，越少越暗、越窄。, en: "The light of the lamp is the player's health. The less there is, the dimmer and narrower it gets." }
+  - { zh: 清空墓園會亮起一盞燈。拿了可以補體力，但下一批會提早到。, en: "An empty graveyard lights a lamp. Taking it heals a hit, but the next wave comes sooner." }
+  - { zh: 難度也有測試。自動玩家各玩五夜，小心的要比新手活得久得多，但沒有人能永遠活著。, en: "The difficulty has tests too. Automatic players play five nights each. The careful one has to last much longer than the beginner, and nobody may live forever." }
+  - { zh: 手機用兩隻拇指玩，電腦用鍵盤或滑鼠。模型由程式搭出來，聲音由程式合成。, en: "Two thumbs on a phone, keys or a mouse on a computer. Code builds the models and makes the sounds." }
+code:
+  file: Assets/ZombieR/Rules/Night.cs
+  lang: csharp
+  text: |
+    var fair = new List<int>();
+    for (var i = 0; i < Yard.Graves.Count; i++)
+        if (Vector2.Distance(Yard.Graves[i], Player.At) >= FairDistance) fair.Add(i);
+    if (fair.Count > 1) fair.Remove(lastGrave);
+    if (fair.Count == 0) return;
+    lastGrave = fair[dice.Pick(fair.Count)];
+  note: { zh: 決定下一隻殭屍從哪座墳爬出來。離玩家太近的不算；只要還有別座，也不會連續兩次用同一座。, en: "This picks the grave the next zombie climbs out of. A grave too close to the player is out, and so is the one used last if there is another." }
+cover: { tone: dark }
+images:
+  - file: ../../assets/shots/zombier.png
+    zh: 重做版的四點整，在電腦瀏覽器裡的樣子。鐘塔的指針就是遊戲的時間。不是當年的畫面。
+    en: Four o'clock in the remake, in a computer's browser. The hands on the tower show the time in the game. This is not a picture of the original.
+clip:
+  file: ../../assets/clips/zombier.gif
+  still: ../../assets/clips/zombier.png
+  zh: 重做版四點之後的 10 秒。轉盤上的紫色小點指出殭屍在哪一邊。由自動玩家操作。
+  en: Ten seconds of the remake, after four o'clock. The purple dots on the dial show which side each zombie is on. An automatic player is at the controls.
