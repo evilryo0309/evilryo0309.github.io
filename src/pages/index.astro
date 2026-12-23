@@ -20,7 +20,7 @@ const tied = ['ian-ags', 'iae', 'studio', 'rebel-software'].map((slug) => {
 })
 const named = (between: string, last: string) => tied.map((w, i) => `<a href="${w.href}">${w.name}</a>${i === tied.length - 1 ? '' : i === tied.length - 2 ? last : between}`).join('')
 ---
-<Base title={{ zh: 'Ian Ho 的作品展', en: 'Ian Ho, a gallery of side projects' }} description={`這裡是 Ian Ho 的作品展：${oldest} 年到現在的 ${count} 件 side project。`} hue={works[0]!.hue}>
+<Base title={{ zh: 'Ian Ho 的作品展', en: 'Ian Ho, a gallery of side projects' }} description={{ zh: `這裡是 Ian Ho 的作品展：${oldest} 年到現在的 ${count} 件 side project。`, en: `Ian Ho’s gallery of ${count} side projects since ${oldest}.` }} hue={works[0]!.hue}>
   <div class="sky" aria-hidden="true" data-sky data-first={range.first} data-last={range.last}>
     <i class="horizon"></i>
     <canvas data-disc></canvas>

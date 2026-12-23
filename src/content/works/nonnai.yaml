@@ -3,6 +3,7 @@ date: 2026-12-12
 visibility: private
 highlight: true
 demo: /demos/nonnai/
+demoInChinese: true
 demoNote:
   zh: 示範版。餐廳和資料都是虛構的，回答是錄好的重播。背後沒有模型，也沒有伺服器，所以只能選題目，不能自己打。
   en: "A demo. The restaurant and its data are made up, and the answers are recordings. There is no model and no server behind it, so you pick a question and cannot type your own."

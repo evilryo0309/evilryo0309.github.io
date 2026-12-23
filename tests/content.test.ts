@@ -22,6 +22,11 @@ test('no work links to this site by its full address, which opens nothing before
   assert.deepEqual(linked.map((w) => w.slug), [])
 })
 
+test('no work sends the reader to a bare GIF file', () => {
+  const linked = works.filter((w) => /\]\([^)]*\.gif\)/.test(JSON.stringify(w)))
+  assert.deepEqual(linked.map((w) => w.slug), [])
+})
+
 test('the scheduler experiment stands at the date Ian gave it', () => {
   assert.equal(works.find((w) => w.slug === 'linux-scheduler')?.date, '2026-05-30')
 })

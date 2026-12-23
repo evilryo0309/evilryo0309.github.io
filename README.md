@@ -24,13 +24,14 @@ en: One line saying what it is.
 
 | 欄位 | 用途 |
 | --- | --- |
-| `site`、`demo` | 上線的網站、可以玩的 demo。放在 [demos](https://github.com/evilryo0309/demos) 的寫成 `/demos/paper-boat/` |
-| `demoNote` | 寫在 demo 連結下面的說明，例如資料是虛構的、沒有連到真的後端 |
+| `site`、`demo` | 上線的網站、可以玩的 demo。放在 [demos](https://github.com/evilryo0309/demos) 的寫成 `/demos/paper-boat/`，作品頁會有試玩的按鈕，英文頁會自己加上 `?lang=en`。有好幾個時寫成清單，每個寫 `name` 和 `href` |
+| `demoInChinese` | demo 沒有英文版時寫 `true`，英文頁就不加 `?lang=en` |
+| `demoNote` | 寫在試玩按鈕下面的說明，例如資料是虛構的、沒有連到真的後端 |
 | `built`、`learned` | 做了什麼、學到什麼 |
 | `gallery` | 連到另一頁畫廊的連結，和放在連結上面的幾張圖 |
 | `code` | 一段真的程式碼，和它的說明 |
 | `images` | 畫面截圖，放在 `src/assets/shots/`，只用示範資料 |
-| `clip` | 一段操作的 GIF（`file`）和它的一格靜止畫面（`still`），放在 `src/assets/clips/`，只用示範資料。捲到附近才載入 GIF，關掉動畫時只顯示靜止畫面 |
+| `clip` | 一段操作的 GIF（`file`）和它的一格靜止畫面（`still`），放在 `src/assets/clips/`，只用示範資料。有好幾段時寫成清單。捲到附近才載入 GIF，關掉動畫時只顯示靜止畫面 |
 | `cover` | 封面的底色、色相和動畫（`src/core/scenes/`） |
 | `branch` | 作品不在預設分支時，寫分支的名字。程式碼連結和 `code` 的檔案連結都會指到那裡 |
 | `credit` | 跟著誰的教材做的 |
@@ -38,7 +39,7 @@ en: One line saying what it is.
 | `mentions` | 文字裡連到的其他 repo。只有 public 的作品能寫 |
 | `highlight`、`remaking` | 放進首頁的精選、標成「重製中」 |
 
-`zh`、`en` 和其他文字欄位可以寫 `[字](網址)` 的連結。連到這個網站自己的檔案時從 `/` 寫起，例如 `[GIF](/clips/paper-boat.gif)`，檔案放在 `public/clips/`。不要寫完整的網址，那樣在上線前和本機預覽時打不開，`npm test` 會擋下來。
+`zh`、`en` 和其他文字欄位可以寫 `[字](網址)` 的連結。連到這個網站自己的檔案時從 `/` 寫起，例如 `[shader](/shaders/)`。不要寫完整的網址，那樣在上線前和本機預覽時打不開，`npm test` 會擋下來。
 
 `/demos/` 底下是 [demos](https://github.com/evilryo0309/demos) 那個 repo 發布的，不在這裡的 build 裡，所以 build 不檢查那些連結，本機預覽時也打不開。demo 上線以後，才把連結寫進作品。
 

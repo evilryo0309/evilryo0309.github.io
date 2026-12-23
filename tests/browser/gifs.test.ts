@@ -1,9 +1,11 @@
 import { after, test } from 'node:test'
 import assert from 'node:assert/strict'
 import type { Page } from 'playwright-core'
+import { readWorks } from '../../scripts/read-works.ts'
 import { DESKTOP, PHONE, open, shut } from './browser.ts'
 
-const WITH_A_GIF = ['kinder-track', 'ledgerly', 'nonnai']
+const FLAGSHIPS = ['kinder-track', 'ledgerly', 'nonnai']
+const WITH_A_GIF = readWorks().filter((w) => w.clip && !Array.isArray(w.clip)).map((w) => w.slug)
 const NARROW = { width: 320, height: 640 }
 
 after(shut)
@@ -27,7 +29,7 @@ const shown = (page: Page) => page.evaluate(async () => {
   const { left, top, width, height } = frame.getBoundingClientRect()
   const img = document.elementFromPoint(left + width / 2, top + height / 2) as HTMLImageElement
   await img.decode()
-  return { gif: img.currentSrc.endsWith('.gif'), alt: img.getAttribute('alt'), ratio: width / height, own: img.naturalWidth / img.naturalHeight, fills: Math.abs(img.offsetWidth - width) < 1 && Math.abs(img.offsetHeight - height) < 1 }
+  return { gif: img.currentSrc.endsWith('.gif'), alt: img.getAttribute('alt'), ratio: width / height, own: img.naturalWidth / img.naturalHeight, stretched: img.offsetWidth > img.naturalWidth + 1, fills: Math.abs(img.offsetWidth - width) < 1 && Math.abs(img.offsetHeight - height) < 1 }
 })
 
 for (const slug of WITH_A_GIF) test(`${slug} loads its GIF only near the screen, and shows it whole`, async (t) => {
@@ -35,9 +37,30 @@ for (const slug of WITH_A_GIF) test(`${slug} loads its GIF only near the screen,
     const { page, errors, close } = await open(`/work/${slug}/`, { size, before: pushAway, until: 'networkidle' })
     assert.equal(await gifsAsked(page), 0)
     await toClip(page)
-    const { gif, ratio, own, fills } = await shown(page)
+    const { gif, ratio, own, fills, stretched } = await shown(page)
     assert.ok(gif && fills)
+    assert.equal(stretched, false, 'shown larger than it was made')
     assert.ok(Math.abs(ratio / own - 1) < 0.02, `shown at ${ratio}, made at ${own}`)
+    assert.deepEqual(errors, [])
+    await close()
+  })
+})
+
+test('the works with moving pictures play them on their own page', () => {
+  for (const slug of ['ai-coding-crash-course', 'block-breaker', 'datingapp', 'glitch-garden', 'iae', 'kinder-track', 'laser-defender', 'ledgerly', 'nonnai', 'screwman', 'zombier']) assert.ok(WITH_A_GIF.includes(slug), slug)
+})
+
+test('a work with two clips plays both', async (t) => {
+  for (const size of [PHONE, DESKTOP]) await t.test(`${size.width}px`, async () => {
+    const { page, errors, close } = await open('/work/first-steps-in-unity/', { size })
+    const frames = await page.locator('.clip-frame').all()
+    assert.equal(frames.length, 2)
+    for (const frame of frames) {
+      await frame.scrollIntoViewIfNeeded()
+      const gif = frame.locator('img[src$=".gif"]')
+      await gif.waitFor()
+      assert.ok(await gif.evaluate(async (img: HTMLImageElement) => { await img.decode(); return img.offsetWidth <= img.naturalWidth + 1 }))
+    }
     assert.deepEqual(errors, [])
     await close()
   })
@@ -87,7 +110,7 @@ test('each GIF says what it shows, in the language the page is in', async (t) =>
 })
 
 test('the three flagship pages promise nothing that is still to come', async (t) => {
-  for (const slug of WITH_A_GIF) await t.test(slug, async () => {
+  for (const slug of FLAGSHIPS) await t.test(slug, async () => {
     const { page, close } = await open(`/work/${slug}/`)
     assert.equal(await page.locator('.pending, .mark-pending').count(), 0)
     await close()

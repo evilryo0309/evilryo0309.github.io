@@ -13,7 +13,7 @@ const count = chapters.reduce((sum, c) => sum + c.data.shaders.length, 0)
 const stills = import.meta.glob<ImageMetadata>('../../assets/shaders/*/*.webp', { eager: true, import: 'default' })
 const clips = import.meta.glob<string>('../../assets/shaders/*/*.mp4', { eager: true, import: 'default', query: '?url' })
 ---
-<Base title={{ zh: `${count} 個 shader｜Ian Ho`, en: `${count} shaders | Ian Ho` }} description={`Ian Ho 跟著課程寫的 ${count} 個 Unity shader，一個一格，每一格都有畫面和原始碼。`} hue={w.hue}>
+<Base title={{ zh: `${count} 個 shader｜Ian Ho`, en: `${count} shaders | Ian Ho` }} description={{ zh: `Ian Ho 跟著課程寫的 ${count} 個 Unity shader，一個一格，每一格都有畫面和原始碼。`, en: `${count} Unity shaders Ian Ho wrote while following a course, each with a picture and its source.` }} hue={w.hue}>
   <main id="main" class="gallery">
     <div class="gallery-top">
       <h1><T zh={`${count} 個 shader`} en={`${count} shaders`} /></h1>
