@@ -12,7 +12,7 @@ const { p, w } = Astro.props
 const Zh = (await render((await getEntry('writing', `${p.slug}/zh`))!)).Content
 const En = (await render((await getEntry('writing', `${p.slug}/en`))!)).Content
 ---
-<Base title={{ zh: `${p.title.zh}｜Ian Ho`, en: `${p.title.en} | Ian Ho` }} description={p.summary.zh} hue={w.hue}>
+<Base title={{ zh: `${p.title.zh}｜Ian Ho`, en: `${p.title.en} | Ian Ho` }} description={p.summary} hue={w.hue}>
   <main id="main" class:list={['piece', `piece-${p.kind}`]}>
     <article>
       <div class="piece-top">

@@ -9,6 +9,7 @@ function speak(lang: 'zh' | 'en') {
   root.dataset.lang = lang
   root.lang = lang === 'en' ? 'en' : 'zh-Hant'
   document.title = lang === 'en' ? root.dataset.titleEn! : root.dataset.titleZh!
+  for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[data-zh]')) meta.content = meta.dataset[lang]!
   for (const img of document.querySelectorAll<HTMLImageElement>('img[data-alt-en]')) {
     img.dataset.altZh ??= img.alt
     img.alt = lang === 'en' ? img.dataset.altEn! : img.dataset.altZh
@@ -28,7 +29,7 @@ export function startSwitches() {
     speak(root.dataset.lang === 'en' ? 'zh' : 'en')
     save('localStorage', 'lang', root.dataset.lang!)
   })
-  if (root.dataset.lang === 'en') speak('en')
+  speak(root.dataset.lang === 'en' ? 'en' : 'zh')
   // The Back button can restore the page as it was left, before a choice made on a later page.
   addEventListener('pageshow', (e) => {
     if (!e.persisted) return

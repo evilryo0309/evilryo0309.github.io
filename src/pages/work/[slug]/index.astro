@@ -26,7 +26,7 @@ const beside = [{ q: newer, zh: '再新一點', en: 'Newer' }, { q: older, zh: '
 const bare = (url: string) => url.replace(/^https:\/\/|\/$/g, '')
 const caption = w.images.length === 1 ? w.images[0] : w.images.length ? undefined : w.cover.caption
 ---
-<Base title={{ zh: `${w.name}｜Ian Ho`, en: `${w.name} | Ian Ho` }} description={plain(w.zh)} hue={w.hue}>
+<Base title={{ zh: `${w.name}｜Ian Ho`, en: `${w.name} | Ian Ho` }} description={{ zh: plain(w.zh), en: plain(w.en) }} hue={w.hue}>
   <main id="main" class="work">
     <div class="work-top">
       <div class="work-intro">

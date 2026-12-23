@@ -2,9 +2,11 @@
 import '../styles/site.css'
 import T from '../components/T.astro'
 import type { Both } from '../core/entry.ts'
-interface Props { title: Both; description: string; hue: number }
+import { shareText, shareTitle } from '../core/share.ts'
+interface Props { title: Both; description: Both; hue: number }
 const { title, description, hue } = Astro.props
 const here = Astro.url.pathname
+const text = { content: shareText(description), 'data-zh': description.zh, 'data-en': description.en }
 const absolute = (path: string) => new URL(path, Astro.site).href
 ---
 <!doctype html>
@@ -18,13 +20,15 @@ const absolute = (path: string) => new URL(path, Astro.site).href
     </style>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title.zh}</title>
-    <meta name="description" content={description} />
+    <meta name="description" {...text} />
     <meta name="author" content="Ian Ho" />
     <meta name="theme-color" content="#140c05" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ian Ho" />
-    <meta property="og:title" content={title.zh} />
-    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content={shareTitle(title)} data-zh={title.zh} data-en={title.en} />
+    <meta property="og:description" {...text} />
     <meta property="og:url" content={absolute(here)} />
     <meta property="og:image" content={absolute('/share.png')} />
     <meta property="og:image:width" content="1200" />
