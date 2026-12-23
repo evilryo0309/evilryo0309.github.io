@@ -27,7 +27,7 @@ const shown = (page: Page) => page.evaluate(async () => {
   const { left, top, width, height } = frame.getBoundingClientRect()
   const img = document.elementFromPoint(left + width / 2, top + height / 2) as HTMLImageElement
   await img.decode()
-  return { gif: img.currentSrc.endsWith('.gif'), ratio: width / height, own: img.naturalWidth / img.naturalHeight, fills: Math.abs(img.offsetWidth - width) < 1 && Math.abs(img.offsetHeight - height) < 1 }
+  return { gif: img.currentSrc.endsWith('.gif'), alt: img.getAttribute('alt'), ratio: width / height, own: img.naturalWidth / img.naturalHeight, fills: Math.abs(img.offsetWidth - width) < 1 && Math.abs(img.offsetHeight - height) < 1 }
 })
 
 for (const slug of WITH_A_GIF) test(`${slug} loads its GIF only near the screen, and shows it whole`, async (t) => {
@@ -63,6 +63,27 @@ test('the pause button puts the still back, and pressing it again plays the GIF'
   await page.locator('[data-toggle="motion"]').click()
   assert.equal((await shown(page)).gif, true)
   await close()
+})
+
+const caption = (page: Page) => page.locator('.clip figcaption').innerText()
+const says = async (page: Page) => { const { gif, alt } = await shown(page); return { gif, alt } }
+
+test('each GIF says what it shows, in the language the page is in', async (t) => {
+  for (const slug of WITH_A_GIF) await t.test(slug, async () => {
+    const { page, close } = await open(`/work/${slug}/`)
+    await toClip(page)
+    const zh = await caption(page)
+    assert.deepEqual(await says(page), { gif: true, alt: zh })
+    await page.locator('[data-toggle="lang"]').click()
+    const en = await caption(page)
+    assert.notEqual(en, zh)
+    assert.deepEqual(await says(page), { gif: true, alt: en })
+    await page.locator('[data-toggle="motion"]').click()
+    await page.locator('[data-toggle="lang"]').click()
+    await page.locator('[data-toggle="motion"]').click()
+    assert.deepEqual(await says(page), { gif: true, alt: zh })
+    await close()
+  })
 })
 
 test('the three flagship pages promise nothing that is still to come', async (t) => {
