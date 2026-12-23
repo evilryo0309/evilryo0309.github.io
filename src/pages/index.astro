@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro'
+import Card from '../components/Card.astro'
+import Cover from '../components/Cover.astro'
+import Marks from '../components/Marks.astro'
+import Order from '../components/Order.astro'
+import T from '../components/T.astro'
+import { packRows } from '../core/layout.ts'
+import { loadWorks } from '../works.ts'
+
+const { works, range } = await loadWorks()
+const years = [...Map.groupBy(works, (w) => w.year)]
+const oldest = works.at(-1)!.year
+const count = works.length
+const highlights = works.filter((w) => w.highlight)
+const tied = ['ian-ags', 'iae', 'studio', 'rebel-software'].map((slug) => {
+  const w = works.find((w) => w.slug === slug)
+  if (!w) throw new Error(`the opening names ${slug}, which is not a work here`)
+  return w
+})
+const named = (between: string, last: string) => tied.map((w, i) => `<a href="${w.href}">${w.name}</a>${i === tied.length - 1 ? '' : i === tied.length - 2 ? last : between}`).join('')
+---
+<Base title={{ zh: 'Ian Ho 的作品展', en: 'Ian Ho, a gallery of side projects' }} description={`這裡是 Ian Ho 的作品展：${oldest} 年到現在的 ${count} 件 side project。`} hue={works[0]!.hue}>
+  <div class="sky" aria-hidden="true" data-sky data-first={range.first} data-last={range.last}>
+    <i class="horizon"></i>
+    <canvas data-disc></canvas>
+  </div>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-what">
+        <h1><T zh="Ian Ho 的作品展" en="Ian Ho’s gallery" /></h1>
+        <p><T zh={`${oldest} 年到現在的 ${count} 件 side project，還會一直加下去。`} en={`${count} side projects since ${oldest}, and more to come.`} /></p>
+      </div>
+      <div class="hero-disc" data-disc-home></div>
+      <div class="hero-say">
+        <p class="hero-line">
+          <span class="t" lang="zh-Hant"><span>當 <span lang="en">agent</span> 寫了</span><span>大部分的程式，</span><span>稀缺的能力是</span><span>把決定做好。</span></span>
+          <span class="t" lang="en"><span>When agents write</span><span>most of the code,</span><span>the scarce skill is</span><span>deciding well.</span></span>
+        </p>
+        <p class="hero-tie">
+          <span class="t" lang="zh-Hant">2026 年有四件作品圍著這句話：<Fragment set:html={named('、', ' 和 ')} />。</span>
+          <span class="t" lang="en">Four works from 2026 gather around that line: <Fragment set:html={named(', ', ' and ')} />.</span>
+        </p>
+        <p class="hero-links">
+          <a href="https://github.com/evilryo0309">GitHub</a>
+          <a href="https://www.linkedin.com/in/evilryo0309/">LinkedIn</a>
+        </p>
+      </div>
+      <section class="reel" aria-labelledby="reel">
+        <h2 id="reel"><T zh="精選" en="Highlights" /></h2>
+        <ul>
+          {highlights.map((w) => (
+            <li><a href={w.href}>
+              <Cover w={w} eager sizes="(max-width: 860px) 56vw, 18vw" />
+              <span class="reel-name">{w.name}</span><Marks w={w} />
+            </a></li>
+          ))}
+        </ul>
+      </section>
+    </section>
+
+    <div class="journey" data-journey>
+      <header class="journey-head" id="timeline">
+        <p class="when-new"><T zh="往下捲，時間往回走。" en="Scroll down, and time runs backwards." /></p>
+        <p class="when-old"><T zh={`從 ${oldest} 年出發，往下捲就是後來。`} en={`Starting in ${oldest}. Scroll down for what came after.`} /></p>
+        <Order oldest={oldest} />
+      </header>
+      {years.map(([year, its]) => (
+        <section class="year" id={`y${year}`} aria-labelledby={`h${year}`} style={`--h:${its[0]!.hue}`}>
+          <h2 id={`h${year}`} class="year-title">{year}</h2>
+          {packRows(its).map((row) => (
+            <div class={`row row-${row.kind}`}>
+              {row.items.map((w) => <Card w={w} kind={row.kind} />)}
+            </div>
+          ))}
+        </section>
+      ))}
+      <footer class="end">
+        <div class="when-new">
+          <p class="end-line"><T zh="這裡是起點。" en="This is where it starts." /></p>
+          <p class="again"><button type="button" data-order-to="old" data-oldest={oldest}><T zh={`從 ${oldest} 年往現在再走一次`} en={`Walk it again, from ${oldest} to now`} /></button></p>
+        </div>
+        <div class="when-old">
+          <p class="end-line"><T zh="走到現在了，下一件還在做。" en="That is now. The next one is under way." /></p>
+          <p class="again"><button type="button" data-order-to="new"><T zh="從最新的往回走" en="Walk back from the newest" /></button></p>
+        </div>
+        <p class="end-links">
+          <a href="/all/"><T zh={`${count} 件的清單`} en={`All ${count} in a list`} /></a>
+          <a href="/diary/2021/04/07/learning-footprint.html"><T zh="2021 年的第一篇文章" en="The first post, from 2021" /></a>
+          <a href="https://github.com/evilryo0309">GitHub</a>
+          <a href="https://www.linkedin.com/in/evilryo0309/">LinkedIn</a>
+        </p>
+      </footer>
+    </div>
+  </main>
+
+  <div class="dock" data-dock>
+    <Order oldest={oldest} />
+    <nav class="years" aria-label="年份 Years" data-years>
+      {years.map(([y]) => <a href={`#y${y}`} data-year={y}>{y}</a>)}
+    </nav>
+  </div>
+</Base>

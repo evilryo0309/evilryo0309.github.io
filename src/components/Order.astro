@@ -1,0 +1,9 @@
+---
+import T from './T.astro'
+interface Props { oldest: number }
+const { oldest } = Astro.props
+---
+<div class="order" role="group" aria-label="時間順序 Order">
+  <button type="button" data-order-to="new" aria-pressed="true"><T zh="從最新開始" en="Start from the newest" /></button>
+  <button type="button" data-order-to="old" data-oldest={oldest} aria-pressed="false"><T zh={`從 ${oldest} 開始`} en={`Start from ${oldest}`} /></button>
+</div>

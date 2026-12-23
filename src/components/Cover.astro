@@ -1,0 +1,27 @@
+---
+import { Picture } from 'astro:assets'
+import { screensIn } from '../core/frame.ts'
+import { H, W, paletteFor } from '../core/scene.ts'
+import type { Work } from '../works.ts'
+interface Props { w: Work; sizes: string; eager?: boolean; decorative?: boolean }
+const { w, sizes, eager = false, decorative = false } = Astro.props
+const loading = eager ? 'eager' : 'lazy'
+const { tone, scene, caption } = w.cover
+const screens = w.images.slice(0, 3)
+const { height, gap } = screensIn(screens.map((s) => s.file.width / s.file.height))
+const alt = (text?: { zh: string; en: string }) => (decorative || !text ? { alt: '' } : { alt: text.zh, 'data-alt-en': text.en })
+---
+<div class="cover" data-cover style={`--h:${w.coverHue};background:${paletteFor(w.coverHue, tone).ground}`}>
+  {screens.length
+    ? <div class="screens" style={`--height:${height.toFixed(2)};--gap:${gap}`}>
+        {screens.map((s, i) => (
+          <Picture src={s.file} formats={['avif']} fallbackFormat="webp" widths={[240, 480, Math.min(1280, s.file.width)]} sizes={sizes} {...alt(s)}
+            loading={loading} class="screen" pictureAttributes={{ class: 'float', style: `--i:${i};--ratio:${(s.file.width / s.file.height).toFixed(4)}` }} />
+        ))}
+      </div>
+    : <>
+        <img src={`/covers/${w.slug}.svg`} width={W} height={H} {...alt(caption)} loading={loading} class="poster" />
+        <canvas data-scene={scene ?? ''} data-date={w.date} data-tone={tone} data-hue={w.coverHue} aria-hidden="true"></canvas>
+        <span class="playhead" aria-hidden="true"></span>
+      </>}
+</div>

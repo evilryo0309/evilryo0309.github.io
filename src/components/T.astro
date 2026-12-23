@@ -1,0 +1,6 @@
+---
+import { inline } from '../core/text.ts'
+interface Props { zh: string; en: string }
+const { zh, en } = Astro.props
+---
+<span class="t" lang="zh-Hant" set:html={inline(zh)} /><span class="t" lang="en" set:html={inline(en)} />

@@ -1,0 +1,9 @@
+---
+import type { InferGetStaticPropsType } from 'astro'
+import Piece from '../../../components/Piece.astro'
+import { writingPaths } from '../../../works.ts'
+
+export const getStaticPaths = () => writingPaths('case')
+const props = Astro.props as InferGetStaticPropsType<typeof getStaticPaths>
+---
+<Piece {...props} />

@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro'
+import Cover from '../../components/Cover.astro'
+import Marks from '../../components/Marks.astro'
+import T from '../../components/T.astro'
+import { joints } from '../../core/fit.ts'
+import { plain } from '../../core/text.ts'
+import { loadWorks, stackLine } from '../../works.ts'
+const { works } = await loadWorks()
+---
+<Base title={{ zh: '清單｜Ian Ho', en: 'List | Ian Ho' }} description={`Ian Ho 的 ${works.length} 件作品，一頁看完。`} hue={works[0]!.hue}>
+  <main id="main" class="all">
+    <div class="all-stage" aria-hidden="true" data-stage>
+      {works.map((w, i) => <div class:list={['all-cover', i === 0 && 'is-shown']} data-for={w.slug}><Cover w={w} decorative sizes="38vw" /><p><T zh={plain(w.zh)} en={plain(w.en)} /></p></div>)}
+    </div>
+    <div class="all-list">
+      <h1 class="all-title"><T zh={`${works.length} 件作品`} en={`${works.length} works`} /></h1>
+      {[...Map.groupBy(works, (w) => w.year)].map(([year, its]) => (
+        <section class="all-year" aria-labelledby={`l${year}`}>
+          <h2 id={`l${year}`}>{year}</h2>
+          <ul>
+            {its.map((w) => (
+              <li><a href={w.href} data-slug={w.slug} style={`--h:${w.coverHue}`}>
+                <span class="all-name">{joints(w.name).map((part, i) => <>{i > 0 && <wbr />}{part}</>)}</span>
+                <span class="all-stack"><T {...stackLine(w)} /></span>
+                <span class="all-flag"><Marks w={w} /></span>
+                <time datetime={w.date}>{w.date.slice(5)}</time>
+              </a></li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </main>
+</Base>

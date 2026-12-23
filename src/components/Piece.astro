@@ -1,0 +1,31 @@
+---
+import { getEntry, render } from 'astro:content'
+import Base from '../layouts/Base.astro'
+import Cover from './Cover.astro'
+import Marks from './Marks.astro'
+import T from './T.astro'
+import type { Piece } from '../core/writing.ts'
+import type { Work } from '../works.ts'
+
+interface Props { p: Piece; w: Work }
+const { p, w } = Astro.props
+const Zh = (await render((await getEntry('writing', `${p.slug}/zh`))!)).Content
+const En = (await render((await getEntry('writing', `${p.slug}/en`))!)).Content
+---
+<Base title={{ zh: `${p.title.zh}｜Ian Ho`, en: `${p.title.en} | Ian Ho` }} description={p.summary.zh} hue={w.hue}>
+  <main id="main" class:list={['piece', `piece-${p.kind}`]}>
+    <article>
+      <div class="piece-top">
+        <div>
+          <p class="work-when"><time datetime={p.date}>{p.date}</time></p>
+          <h1><T {...p.title} /></h1>
+          <p class="piece-sum"><T {...p.summary} /></p>
+          <p class="piece-of"><a href={w.href}>{w.name}</a><Marks w={w} /></p>
+        </div>
+        {p.kind === 'case' && <Cover w={w} eager sizes="(max-width: 860px) 92vw, 44vw" />}
+      </div>
+      <div class="prose t" lang="zh-Hant"><Zh /></div>
+      <div class="prose t" lang="en"><En /></div>
+    </article>
+  </main>
+</Base>

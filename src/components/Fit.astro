@@ -1,0 +1,8 @@
+---
+import { fitTitle } from '../core/fit.ts'
+import widths from '../generated/widths.json'
+interface Props { name: string; max: number; min: number }
+const { name, max, min } = Astro.props
+const { size, lines } = fitTitle(name, widths, { max, min })
+---
+<span class="fit" style={`--size:${size.toFixed(2)}`}>{lines.map((l) => <span class="fit-line" style={`--wdth:${l.wdth.toFixed(1)};--wght:${Math.round(l.wght)}`}>{l.text}</span>)}</span>
