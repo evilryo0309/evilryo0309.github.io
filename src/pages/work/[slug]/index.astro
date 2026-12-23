@@ -9,6 +9,7 @@ import Cover from '../../../components/Cover.astro'
 import Fit from '../../../components/Fit.astro'
 import Marks from '../../../components/Marks.astro'
 import T from '../../../components/T.astro'
+import { plays } from '../../../core/play.ts'
 import { gaps } from '../../../core/pending.ts'
 import { plain } from '../../../core/text.ts'
 import { loadWorks, loadWriting, stackLine, type Work } from '../../../works.ts'
@@ -23,20 +24,26 @@ interface Props { w: Work; newer?: Work; older?: Work; range: { first: number; l
 const { w, newer, older, range, written, sameYear } = Astro.props
 const pending = gaps(w, written.map((p) => p.kind))
 const beside = [{ q: newer, zh: '再新一點', en: 'Newer' }, { q: older, zh: '再早一點', en: 'Older' }].filter((b): b is { q: Work; zh: string; en: string } => !!b.q)
+const games = plays(w)
 const bare = (url: string) => url.replace(/^https:\/\/|\/$/g, '')
 const caption = w.images.length === 1 ? w.images[0] : w.images.length ? undefined : w.cover.caption
 ---
-<Base title={{ zh: `${w.name}｜Ian Ho`, en: `${w.name} | Ian Ho` }} description={plain(w.zh)} hue={w.hue}>
+<Base title={{ zh: `${w.name}｜Ian Ho`, en: `${w.name} | Ian Ho` }} description={{ zh: plain(w.zh), en: plain(w.en) }} hue={w.hue}>
   <main id="main" class="work">
     <div class="work-top">
       <div class="work-intro">
         <p class="work-when"><time datetime={w.date}>{w.date}</time><Marks w={w} />{w.dateNote && <small><T {...w.dateNote} /></small>}</p>
         <h1 class="work-name"><Fit name={w.name} max={25} min={11} /></h1>
         <p class="work-say"><T zh={w.zh} en={w.en} /></p>
+        {games.length > 0 && (
+          <div class="plays">
+            {games.map(({ name, zh, en }) => <><a class="t play" lang="zh-Hant" href={zh}>{name ? `試玩 ${name}` : '在瀏覽器試玩'}</a><a class="t play" lang="en" href={en}>{name ? `Play ${name}` : 'Play in your browser'}</a></>)}
+            {w.demoNote && <small><T {...w.demoNote} /></small>}
+          </div>
+        )}
         <dl>
           {w.stack.length > 0 && <div><dt><T zh="技術" en="Built with" /></dt><dd><T {...stackLine(w)} /></dd></div>}
           {w.site && <div><dt><T zh="網站" en="Site" /></dt><dd><a href={w.site}>{bare(w.site)}</a></dd></div>}
-          {w.demo && <div><dt>Demo</dt><dd><a href={w.demo}>{bare(new URL(w.demo, Astro.site).href)}</a>{w.demoNote && <small><T {...w.demoNote} /></small>}</dd></div>}
           <div><dt><T zh="程式碼" en="Code" /></dt><dd>
             {w.repo ? <a href={w.branch ? `${w.repo}/tree/${w.branch}` : w.repo}>{bare(w.repo)}</a>
               : w.visibility === 'private' ? <T zh="私有，沒有公開" en="Private, not published" />
@@ -60,14 +67,14 @@ const caption = w.images.length === 1 ? w.images[0] : w.images.length ? undefine
     )}
 
     <div class="work-body">
-      {w.clip && (
-        <figure class="clip" style={`--ratio:${(w.clip.file.width / w.clip.file.height).toFixed(4)}`}>
-          <div class="clip-frame" data-gif={w.clip.file.src}>
-            <Picture src={w.clip.still} formats={['avif']} fallbackFormat="webp" widths={[480, w.clip.still.width]} sizes="(max-width: 860px) 92vw, 60vw" alt={w.clip.zh} data-alt-en={w.clip.en} loading="lazy" />
+      {w.clip?.map(({ file, still, zh, en }) => (
+        <figure class="clip" style={`--ratio:${(file.width / file.height).toFixed(4)};--own:${file.width}px`}>
+          <div class="clip-frame" data-gif={file.src}>
+            <Picture src={still} formats={['avif']} fallbackFormat="webp" widths={[Math.min(480, still.width), still.width]} sizes={`(max-width: 860px) 92vw, min(60vw, ${file.width}px)`} alt={zh} data-alt-en={en} loading="lazy" />
           </div>
-          <figcaption><T zh={w.clip.zh} en={w.clip.en} /></figcaption>
+          <figcaption><T zh={zh} en={en} /></figcaption>
         </figure>
-      )}
+      ))}
       {(w.built.length > 0 || w.learned.length > 0) && (
         <div class="work-notes">
           {w.built.length > 0 && <section><h2><T zh="做了什麼" en="What I made" /></h2><ul>{w.built.map((b) => <li><T {...b} /></li>)}</ul></section>}
@@ -79,11 +86,9 @@ const caption = w.images.length === 1 ? w.images[0] : w.images.length ? undefine
     {w.code && (
       <section class="work-code">
         <h2><T zh="一段程式" en="A piece of the code" /></h2>
-        {'none' in w.code ? <p><T {...w.code.none} /></p> : <>
-          <p><T {...w.code.note} /></p>
-          <Code code={w.code.text.trimEnd()} lang={w.code.lang as ComponentProps<typeof Code>['lang']} theme="vesper" />
-          <p class="work-file">{w.repo ? <a href={`${w.repo}/blob/${w.branch ?? 'HEAD'}/${w.code.file}`}>{w.code.file}</a> : w.code.file}</p>
-        </>}
+        <p><T {...w.code.note} /></p>
+        <Code code={w.code.text.trimEnd()} lang={w.code.lang as ComponentProps<typeof Code>['lang']} theme="vesper" />
+        <p class="work-file">{w.repo ? <a href={`${w.repo}/blob/${w.branch ?? 'HEAD'}/${w.code.file}`}>{w.code.file}</a> : w.code.file}</p>
       </section>
     )}
 

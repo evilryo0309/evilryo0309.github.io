@@ -1,11 +1,11 @@
 name: DatingApp
-date: 2026-12-23
-dateNote: { zh: 加上自己的功能和新設計的日期。課程是 2022 年 10 月到 12 月跟著做的, en: the date of my own feature and the new design. I followed the course from October to December 2022 }
+date: 2022
+dateNote: { zh: 跟著課程做的年份。自己的功能和新設計是 2026 年加上的, en: the year I followed the course. My own feature and the new design were added in 2026 }
 visibility: public
 repo: https://github.com/evilryo0309/DatingApp
 stack: ["C#", ASP.NET Core, Angular, SQLite]
-zh: 跟著課程寫的交友網站，再加上一個自己想的功能「接話」。對陌生人說「嗨」很難有下文，所以在這裡要開口，得先挑對方寫過的一句話接下去。[這段 24 秒的 GIF](/clips/datingapp.gif) 是兩個編出來的會員開始聊天的過程。
-en: A dating site built along a course, plus one feature of my own. A bare "hi" to a stranger rarely leads anywhere, so here the first message has to answer a line the other person wrote. [This 24-second GIF](/clips/datingapp.gif) shows two made-up members start to talk.
+zh: 跟著課程寫的交友網站，再加上一個自己想的功能「接話」。對陌生人說「嗨」很難有下文，所以在這裡要開口，得先挑對方寫過的一句話接下去。
+en: A dating site built along a course, plus one feature of my own. A bare "hi" to a stranger rarely leads anywhere, so here the first message has to answer a line the other person wrote.
 credit:
   zh: 網站的底子跟著 Neil Cummings 的 [Build an app with ASPNET Core and Angular from scratch](https://www.udemy.com/course/build-an-app-with-aspnet-core-and-angular-from-scratch/) 課程做，做到 section 9。接話、整個介面的設計和畫出來的會員是自己做的。
   en: The base follows [Build an app with ASPNET Core and Angular from scratch](https://www.udemy.com/course/build-an-app-with-aspnet-core-and-angular-from-scratch/) by Neil Cummings, up to section 9. The answer-a-line feature, the whole design and the drawn members are my own.
@@ -32,7 +32,12 @@ cover: { tone: tint, hue: 350 }
 images:
   - file: ../../assets/shots/datingapp-members.png
     zh: 會員頁。每個人先給你看一句自己寫的話。
-    en: The members page. Each person shows you a line they wrote.
+    en: The members page. Each person shows you a line they wrote. The site is in Chinese.
   - file: ../../assets/shots/datingapp-line.png
     zh: 寧寧的頁面。滑到哪一句，就可以從哪一句接下去。
-    en: One member's page. Point at any line to answer it.
+    en: One member's page. Point at any line to answer it. The site is in Chinese.
+clip:
+  file: ../../assets/clips/datingapp.gif
+  still: ../../assets/clips/datingapp.png
+  zh: 兩個編出來的會員開始聊天的過程。
+  en: "Two made-up members start to talk. The site is in Chinese."

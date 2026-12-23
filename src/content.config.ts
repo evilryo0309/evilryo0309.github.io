@@ -17,6 +17,8 @@ const code = z.object({
   note: both,
 }).strict()
 
+const playable = z.union([z.url(), z.string().regex(/^\/demos\/[\w-]+\/$/, 'write a demo as /demos/paper-boat/, or as a full address')])
+
 const works = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/works' }),
   schema: ({ image }) =>
@@ -31,14 +33,15 @@ const works = defineCollection({
       branch: z.string().optional(),
       mentions: z.array(z.url()).default([]),
       site: z.url().optional(),
-      demo: z.union([z.url(), z.string().regex(/^\/demos\/[\w-]+\/$/, 'write a demo as /demos/paper-boat/, or as a full address')]).optional(),
+      demo: z.union([playable, z.array(z.object({ name: z.string(), href: playable }).strict()).min(1)]).optional(),
+      demoInChinese: z.boolean().default(false),
       demoNote: both.optional(),
       stack: z.array(z.union([z.string(), both])).default([]),
       credit: both.optional(),
       built: z.array(both).default([]),
       learned: z.array(both).default([]),
       gallery: both.extend({ href: z.string().startsWith('/'), images: z.array(image()).min(1) }).optional(),
-      code: z.union([code, z.object({ none: both }).strict()]).optional(),
+      code: code.optional(),
       pending: z.array(z.union([z.enum(PENDING), both])).default([]),
       cover: z.object({
         tone: z.enum(['dark', 'tint', 'paper']).default('dark'),
@@ -47,7 +50,7 @@ const works = defineCollection({
         caption: both.optional(),
       }).strict().default({ tone: 'dark' }),
       images: z.array(both.extend({ file: image() })).default([]),
-      clip: both.extend({ file: image(), still: image() }).optional(),
+      clip: z.preprocess((clip) => (clip === undefined || Array.isArray(clip) ? clip : [clip]), z.array(both.extend({ file: image(), still: image() })).min(1).optional()),
     }).strict().superRefine((entry, ctx) => {
       for (const message of entryProblems(entry as Entry)) ctx.addIssue({ code: 'custom', message })
     }),

@@ -9,6 +9,10 @@ function speak(lang: 'zh' | 'en') {
   root.dataset.lang = lang
   root.lang = lang === 'en' ? 'en' : 'zh-Hant'
   document.title = lang === 'en' ? root.dataset.titleEn! : root.dataset.titleZh!
+  for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[data-en]')) {
+    meta.dataset.zh ??= meta.content
+    meta.content = lang === 'en' ? meta.dataset.en! : meta.dataset.zh
+  }
   for (const img of document.querySelectorAll<HTMLImageElement>('img[data-alt-en]')) {
     img.dataset.altZh ??= img.alt
     img.alt = lang === 'en' ? img.dataset.altEn! : img.dataset.altZh

@@ -1,13 +1,13 @@
 name: Laser Defender
-date: 2026-12-23
-dateNote: { zh: 重做完成的日期。原作是 2018 年, en: the date of the remake. The original is from 2018 }
+date: 2018
+dateNote: { zh: 原作的年份。這個版本是 2026 年重做的, en: the year of the original. This version was remade in 2026 }
 visibility: public
 highlight: true
 repo: https://github.com/evilryo0309/laser-defender
 demo: /demos/laser-defender/
 stack: [Unity, "C#", WebGL]
-zh: 2018 年上 Unity 課時做的太空射擊，2026 年重做成瀏覽器遊戲。左右移動，擊落整隊敵人，一共四關。停在原地太久，敵人會瞄準你。[這段 9 秒的 GIF](/clips/laser-defender.gif) 是第一關的尾聲。
-en: A space shooter from a Unity course in 2018, remade in 2026 as a browser game. You move left and right and shoot down the formation, through four levels. If you stay in one place too long, an enemy takes aim at you. [This 9-second GIF](/clips/laser-defender.gif) is the end of level one.
+zh: 2018 年上 Unity 課時做的太空射擊，2026 年重做成瀏覽器遊戲。左右移動，擊落整隊敵人，一共四關。停在原地太久，敵人會瞄準你。
+en: A space shooter from a Unity course in 2018, remade in 2026 as a browser game. You move left and right and shoot down the formation, through four levels. If you stay in one place too long, an enemy takes aim at you.
 credit:
   zh: 原作是跟著 GameDev.tv 的 [The Complete Unity Developer](https://gdev.tv/cudgithub) 課程做的。
   en: The original was made while taking [The Complete Unity Developer](https://gdev.tv/cudgithub) by GameDev.tv.
@@ -32,4 +32,9 @@ cover: { tone: dark }
 images:
   - file: ../../assets/shots/laser-defender.png
     zh: 第四關「大轉盤」，在電腦瀏覽器裡的樣子。大的那個敵人是這一關的頭目，外圈是它剩下的血量。
-    en: Level four in a computer's browser. The large enemy is the boss, and the ring around it is the health it has left.
+    en: Level four in a computer's browser. The large enemy is the boss, and the ring around it is the health it has left. The game is in Chinese here.
+clip:
+  file: ../../assets/clips/laser-defender.gif
+  still: ../../assets/clips/laser-defender.png
+  zh: 重做版第一關的尾聲。
+  en: "The end of level one in the remake, played in Chinese."

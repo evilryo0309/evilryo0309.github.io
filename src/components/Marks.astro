@@ -1,8 +1,10 @@
 ---
 import T from './T.astro'
 import type { Work } from '../works.ts'
+import { plays } from '../core/play.ts'
 interface Props { w: Work }
 const { w } = Astro.props
 ---
+{plays(w).length > 0 && <span class="mark mark-playable"><T zh="可試玩" en="Playable" /></span>}
 {w.visibility === 'private' && <span class="mark" data-visibility="private"><T zh="私有" en="Private" /></span>}
 {w.remaking && <span class="mark mark-remaking"><T zh="重製中" en="Being remade" /></span>}

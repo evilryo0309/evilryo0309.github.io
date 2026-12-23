@@ -32,13 +32,21 @@ const end = turn * TAU - TAU / 4
 const tip = (k: number) => `${(cx + Math.cos(end) * r * k).toFixed(1)} ${(cy + Math.sin(end) * r * k).toFixed(1)}`
 const pie = `M${cx} ${cy}L${cx} ${cy - r}A${r} ${r} 0 ${turn > 0.5 ? 1 : 0} 1 ${tip(1)}Z`
 
-await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
+const picture = (words: string) => `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
 <defs><clipPath id="lit"><path d="${pie}"/></clipPath></defs>
 <rect width="1200" height="630" fill="${night}"/><rect y="${cy}" width="1200" height="1" fill="${line}"/>
 <circle cx="${cx}" cy="${cy}" r="${r}" fill="${shade}"/>${write(narrow, String(year), cx, cy + r * 0.33, r * 0.93, ink!, true)}
 <g clip-path="url(#lit)"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${tint}"/>${write(narrow, String(year), cx, cy + r * 0.33, r * 0.93, dark!, true)}</g>
 <circle cx="${cx}" cy="${cy}" r="${r * 1.06}" fill="none" stroke="${line}" stroke-width="2"/><path d="M${cx} ${cy}L${tip(1.15)}" stroke="${ink}" stroke-width="4"/>
-${write(wide, 'Ian Ho', 74, 262, 150, ink!)}${write(ming, '的作品展', 74, 410, 124, tint!)}
-${write(ming, `side project，${dates[0]!.slice(0, 4)} 年到現在`, 78, 500, 30, ink!)}
-</svg>`)).png({ palette: true }).toFile(join(import.meta.dirname, '../public/share.png'))
-console.log('share.png')
+${write(wide, 'Ian Ho', 74, 262, 150, ink!)}${words}
+</svg>`
+
+const since = dates[0]!.slice(0, 4)
+const shares = {
+  'share.png': write(ming, '的作品展', 74, 410, 124, tint!) + write(ming, `side project，${since} 年到現在`, 78, 500, 30, ink!),
+  'share-en.png': write(ming, 'A gallery', 74, 410, 124, tint!) + write(ming, `Side projects since ${since}`, 78, 500, 30, ink!),
+}
+for (const [file, words] of Object.entries(shares)) {
+  await sharp(Buffer.from(picture(words))).png({ palette: true }).toFile(join(import.meta.dirname, '../public', file))
+  console.log(file)
+}

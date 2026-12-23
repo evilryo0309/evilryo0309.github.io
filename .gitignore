@@ -4,4 +4,5 @@ dist
 # Written by `npm run assets` before every build.
 public/fonts
 public/share.png
+public/share-en.png
 src/generated

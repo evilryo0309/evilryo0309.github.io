@@ -8,7 +8,7 @@ import { plain } from '../../core/text.ts'
 import { loadWorks, stackLine } from '../../works.ts'
 const { works } = await loadWorks()
 ---
-<Base title={{ zh: '清單｜Ian Ho', en: 'List | Ian Ho' }} description={`Ian Ho 的 ${works.length} 件作品，一頁看完。`} hue={works[0]!.hue}>
+<Base title={{ zh: '清單｜Ian Ho', en: 'List | Ian Ho' }} description={{ zh: `Ian Ho 的 ${works.length} 件作品，一頁看完。`, en: `All ${works.length} works by Ian Ho on one page.` }} hue={works[0]!.hue}>
   <main id="main" class="all">
     <div class="all-stage" aria-hidden="true" data-stage>
       {works.map((w, i) => <div class:list={['all-cover', i === 0 && 'is-shown']} data-for={w.slug}><Cover w={w} decorative sizes="38vw" /><p><T zh={plain(w.zh)} en={plain(w.en)} /></p></div>)}
