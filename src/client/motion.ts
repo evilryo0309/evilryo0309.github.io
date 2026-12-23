@@ -1,4 +1,4 @@
-import { save } from './storage.ts'
+import { save, saved } from './storage.ts'
 
 const root = document.documentElement
 const listeners = new Set<() => void>()
@@ -16,14 +16,23 @@ function speak(lang: 'zh' | 'en') {
 }
 
 export function startSwitches() {
-  document.querySelector('[data-toggle="motion"]')?.addEventListener('click', () => {
-    root.dataset.motion = motionOn() ? 'off' : 'on'
-    save('localStorage', 'motion', root.dataset.motion)
+  const move = (motion: string) => {
+    root.dataset.motion = motion
     listeners.forEach((fn) => fn())
+  }
+  document.querySelector('[data-toggle="motion"]')?.addEventListener('click', () => {
+    move(motionOn() ? 'off' : 'on')
+    save('localStorage', 'motion', root.dataset.motion!)
   })
   document.querySelector('[data-toggle="lang"]')?.addEventListener('click', () => {
     speak(root.dataset.lang === 'en' ? 'zh' : 'en')
     save('localStorage', 'lang', root.dataset.lang!)
   })
   if (root.dataset.lang === 'en') speak('en')
+  // The Back button can restore the page as it was left, before a choice made on a later page.
+  addEventListener('pageshow', (e) => {
+    if (!e.persisted) return
+    move(saved('localStorage', 'motion') ?? root.dataset.motion!)
+    speak((saved('localStorage', 'lang') ?? root.dataset.lang) === 'en' ? 'en' : 'zh')
+  })
 }

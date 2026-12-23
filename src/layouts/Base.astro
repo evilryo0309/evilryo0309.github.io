@@ -40,6 +40,12 @@ const absolute = (path: string) => new URL(path, Astro.site).href
         const read = (k) => { try { return localStorage.getItem(k) } catch { return null } }
         if (read('lang') === 'en') { root.dataset.lang = root.lang = 'en'; document.title = root.dataset.titleEn }
         root.dataset.motion = read('motion') || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on')
+        // Not in main.ts: the browser can start the page turn before that file arrives.
+        addEventListener('pagereveal', ({ viewTransition }) => {
+          if (!viewTransition || root.dataset.motion === 'on') return
+          viewTransition.ready.catch(() => {})
+          viewTransition.skipTransition()
+        })
       })()
     </script>
     <noscript><style is:inline>.switches, .order, .again { display: none !important }</style></noscript>

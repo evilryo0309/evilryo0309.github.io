@@ -2,7 +2,7 @@
 import { motionOn } from './motion.ts'
 import { save, saved } from './storage.ts'
 
-type Reveal = Event & { viewTransition?: { skipTransition(): void; finished: Promise<void> } | null }
+type Reveal = Event & { viewTransition?: { finished: Promise<void> } | null }
 type Nav = { activation?: { from?: { url: string | null } | null } | null }
 
 const coverOf = (path: string) =>
@@ -24,8 +24,7 @@ export function startTransitions() {
   })
   addEventListener('pagereveal', (e) => {
     const { viewTransition } = e as Reveal
-    if (!viewTransition) return
-    if (!motionOn()) return viewTransition.skipTransition()
+    if (!viewTransition || !motionOn()) return
     const [x, y] = (saved('sessionStorage', 'iris') ?? '50% 50%').split(' ')
     root.style.setProperty('--ix', x!)
     root.style.setProperty('--iy', y!)
