@@ -48,6 +48,10 @@ test('rebel.software says which part was mine', () => {
   assert.ok(built.some(({ zh, en }) => /主要是我做的/.test(zh) && /my work/.test(en)))
 })
 
+test('a page has a code section only when there is code to show', () => {
+  assert.deepEqual(works.filter((w) => w.code && !(w.code as { text?: string }).text).map((w) => w.slug), [])
+})
+
 test('no article title sets 重 next to 量 where it would read as the word for weight', () => {
   const title = readFileSync(join(import.meta.dirname, '../src/content/writing/measuring-again/zh.md'), 'utf8').match(/^title: (.*)$/m)![1]!
   assert.match(title, /重新量/)
