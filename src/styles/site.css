@@ -182,6 +182,7 @@ html .is-asleep .float { animation-play-state: paused; }
 .work dl > div { display: grid; grid-template-columns: 5.5em 1fr; padding: 9px 0; border-top: 1px solid var(--line); }
 .work dt { color: var(--soft); }
 .work dd { overflow-wrap: anywhere; }
+.work dd small { display: block; margin-top: 4px; font-size: 14px; color: var(--soft); }
 .work-cover .cover { border-radius: 0 0 0 5px; view-transition-name: cover; }
 .work-cover figcaption { padding: 16px var(--gutter) 0 0; }
 .work-dial { margin-top: auto; padding-top: 28px; }
