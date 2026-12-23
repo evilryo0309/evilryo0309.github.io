@@ -9,5 +9,3 @@ cover:
   hue: 130
   scene: clocks
   caption: { zh: 同一個行程的完成秒數。上面和別人輪流，下面被排程器偏心。, en: "Seconds for the same process to finish: above, taking turns; below, favoured by the scheduler." }
-pending:
-  - { zh: 排程時間軸和結果表, en: The scheduling timeline and the result table }
