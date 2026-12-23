@@ -1,0 +1,49 @@
+name: First steps in Unity
+date: 2026-12-23
+dateNote: { zh: 重做完成的日期。原作是 2017 到 2018 年, en: the date of the remakes. The originals are from 2017 and 2018 }
+visibility: public
+repo: https://github.com/evilryo0309/number-wizard
+mentions:
+  - https://github.com/evilryo0309/number-wizard-ui
+  - https://github.com/evilryo0309/text101
+stack: [Unity, "C#", WebGL]
+zh: 剛學 Unity 時做的三個小練習，2026 年換上新的畫面，點名字就能在瀏覽器裡玩。[number-wizard](/demos/number-wizard/) 讓電腦猜你心裡的數字，最多十次就猜到。[number-wizard-ui](/demos/number-wizard-ui/) 只給電腦四次機會，沒猜中就是你贏。[text101](/demos/text101/) 是文字冒險，一個英文故事要逃出牢房，一個中文故事要趕在漁船出港前調準停住的大鐘。
+en: Three small exercises from when I began to learn Unity, given a new look in 2026. Choose a name to play it in your browser. In [number-wizard](/demos/number-wizard/) the computer finds the number you think of in ten guesses at most. In [number-wizard-ui](/demos/number-wizard-ui/) it has only four, and you win if it misses. [text101](/demos/text101/) is a text adventure with two stories. In the English one you get out of a prison cell. In the Chinese one you set a stopped harbour clock right before the fishing boats leave.
+credit:
+  zh: 三個原作都是跟著 GameDev.tv 的 [The Complete Unity Developer](https://gdev.tv/cudgithub) 課程做的，英文的越獄故事也出自課程。
+  en: All three originals were made while taking [The Complete Unity Developer](https://gdev.tv/cudgithub) by GameDev.tv, and the English prison story comes from the course.
+built:
+  - { zh: "猜數字的玩法沒有改。看看電腦怎麼猜：[每次砍掉一半](/clips/number-wizard.gif)，或是[從剩下的數字裡隨便挑](/clips/number-wizard-ui.gif)。", en: "The guessing games play as they did. See the computer guess [by halving what is left](/clips/number-wizard.gif), or [by picking at random from it](/clips/number-wizard-ui.gif)." }
+  - { zh: number-wizard 原本沒有畫面，只在 Unity 編輯器裡印文字，還把最大的數字說成 1001。, en: "number-wizard had no screen. It printed text in the Unity editor, and said the highest number was 1001 when it was 1000." }
+  - { zh: number-wizard-ui 原本在手機大小的畫面會被切掉，恭喜的英文也拼錯。, en: "number-wizard-ui was cut off on a phone-sized screen, and misspelled its congratulations." }
+  - { zh: text101 原本只能用鍵盤選，現在觸控和滑鼠也可以，英文故事的錯字也改好了。, en: "text101 could only be played on a keyboard. Touch and the mouse work now, and the typos in the English story are fixed." }
+  - { zh: "text101 的中文故事〈停住的鐘〉是 2026 年新寫的，有兩個好結局和三個壞結局，換掉原本沒寫完的那一個。", en: "text101's Chinese story, The Stopped Clock, is new in 2026. It has two good endings and three bad ones, and replaces one that was never finished." }
+  - { zh: "三個的程式碼都公開：[number-wizard](https://github.com/evilryo0309/number-wizard)、[number-wizard-ui](https://github.com/evilryo0309/number-wizard-ui)、[text101](https://github.com/evilryo0309/text101)。", en: "The code of all three is public: [number-wizard](https://github.com/evilryo0309/number-wizard), [number-wizard-ui](https://github.com/evilryo0309/number-wizard-ui) and [text101](https://github.com/evilryo0309/text101)." }
+code:
+  file: Assets/NumberWizard/Rules/Wizard.cs
+  lang: csharp
+  text: |
+    public void Lower()
+    {
+        max = Guess;
+        NextGuess();
+    }
+
+    private void NextGuess()
+    {
+        if (Stuck) return;
+        Guess = (min + max) / 2;
+        Tries++;
+    }
+  note: { zh: number-wizard 猜數字的方法：你說比較小，剩下的範圍就砍掉一半，再猜正中間。, en: "How number-wizard guesses. You say lower, half of what is left goes away, and it guesses the middle again." }
+cover: { tone: tint, hue: 250 }
+images:
+  - file: ../../assets/shots/number-wizard.png
+    zh: number-wizard 猜到第四次。圓盤上橘色的一段是還有可能的數字。
+    en: number-wizard on its fourth guess. The orange part of the dial is the numbers still possible.
+  - file: ../../assets/shots/number-wizard-ui.png
+    zh: number-wizard-ui 還剩一次機會。下面的圓點是電腦還能猜幾次。
+    en: number-wizard-ui with one guess left. The dots count the guesses the computer still has.
+  - file: ../../assets/shots/text101.png
+    zh: text101 的越獄故事走到第七個場景，要決定撬鎖還是上樓。
+    en: "The prison story in text101 at its seventh scene: pick the lock, or climb the stairs."

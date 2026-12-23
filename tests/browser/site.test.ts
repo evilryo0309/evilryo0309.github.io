@@ -250,6 +250,39 @@ test('going back shows the page with the motion and language chosen since', asyn
   await close()
 })
 
+/** Stands in for a game from the demos repo. Like Unity's loader, it calls any rejection no code caught its own failure. */
+const GAME = `<!doctype html><title>loading</title><script>
+  addEventListener('unhandledrejection', (e) => { document.title = 'cannot open: ' + e.reason })
+  addEventListener('load', () => setTimeout(() => { if (document.title === 'loading') document.title = 'open' }, 300))
+</script><p>game`
+
+test('a game opens from its work page each time the same visitor follows the link', async (t) => {
+  const withGames = works.filter((w) => JSON.stringify(w).includes('/demos/')).map((w) => w.slug)
+  for (const size of [DESKTOP, PHONE]) await t.test(`${size.width}px`, async () => {
+    const { page, errors, close } = await open('/', { size, from: cachedOrigin })
+    await page.route('**/demos/*/', (route) => route.fulfill({ contentType: 'text/html', body: GAME }))
+    const seen: string[] = []
+    for (const slug of withGames) {
+      const work = `${cachedOrigin}/work/${slug}/`
+      await page.goto(work)
+      const links = page.locator('main a[href^="/demos/"]:visible')
+      const games = new Set(await links.evaluateAll((all) => all.map((a) => a.getAttribute('href')!)))
+      for (const game of games) for (const visit of ['first', 'second']) {
+        await page.goto(work)
+        const link = page.locator(`main a[href="${game}"]:visible`).first()
+        await (size === PHONE ? link.tap() : link.click())
+        await page.waitForURL(cachedOrigin + game)
+        await page.waitForFunction(() => document.title !== 'loading')
+        seen.push(`${game} ${visit}: ${await page.title()}`)
+      }
+    }
+    assert.ok(seen.length)
+    assert.deepEqual(seen.filter((s) => !s.endsWith(': open')), [])
+    assert.deepEqual(errors, [])
+    await close()
+  })
+})
+
 test('the title and the start of the text show on every detail page without scrolling', async (t) => {
   for (const size of [DESKTOP, PHONE]) await t.test(`${size.width}px`, async () => {
     const { page, close } = await open('/', { size })

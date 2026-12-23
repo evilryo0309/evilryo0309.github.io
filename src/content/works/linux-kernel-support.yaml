@@ -1,0 +1,34 @@
+name: Linux kernel support
+date: 2026-12-23
+dateNote: { zh: 寫完這支爬蟲的日期。repo 裡的課程練習是 2024 年 5 月到 6 月做的, en: the date of this scraper. The course exercises in the repo are from May and June 2024 }
+visibility: public
+repo: https://github.com/evilryo0309/Web_Scraping_in_Python_Selenium_Scrapy_ChatGPT_Prize_2024
+stack: [Python, BeautifulSoup, SVG]
+zh: 一個 Linux 核心能活多久？這支爬蟲讀維基百科的一頁，存下 3.0 以來 86 個版本的發布日期，和已經公布的停止支援日期，畫成一張圖。一般版本的支援期，中位數是 3 個月。長期支援版最久的 3.2 撐了 76 個月。
+en: How long does a Linux kernel live? This scraper reads one Wikipedia page, saves when each of the 86 versions since 3.0 came out and, where a date is known, when its support ends, and draws one chart. A regular version gets a median of 3 months. The longest-lived long-term version, 3.2, got 76.
+credit:
+  zh: 這支爬蟲是自己選題、自己寫的。同一個 repo 裡 `section_02` 到 `section_07` 的練習，跟著 Frank Andrade 的線上課程「Web Scraping in Python Selenium Scrapy ChatGPT Prize 2024」做。資料來自維基百科的 [Linux kernel version history](https://en.wikipedia.org/wiki/Linux_kernel_version_history)，以 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 授權。
+  en: The topic and the code of this scraper are my own. The exercises in `section_02` to `section_07` of the same repo follow Frank Andrade's online course "Web Scraping in Python Selenium Scrapy ChatGPT Prize 2024". The data comes from Wikipedia's [Linux kernel version history](https://en.wikipedia.org/wiki/Linux_kernel_version_history), under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+built:
+  - { zh: 每次只送兩個請求。先讀 `robots.txt`，等至少 5 秒，再讀那一頁，並寫明這個 repo 的網址，讓網站管理者找得到人。, en: "Two requests per run. It reads `robots.txt`, waits at least 5 seconds, then reads the page, and it gives this repo's address so the site's operators can find someone to ask." }
+  - { zh: 頁面改版、少了版本或日期讀不懂時，程式會說失敗，已存的資料不會動到。, en: "If the page changes, a version is missing or a date makes no sense, it says that it failed and leaves the saved data alone." }
+  - { zh: 測試只讀存下來的網頁，不連外部網站。, en: "The tests read saved pages and never go online." }
+learned:
+  - { zh: 程式跑完不代表抓對了。重跑 2024 年的練習時，完整重跑的七支裡只有一支還照原本的樣子運作。有一支存了錯的資料，有一支存了 0 筆，兩支都沒有報錯。, en: "A scraper that finishes has not always worked. Seven of the 2024 exercises were run again in full, and only one still worked as written. One saved wrong data and one saved nothing, and neither reported an error." }
+code:
+  file: linux_kernel_support/releases.py
+  lang: python
+  text: |
+    found = {number(release.version) for release in releases}
+    newest = max(major for major, _ in found)
+    for major in range(FIRST_MAJOR, newest + 1):
+        minors = {minor for found_major, minor in found if found_major == major}
+        for minor in range(max(minors, default=0) + 1):
+            if minor not in minors:
+                raise PageChanged(f'Version {major}.{minor} is missing from the page.')
+  note: { zh: 存檔以前先檢查版本有沒有缺號。少了任何一個，就當作頁面改版了。, en: "Before it saves, it checks that no version number is skipped. One gap means the page has changed." }
+cover: { tone: dark, hue: 50 }
+images:
+  - file: ../../assets/shots/linux-kernel-support.png
+    zh: 每條線是一個版本，越高支援越久。橘色是長期支援版，空心的還沒到期。
+    en: Each line is a version, and a taller line means longer support. Orange lines are long-term versions, and a hollow top means support has not ended yet. The chart's words are in Chinese.

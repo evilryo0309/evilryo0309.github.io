@@ -1,0 +1,35 @@
+name: Glitch Garden
+date: 2026-12-23
+dateNote: { zh: 做完的日期。2018 年開始，當時只做到選單, en: the date it was finished. It began in 2018 and stopped at its menus }
+visibility: public
+repo: https://github.com/evilryo0309/glitch-garden
+demo: /demos/glitch-garden/
+stack: [Unity, "C#", WebGL]
+zh: 2018 年上 Unity 課時開的塔防遊戲，當時只做到選單，2026 年才做完，在瀏覽器裡玩。錢就是時間，每秒賺一分鐘。用賺來的時間種植物，擋住故障，守住家裡的三盞燈，一共四關。[這段 11 秒的 GIF](/clips/glitch-garden.gif) 是第三關。
+en: A lane defence game begun in a Unity course in 2018. It stopped at its menus, and was finished in 2026 as a browser game. Time is the money, and you earn a minute every second. You spend the minutes on plants that hold off the glitches and guard the three lights at home, through four levels. [This 11-second GIF](/clips/glitch-garden.gif) is level three.
+credit:
+  zh: 2018 年的專案是跟著 GameDev.tv 的 [The Complete Unity Developer](https://gdev.tv/cudgithub) 課程做的。
+  en: The 2018 project was made while taking [The Complete Unity Developer](https://gdev.tv/cudgithub) by GameDev.tv.
+built:
+  - { zh: 2018 年有開場、選單、音樂和設定。第一關擺了會動的角色，但沒有程式讓牠們前進、攻擊或花錢買，所以從來不能玩。, en: "The 2018 project had a splash screen, menus, music and settings. Animated characters stood in the first level, but no code made them walk, attack or cost anything, so there was never a game to play." }
+  - { zh: 四種植物：日晷賺時間，尖刺往前射，石頭擋路，響鐘一次打三條路。, en: "Four plants: a sundial earns time, a thorn shoots ahead, a stone blocks the way, and a chime hits three lanes at once." }
+  - { zh: 三種故障：小塊成群來，大塊走得慢但很耐打，跳格會跳過遇到的第一株植物。, en: "Three glitches: small ones come in groups, big ones are slow and hard to break, and the last kind jumps over the first plant it meets." }
+  - { zh: 難度也有測試。模擬玩家每關玩 20 次至少要贏 18 次，什麼都不種則一定會輸。, en: "The difficulty has tests too. A simulated player must win at least 18 of 20 runs of each level, and planting nothing always loses." }
+  - { zh: 圖由程式畫，聲音由程式合成。課程附的圖、字型和聲音都換掉了。, en: "Code draws the shapes and makes the sounds. The course's art, fonts and audio are all replaced." }
+code:
+  file: Assets/GlitchGarden/Rules/Garden.cs
+  lang: csharp
+  text: |
+    private int PickLane(ICollection<int> taken)
+    {
+        var free = Enumerable.Range(0, Lanes).Where(lane => !taken.Contains(lane)).ToList();
+        var fewest = free.Min(lane => visits[lane]);
+        var quiet = free.Where(lane => visits[lane] == fewest).ToList();
+        return quiet[dice.Pick(quiet.Count)];
+    }
+  note: { zh: 決定故障從哪條路來。只從來過最少次的路裡隨機挑，所以沒有一條路會一直空著，也沒有一條會被塞滿。, en: "Picks the lane a glitch comes down. It draws at random from the lanes with the fewest visits, so no lane stays empty and none is flooded." }
+cover: { tone: dark, hue: 100 }
+images:
+  - file: ../../assets/shots/glitch-garden.png
+    zh: 第四關「整點」，在電腦瀏覽器裡的樣子。左邊的大數字是現在能花的分鐘，最上面那條路的石頭快被大塊咬破了。
+    en: "Level four in a computer's browser. The large number is the minutes left to spend. In the top lane, a big glitch has almost bitten through a stone."
