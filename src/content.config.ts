@@ -45,6 +45,7 @@ const works = defineCollection({
         caption: both.optional(),
       }).strict().default({ tone: 'dark' }),
       images: z.array(both.extend({ file: image() })).default([]),
+      clip: both.extend({ file: image(), still: image() }).optional(),
     }).strict().superRefine((entry, ctx) => {
       for (const message of entryProblems(entry as Entry)) ctx.addIssue({ code: 'custom', message })
     }),

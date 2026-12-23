@@ -14,11 +14,12 @@ const WORDS = {
 export type Pending = keyof typeof WORDS
 export const PENDING = Object.keys(WORDS) as [Pending, ...Pending[]]
 
-interface Waiting { pending: readonly (Pending | Both)[]; demo?: string | undefined; images: readonly unknown[]; learned: readonly unknown[] }
+interface Waiting { pending: readonly (Pending | Both)[]; demo?: string | undefined; clip?: unknown; images: readonly unknown[]; learned: readonly unknown[] }
 
-export function gaps({ pending, demo, images, learned }: Waiting, written: readonly Kind[]): Both[] {
+export function gaps({ pending, demo, clip, images, learned }: Waiting, written: readonly Kind[]): Both[] {
   const here = new Set<Pending | Both>(written)
   if (demo) here.add('demo')
+  if (clip) here.add('gif')
   if (images.length) here.add('pictures')
   if (learned.length) here.add('learned')
   return pending.filter((gap) => !here.has(gap)).map((gap) => (typeof gap === 'string' ? WORDS[gap] : gap))

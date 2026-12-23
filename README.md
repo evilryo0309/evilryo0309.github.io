@@ -28,9 +28,10 @@ en: One line saying what it is.
 | `built`、`learned` | 做了什麼、學到什麼 |
 | `code` | 一段真的程式碼，和它的說明 |
 | `images` | 畫面截圖，放在 `src/assets/shots/`，只用示範資料 |
+| `clip` | 一段操作的 GIF（`file`）和它的一格靜止畫面（`still`），放在 `src/assets/clips/`，只用示範資料。捲到附近才載入 GIF，關掉動畫時只顯示靜止畫面 |
 | `cover` | 封面的底色、色相和動畫（`src/core/scenes/`） |
 | `credit` | 跟著誰的教材做的 |
-| `pending` | 還沒放上來的東西，頁面會寫明還沒有。寫 `demo`、`pictures`、`learned`、`article` 或 `case`，東西放上來後會自己消失；也可以用自己的話寫，放上來後自己刪 |
+| `pending` | 還沒放上來的東西，頁面會寫明還沒有。寫 `gif`、`demo`、`pictures`、`learned`、`article` 或 `case`，東西放上來後會自己消失；也可以用自己的話寫，放上來後自己刪 |
 | `mentions` | 文字裡連到的其他 repo。只有 public 的作品能寫 |
 | `highlight`、`remaking` | 放進首頁的精選、標成「重製中」 |
 
