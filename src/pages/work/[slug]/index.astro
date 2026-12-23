@@ -67,14 +67,14 @@ const caption = w.images.length === 1 ? w.images[0] : w.images.length ? undefine
     )}
 
     <div class="work-body">
-      {w.clip && (
-        <figure class="clip" style={`--ratio:${(w.clip.file.width / w.clip.file.height).toFixed(4)}`}>
-          <div class="clip-frame" data-gif={w.clip.file.src}>
-            <Picture src={w.clip.still} formats={['avif']} fallbackFormat="webp" widths={[480, w.clip.still.width]} sizes="(max-width: 860px) 92vw, 60vw" alt={w.clip.zh} data-alt-en={w.clip.en} loading="lazy" />
+      {w.clip?.map(({ file, still, zh, en }) => (
+        <figure class="clip" style={`--ratio:${(file.width / file.height).toFixed(4)};--own:${file.width}px`}>
+          <div class="clip-frame" data-gif={file.src}>
+            <Picture src={still} formats={['avif']} fallbackFormat="webp" widths={[Math.min(480, still.width), still.width]} sizes={`(max-width: 860px) 92vw, min(60vw, ${file.width}px)`} alt={zh} data-alt-en={en} loading="lazy" />
           </div>
-          <figcaption><T zh={w.clip.zh} en={w.clip.en} /></figcaption>
+          <figcaption><T zh={zh} en={en} /></figcaption>
         </figure>
-      )}
+      ))}
       {(w.built.length > 0 || w.learned.length > 0) && (
         <div class="work-notes">
           {w.built.length > 0 && <section><h2><T zh="做了什麼" en="What I made" /></h2><ul>{w.built.map((b) => <li><T {...b} /></li>)}</ul></section>}

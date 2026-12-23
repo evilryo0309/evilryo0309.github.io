@@ -6,14 +6,18 @@ repo: https://github.com/evilryo0309/number-wizard
 mentions:
   - https://github.com/evilryo0309/number-wizard-ui
   - https://github.com/evilryo0309/text101
+demo:
+  - { name: number-wizard, href: /demos/number-wizard/ }
+  - { name: number-wizard-ui, href: /demos/number-wizard-ui/ }
+  - { name: text101, href: /demos/text101/ }
 stack: [Unity, "C#", WebGL]
-zh: 剛學 Unity 時做的三個小練習，2026 年換上新的畫面，點名字就能在瀏覽器裡玩。[number-wizard](/demos/number-wizard/) 讓電腦猜你心裡的數字，最多十次就猜到。[number-wizard-ui](/demos/number-wizard-ui/) 只給電腦四次機會，沒猜中就是你贏。[text101](/demos/text101/) 是文字冒險，一個英文故事要逃出牢房，一個中文故事要趕在漁船出港前調準停住的大鐘。
-en: Three small exercises from when I began to learn Unity, given a new look in 2026. Choose a name to play it in your browser. In [number-wizard](/demos/number-wizard/) the computer finds the number you think of in ten guesses at most. In [number-wizard-ui](/demos/number-wizard-ui/) it has only four, and you win if it misses. [text101](/demos/text101/) is a text adventure with two stories. In the English one you get out of a prison cell. In the Chinese one you set a stopped harbour clock right before the fishing boats leave.
+zh: 剛學 Unity 時做的三個小練習，2026 年換上新的畫面，都能在瀏覽器裡玩。number-wizard 讓電腦猜你心裡的數字，最多十次就猜到。number-wizard-ui 只給電腦四次機會，沒猜中就是你贏。text101 是文字冒險，一個英文故事要逃出牢房，一個中文故事要趕在漁船出港前調準停住的大鐘。
+en: Three small exercises from when I began to learn Unity, given a new look in 2026 and playable in your browser. In number-wizard the computer finds the number you think of in ten guesses at most. In number-wizard-ui it has only four, and you win if it misses. text101 is a text adventure with two stories. In the English one you get out of a prison cell. In the Chinese one you set a stopped harbour clock right before the fishing boats leave.
 credit:
   zh: 三個原作都是跟著 GameDev.tv 的 [The Complete Unity Developer](https://gdev.tv/cudgithub) 課程做的，英文的越獄故事也出自課程。
   en: All three originals were made while taking [The Complete Unity Developer](https://gdev.tv/cudgithub) by GameDev.tv, and the English prison story comes from the course.
 built:
-  - { zh: "猜數字的玩法沒有改。看看電腦怎麼猜：[每次砍掉一半](/clips/number-wizard.gif)，或是[從剩下的數字裡隨便挑](/clips/number-wizard-ui.gif)。", en: "The guessing games play as they did. See the computer guess [by halving what is left](/clips/number-wizard.gif), or [by picking at random from it](/clips/number-wizard-ui.gif)." }
+  - { zh: "猜數字的玩法沒有改。number-wizard 每次砍掉一半，number-wizard-ui 從剩下的數字裡隨便挑。", en: "The guessing games play as they did. number-wizard halves what is left each time, and number-wizard-ui picks from it at random." }
   - { zh: number-wizard 原本沒有畫面，只在 Unity 編輯器裡印文字，還把最大的數字說成 1001。, en: "number-wizard had no screen. It printed text in the Unity editor, and said the highest number was 1001 when it was 1000." }
   - { zh: number-wizard-ui 原本在手機大小的畫面會被切掉，恭喜的英文也拼錯。, en: "number-wizard-ui was cut off on a phone-sized screen, and misspelled its congratulations." }
   - { zh: text101 原本只能用鍵盤選，現在觸控和滑鼠也可以，英文故事的錯字也改好了。, en: "text101 could only be played on a keyboard. Touch and the mouse work now, and the typos in the English story are fixed." }
@@ -37,6 +41,15 @@ code:
     }
   note: { zh: number-wizard 猜數字的方法：你說比較小，剩下的範圍就砍掉一半，再猜正中間。, en: "How number-wizard guesses. You say lower, half of what is left goes away, and it guesses the middle again." }
 cover: { tone: tint, hue: 250 }
+clip:
+  - file: ../../assets/clips/number-wizard.gif
+    still: ../../assets/clips/number-wizard.png
+    zh: number-wizard 每次猜正中間，砍掉一半。
+    en: number-wizard guesses the middle each time and halves what is left. Played in Chinese.
+  - file: ../../assets/clips/number-wizard-ui.gif
+    still: ../../assets/clips/number-wizard-ui.png
+    zh: number-wizard-ui 從剩下的數字裡隨便挑。
+    en: number-wizard-ui picks at random from what is left. Played in Chinese.
 images:
   - file: ../../assets/shots/number-wizard.png
     zh: number-wizard 猜到第四次。圓盤上橘色的一段是還有可能的數字。

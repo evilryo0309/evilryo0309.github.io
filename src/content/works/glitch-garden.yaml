@@ -5,8 +5,8 @@ visibility: public
 repo: https://github.com/evilryo0309/glitch-garden
 demo: /demos/glitch-garden/
 stack: [Unity, "C#", WebGL]
-zh: 2018 年上 Unity 課時開的塔防遊戲，當時只做到選單，2026 年才做完，在瀏覽器裡玩。錢就是時間，每秒賺一分鐘。用賺來的時間種植物，擋住故障，守住家裡的三盞燈，一共四關。[這段 11 秒的 GIF](/clips/glitch-garden.gif) 是第三關。
-en: A lane defence game begun in a Unity course in 2018. It stopped at its menus, and was finished in 2026 as a browser game. Time is the money, and you earn a minute every second. You spend the minutes on plants that hold off the glitches and guard the three lights at home, through four levels. [This 11-second GIF](/clips/glitch-garden.gif) is level three.
+zh: 2018 年上 Unity 課時開的塔防遊戲，當時只做到選單，2026 年才做完，在瀏覽器裡玩。錢就是時間，每秒賺一分鐘。用賺來的時間種植物，擋住故障，守住家裡的三盞燈，一共四關。
+en: A lane defence game begun in a Unity course in 2018. It stopped at its menus, and was finished in 2026 as a browser game. Time is the currency. You earn a minute every second, and spend the minutes on plants that hold off the glitches and guard the three lights at home, through four levels.
 credit:
   zh: 2018 年的專案是跟著 GameDev.tv 的 [The Complete Unity Developer](https://gdev.tv/cudgithub) 課程做的。
   en: The 2018 project was made while taking [The Complete Unity Developer](https://gdev.tv/cudgithub) by GameDev.tv.
@@ -29,6 +29,11 @@ code:
     }
   note: { zh: 決定故障從哪條路來。只從來過最少次的路裡隨機挑，所以沒有一條路會一直空著，也沒有一條會被塞滿。, en: "Picks the lane a glitch comes down. It draws at random from the lanes with the fewest visits, so no lane stays empty and none is flooded." }
 cover: { tone: dark, hue: 100 }
+clip:
+  file: ../../assets/clips/glitch-garden.gif
+  still: ../../assets/clips/glitch-garden.png
+  zh: 第三關的一段。
+  en: Part of level three, played in Chinese.
 images:
   - file: ../../assets/shots/glitch-garden.png
     zh: 第四關「整點」，在電腦瀏覽器裡的樣子。左邊的大數字是現在能花的分鐘，最上面那條路的石頭快被大塊咬破了。
