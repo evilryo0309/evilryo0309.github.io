@@ -1,0 +1,13 @@
+name: ian-ags
+date: 2026-08-16
+visibility: private
+stack: [Python, Markdown]
+zh: 我的 Claude Code 工作設定，包含 skills、agents 和 hooks，其中部分 skills 改自別人的專案。部署腳本可以先試跑，也可以回復到上一次部署。
+en: My Claude Code setup of skills, agents and hooks, with some skills adapted from other people's projects. Its deploy script can do a dry run first, and can roll back to the deploy before.
+cover:
+  tone: tint
+  hue: 285
+  scene: rollback
+  caption: { zh: 一層一層部署上去，最後一層出錯就退回來。, en: "Deploys stack up one by one, and a bad one is lifted off again." }
+pending:
+  - { zh: 檢查擋下一個壞改動的畫面, en: A picture of the checks stopping a bad change }

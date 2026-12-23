@@ -1,0 +1,12 @@
+name: rebel.software
+date: 2026-10-18
+visibility: private
+site: https://rebel.software
+stack: [TypeScript, Next.js, Firebase]
+zh: 和夥伴一起做的接案與教學平台。網站已經上線，課程還在準備中。
+en: A freelance and teaching platform, built with a partner. The site is live, and the courses are still in preparation.
+cover:
+  tone: paper
+  hue: 18
+  scene: duet
+  caption: { zh: 兩個人蓋同一個網站：左邊接案，右邊的課程還在畫線框。, en: "Two people building one site: jobs on the left, and a course still in outline on the right." }

@@ -1,0 +1,33 @@
+name: ShaderDevelopmentFromScratchForUnityWithCg
+date: 2021-04-10
+dateNote: { zh: 上傳日期。repo 裡沒有可靠的製作日期, en: the upload date. The repo holds no reliable date for the work itself }
+visibility: public
+repo: https://github.com/evilryo0309/ShaderDevelopmentFromScratchForUnityWithCg
+stack: [ShaderLab, Cg, Unity]
+zh: Unity shader 課程的練習，八個章節共 49 個 shader。
+en: Practice from a Unity shader course, with 49 shaders across eight chapters.
+credit: { zh: 跟著 Penny de Byl 的同名線上課程做的。, en: Made while following Penny de Byl's online course of the same name. }
+built:
+  - { zh: 從第一個 surface shader 開始，做到法線貼圖、反射、Rim、Toon Ramp、全像投影和 Stencil Buffer。, en: "From a first surface shader to normal maps, reflection, rim light, toon ramps, holograms and the stencil buffer." }
+  - { zh: 最後兩章改寫 vertex 和 fragment shader，做描邊、玻璃、波浪和 Plasma。, en: "The last two chapters move to vertex and fragment shaders, for outlines, glass, waves and plasma." }
+learned:
+  - { zh: 自訂光照模型、透明混合，以及在 vertex 階段移動頂點做出描邊和波浪。, en: "Custom lighting models, alpha blending, and moving vertices to make outlines and waves." }
+code:
+  file: Assets/CH7/VFColouredMat.shader
+  lang: hlsl
+  text: |
+    o.col.r = o.uv.x;
+
+    //下面三行解答沒有
+    o.col.g = o.uv.y;
+    o.col.b = 0;
+    o.col.a = 1;
+    return o;
+  note: { zh: 用貼圖座標替表面上色。當年的註解寫著：這三行是解答裡沒有的。, en: "Colouring a surface by its texture coordinates. My comment from back then says the next three lines are not in the course's answer." }
+cover:
+  tone: dark
+  hue: 345
+  scene: shaders
+  caption: { zh: 49 顆球，繞著同一盞燈。, en: Forty-nine spheres under one moving light. }
+pending:
+  - { zh: 網頁版 shader 畫廊, en: A web gallery of the shaders }

@@ -1,0 +1,32 @@
+name: FSharpTechBook2017
+date: 2020-10-30
+visibility: public
+repo: https://github.com/evilryo0309/FSharpTechBook2017
+stack: ["F#", .NET Core]
+zh: 跟著一本 2017 年的 F# 書做的練習，內容是第 2 章的八個主控台範例。
+en: Eight console examples from chapter 2 of a 2017 F# book.
+credit: { zh: 範例出自一本 2017 年的 Visual F# 書。, en: The examples come from a 2017 book on Visual F#. }
+built:
+  - { zh: 一個方案、八個專案，每個專案只有一支 Program.fs。, en: "One solution with eight projects, each a single Program.fs." }
+learned:
+  - { zh: 函數宣告、mutable 變數、Tuple、參照儲存格、字串處理、呼叫 .NET 類別庫和遞迴。, en: "Functions, mutable values, tuples, reference cells, strings, calling .NET libraries, and recursion." }
+code:
+  file: CH02_FSharpSamples08_01/Program.fs
+  lang: fsharp
+  text: |
+    let rec Fibonacci index : int32 = 
+        if index <= 2 then
+            // 當計算項數為第一與第二時，停止遞迴，傳回 1
+            1
+        else
+            // 當計算項數不為第一與第二時，執行遞迴呼叫
+            Fibonacci (index - 2) + 
+            Fibonacci (index - 1)
+  note: { zh: 第八個範例：用遞迴算費伯納西數列。, en: "The eighth example: Fibonacci numbers by recursion." }
+cover:
+  tone: tint
+  hue: 262
+  scene: pipes
+  caption: { zh: 八個範例，用 F# 的管線運算子串起來。, en: "Eight examples, joined by F#'s pipe operator." }
+pending:
+  - { zh: 八個範例的執行結果, en: What the eight examples print }

@@ -1,0 +1,16 @@
+name: ledgerly
+date: 2026-09-28
+visibility: private
+highlight: true
+stack: [TypeScript, React, Vite, Firebase]
+zh: 一家人共用的記帳 PWA，有月報表、預算和淨資產。預算用到 80% 或 100% 時會發手機通知，另外附一個本機 MCP server，可以讓 Claude 記帳和查帳。
+en: A money ledger shared by one family, with monthly reports, budgets and net worth. It sends a phone alert when a budget reaches 80% or 100%, and a local MCP server lets Claude add and look up expenses.
+cover: { tone: dark, hue: 160 }
+images:
+  - { file: ../../assets/shots/ledgerly-add.png, zh: 記帳，示範資料, en: "Adding an expense, demo data" }
+  - { file: ../../assets/shots/ledgerly-reports.png, zh: 報表，示範資料, en: "Reports, demo data" }
+  - { file: ../../assets/shots/ledgerly-budgets.png, zh: 預算，示範資料, en: "Budgets, demo data" }
+pending:
+  - gif
+  - demo
+  - { zh: 用 MCP server 記一筆帳的畫面, en: A picture of an expense added through its MCP server }

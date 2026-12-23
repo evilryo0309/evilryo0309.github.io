@@ -1,0 +1,12 @@
+name: ZombieR
+date: 2014
+visibility: unpublished
+remaking: true
+zh: 和 ScrewMan 同一年的作品，也沒有放上 GitHub。舊檔案還在找，找到之前先替它留一個位置。
+en: Made the same year as ScrewMan, and never uploaded either. I am still looking for the files, and until then this keeps its place.
+cover:
+  tone: tint
+  hue: 128
+  scene: hand
+  caption: { zh: 先照名字畫一隻手，等作品回來再換掉。, en: "A hand, drawn from the name, until the work itself is back." }
+pending: [work]

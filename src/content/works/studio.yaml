@@ -1,0 +1,11 @@
+name: studio
+date: 2026-12-03
+visibility: private
+stack: [TypeScript, Remotion]
+zh: 把一份腳本變成一支附字幕的教學影片。從腳本到成片的流程已經能跑，但還沒有發表過任何一集。
+en: Turns a script into a teaching video with subtitles. The pipeline runs from script to finished video, but no episode has been published yet.
+cover:
+  tone: tint
+  hue: 325
+  scene: cut
+  caption: { zh: 左邊讀腳本，右邊出畫面，下面排成一條時間軸。, en: "Script on the left, picture on the right, and a timeline below." }

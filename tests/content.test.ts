@@ -1,0 +1,23 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readWorks } from '../scripts/read-works.ts'
+import { AGREED, AGREED_ON } from '../src/core/agreed.ts'
+import { entryProblems } from '../src/core/entry.ts'
+
+const works = readWorks()
+
+test('the works up to the agreement are exactly the agreed ones', () => {
+  const upToThen = works.filter((w) => w.date <= AGREED_ON).map((w) => w.name)
+  assert.deepEqual(upToThen.sort(), [...AGREED].sort())
+})
+
+for (const w of works) {
+  test(`${w.slug}: keeps the rules for private and agreed works`, () => {
+    assert.deepEqual(entryProblems(w), [])
+  })
+}
+
+test('no two works share a drawn cover', () => {
+  const scenes = works.flatMap((w) => (w.cover as { scene?: string } | undefined)?.scene ?? [])
+  assert.equal(new Set(scenes).size, scenes.length)
+})

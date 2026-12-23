@@ -1,0 +1,12 @@
+name: kinder-track
+date: 2026-09-25
+visibility: private
+highlight: true
+stack: [TypeScript, React, Vite, Firebase]
+zh: 給一間幼兒園用的點名 PWA。老師在平板上點名，也可以替孩子選一隻怪獸或恐龍當夥伴；行政人員可以看所有班級、修正紀錄、匯出 CSV。
+en: A roll-call app for one kindergarten, built for tablets. Teachers take the roll and can pick a monster or a dinosaur as each child's buddy. Office staff see every class, correct records and export CSV.
+cover: { tone: tint, hue: 88 }
+images:
+  - { file: ../../assets/shots/kinder-track-roll-call.png, zh: 點名，示範資料, en: "Roll call, demo data" }
+  - { file: ../../assets/shots/kinder-track-circle.png, zh: 早安圈，示範資料, en: "Morning circle, demo data" }
+pending: [gif, demo, case]

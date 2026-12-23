@@ -1,0 +1,13 @@
+name: Linux scheduler
+date: 2026-03-07
+visibility: private
+stack: [C, Linux kernel]
+zh: 一個關於作業系統排程的實驗：幾個一樣忙的行程搶同一顆 CPU，如果排程器偏心其中一個，它能快多少？在 Linux 6.8 上，它從 9.4 秒縮短到 3.0 秒，其他行程這段時間幾乎都在等。
+en: "An experiment in scheduling: when equally busy processes share one CPU and the scheduler favours one of them, how much faster does it finish? On Linux 6.8 it went from 9.4 seconds to 3.0, while the others mostly waited."
+cover:
+  tone: dark
+  hue: 130
+  scene: clocks
+  caption: { zh: 同一個行程的完成秒數。上面和別人輪流，下面被排程器偏心。, en: "Seconds for the same process to finish: above, taking turns; below, favoured by the scheduler." }
+pending:
+  - { zh: 排程時間軸和結果表, en: The scheduling timeline and the result table }
