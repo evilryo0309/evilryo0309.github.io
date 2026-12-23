@@ -1,6 +1,6 @@
 import { after, test } from 'node:test'
 import assert from 'node:assert/strict'
-import type { Page } from 'playwright-core'
+import type { Locator, Page } from 'playwright-core'
 import { readWorks } from '../../scripts/read-works.ts'
 import { DESKTOP, PAGES, PHONE, cachedOrigin, open, origin, shut } from './browser.ts'
 
@@ -323,6 +323,21 @@ test('covers on the screen play, and nothing off the screen does', async (t) => 
   })
 })
 
+/** A card tilts and slides as it scrolls, so one scroll does not land its pictures where it aimed. This scrolls again by what is left. */
+const justOff = async (cover: Locator, side: 'below' | 'above') => {
+  for (let left = Infinity, tries = 0; Math.abs(left) > 1 && tries < 8; tries++) {
+    left = await cover.evaluate(async (card, side) => {
+      const r = card.querySelector('.float')!.getBoundingClientRect()
+      const clear = Math.max(8, r.height * 0.05)
+      const left = side === 'below' ? r.top - innerHeight - clear : r.bottom + clear
+      scrollBy({ top: left, behavior: 'instant' })
+      await new Promise(requestAnimationFrame)
+      await new Promise(requestAnimationFrame)
+      return left
+    }, side)
+  }
+}
+
 test('the pictures in a cover float only while they are on the screen', async (t) => {
   for (const size of [DESKTOP, PHONE]) await t.test(`${size.width}px`, async () => {
     const { page, close } = await open('/', { size })
@@ -331,12 +346,10 @@ test('the pictures in a cover float only while they are on the screen', async (t
     for (const cover of covers) {
       const name = await cover.locator('.card-link').getAttribute('href')
       for (const side of ['below', 'above'] as const) {
-        await cover.evaluate((card, side) => {
-          const r = card.querySelector('.float')!.getBoundingClientRect()
-          const clear = Math.max(8, r.height * 0.05)
-          scrollBy({ top: side === 'below' ? r.top - innerHeight - clear : r.bottom + clear, behavior: 'instant' })
-        }, side)
+        await justOff(cover, side)
         await page.waitForTimeout(300)
+        const inside = await cover.evaluate((card) => [...card.querySelectorAll('.float')].map((el) => el.getBoundingClientRect()).filter((r) => r.bottom > 0 && r.top < innerHeight).map((r) => Math.round(Math.min(r.bottom, innerHeight - r.top))))
+        assert.deepEqual(inside, [], `${name}: the scroll left its pictures on the screen by this many px, not just ${side} it`)
         assert.deepEqual((await running(page)).filter((a) => !a.seen), [], `${name}: its pictures are just ${side} the screen`)
       }
       await cover.evaluate((card) => card.scrollIntoView({ behavior: 'instant', block: 'center' }))
