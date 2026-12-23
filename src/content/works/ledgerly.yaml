@@ -5,12 +5,25 @@ highlight: true
 stack: [TypeScript, React, Vite, Firebase]
 zh: 一家人共用的記帳 PWA，有月報表、預算和淨資產。預算用到 80% 或 100% 時會發手機通知，另外附一個本機 MCP server，可以讓 Claude 記帳和查帳。
 en: A money ledger shared by one family, with monthly reports, budgets and net worth. It sends a phone alert when a budget reaches 80% or 100%, and a local MCP server lets Claude add and look up expenses.
+built:
+  - zh: 記支出、收入、轉帳和退款，每個月看錢花在哪個分類、從哪個帳戶出去。
+    en: "Expenses, income, transfers and refunds, and a monthly report of where the money went by category and by account."
+  - zh: 一支 Google Apps Script 每 5 分鐘檢查一次預算，該通知時就發到手機。app 和它都用免費方案。
+    en: "A Google Apps Script that checks the budgets every 5 minutes and sends the phone alerts. The app and the script both run on free plans."
+  - zh: 一個本機 MCP server，有 6 個工具，讓 Claude 記一筆帳，或查報表、預算和餘額。
+    en: "A local MCP server with 6 tools, so Claude can add an entry or look up reports, budgets and balances."
+learned:
+  - zh: 我考慮過讓手機一存檔就叫 Apps Script 檢查預算，但它沒辦法確認是誰叫的。所以改成定時檢查，代價是通知可能晚 5 分鐘左右。
+    en: "I looked at having the phone ask the script for a check after each save, but the script cannot verify who is asking. So it checks on a timer, and an alert can come about 5 minutes late."
+  - zh: 讓 Claude 記帳，不用替它開新的權限。MCP server 用我的帳號登入，我在 app 裡不能做的事，它也不能做，資料庫的存取規則一條都不用改。
+    en: "Claude needed no new permission to add entries. The MCP server signs in as me, so it cannot do anything I cannot do in the app, and the access rules at the database stayed the same."
 cover: { tone: dark, hue: 160 }
 images:
   - { file: ../../assets/shots/ledgerly-add.png, zh: 記帳，示範資料, en: "Adding an expense, demo data" }
   - { file: ../../assets/shots/ledgerly-reports.png, zh: 報表，示範資料, en: "Reports, demo data" }
   - { file: ../../assets/shots/ledgerly-budgets.png, zh: 預算，示範資料, en: "Budgets, demo data" }
-pending:
-  - gif
-  - demo
-  - { zh: 用 MCP server 記一筆帳的畫面, en: A picture of an expense added through its MCP server }
+clip:
+  file: ../../assets/clips/ledgerly.gif
+  still: ../../assets/clips/ledgerly.png
+  zh: 記下一筆 NT$900 的外食，這個月的外食預算從用掉 87% 變成 105%，跳出超過預算的通知。這家人和金額都是虛構的，通知是模擬的。
+  en: "Adding NT$900 for eating out takes that month's budget from 87% used to 105%, and the alert appears. The family and the amounts are made up, and the alert is simulated."
