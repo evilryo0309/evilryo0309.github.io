@@ -27,6 +27,7 @@ export function dayAtScroll(anchors: readonly Anchor[], y: number): number {
     const b = anchors[i]!
     if (y > b.y) continue
     const k = b.y === a.y ? 1 : (y - a.y) / (b.y - a.y)
+    if (momentOf(a.day).year !== momentOf(b.day).year) return k < 0.5 ? a.day : b.day
     return mix(a.day, b.day, seg(k, REST, 1 - REST))
   }
   return anchors[anchors.length - 1]!.day
