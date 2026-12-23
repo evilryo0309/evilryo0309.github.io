@@ -11,6 +11,11 @@ const absolute = (path: string) => new URL(path, Astro.site).href
 <html lang="zh-Hant" data-lang="zh" data-order="new" data-motion="off" data-title-zh={title.zh} data-title-en={title.en} style={`--h:${hue};--page-h:${hue}`}>
   <head>
     <meta charset="utf-8" />
+    {/* Not in site.css: the browser can draw the new page before that file arrives, and then it drops the transition. */}
+    <style is:inline>
+      @view-transition { navigation: auto; }
+      @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+    </style>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title.zh}</title>
     <meta name="description" content={description} />
