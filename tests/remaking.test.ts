@@ -2,11 +2,11 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readWorks } from '../scripts/read-works.ts'
 
-const MAY_SHOW_BEFORE_THE_REMAKE = ['ScrewMan', 'SockTuto', 'ZombieR']
+const MAY_SHOW_BEFORE_THE_REMAKE = ['ScrewMan', 'ZombieR']
 
 const works = readWorks()
 
-test('only ScrewMan, SockTuto and ZombieR are marked as being remade, and all three are', () => {
+test('only ScrewMan and ZombieR are marked as being remade, and both are', () => {
   assert.deepEqual(works.filter((w) => w.remaking).map((w) => w.name).sort(), MAY_SHOW_BEFORE_THE_REMAKE)
 })
 
@@ -34,4 +34,14 @@ test('each work from 2014 still says its old files are being looked for and what
     assert.match(w.zh, /舊檔案.*找.*重做/, w.name)
     assert.match(w.en, /old files.*build it again/, w.name)
   }
+})
+
+test('SockTuto says its first version was never saved, this one was rewritten in 2026, and it runs on your own computer', () => {
+  const w = works.find((w) => w.name === 'SockTuto')!
+  assert.match(w.zh, /沒有存下來.*2026 年.*重寫/)
+  assert.match(w.en, /never saved.*rewrote it from scratch in 2026/)
+  assert.match((w.credit as { zh: string }).zh, /課程/)
+  assert.equal(w.demo, undefined)
+  assert.equal(w.pending, undefined)
+  assert.ok((w.images as unknown[]).length > 0)
 })
