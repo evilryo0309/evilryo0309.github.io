@@ -36,6 +36,12 @@ test('ZombieR says it was made around 2014, its files are lost, and it was remad
   assert.doesNotMatch(w.zh + w.en, /ScrewMan/)
 })
 
+test('ZombieR says it was remade for the love of it', () => {
+  const w = works.find((w) => w.name === 'ZombieR')!
+  assert.match(w.zh, /檔案已經遺失。因為還是喜歡，2026 年憑記憶重做/)
+  assert.match(w.en, /remade it from memory in 2026.*, for the love of it\./)
+})
+
 test('a work from 2014 that is being remade says its old files are being looked for and what happens if they stay lost', () => {
   for (const w of works.filter((w) => w.date === '2014' && w.remaking)) {
     assert.match(w.zh, /舊檔案.*找.*重做/, w.name)
