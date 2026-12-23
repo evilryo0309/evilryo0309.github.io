@@ -52,7 +52,7 @@ test('new files alone give new pages', async (t) => {
   const head = (title: string, extra = '') => `---\ntitle: ${title}\nsummary: ${title}\n${extra}---\n`
   put('src/content/works/paper-boat.yaml', work({}))
   put('src/content/works/sealed-boat.yaml', work({
-    name: 'sealed-boat', visibility: 'private', repo: '',
+    name: 'sealed-boat', visibility: 'private', repo: '', demo: '/demos/sealed-boat/',
     code: "{ file: src/fold.ts, lang: ts, text: 'fold(paper)', note: { zh: 摺一次。, en: One fold. } }",
   }))
   put('src/content/writing/folds/zh.md', head('摺法', "kind: article\nwork: tdd-practice\ndate: '2027-03-01'\n") + '## 第一摺\n\n內文。\n\n```csharp\nint a = 1;\n```\n')
@@ -89,6 +89,10 @@ test('new files alone give new pages', async (t) => {
     const page = read('work/sealed-boat/index.html')
     assert.match(page, /<p class="work-file">src\/fold\.ts<\/p>/)
     assert.doesNotMatch(page, /href="undefined/)
+  })
+
+  await t.test('a demo on the sister host is a link on the page, shown with its full address', () => {
+    assert.match(read('work/sealed-boat/index.html'), /<a href="\/demos\/sealed-boat\/">evilryo0309\.github\.io\/demos\/sealed-boat<\/a>/)
   })
 
   await t.test('quotes stay straight, because the Chinese font draws curly ones a full character wide', () => {

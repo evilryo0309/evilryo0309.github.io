@@ -71,3 +71,8 @@ test('an email address is reported', () => {
   assert.deepEqual(after('index.html', (h) => h + '<a href="mailto:a@example.com">x</a>'), ['index.html holds an email address'])
   assert.deepEqual(after('index.html', (h) => h + 'write to a.b@example.com.'), ['index.html holds an email address'])
 })
+
+test('a link to a demo is not looked for in the build, because another repo serves /demos/', () => {
+  assert.deepEqual(after('work/open/index.html', (h) => h + '<a href="/demos/open/">play</a><a href="https://evilryo0309.github.io/demos/open/">play</a>'), [])
+  assert.deepEqual(after('work/open/index.html', (h) => h + '<a href="/demos-old/">x</a>'), ['work/open/index.html points at /demos-old/, which was not built'])
+})
