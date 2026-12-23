@@ -14,3 +14,7 @@ test('a gap goes away by itself when the work has what it waited for', () => {
   assert.equal(gaps({ ...bare, pending }, []).length, 7)
   assert.deepEqual(gaps({ pending, demo: 'https://a.b/', images: [{}], learned: [{}] }, ['article', 'case']).map((g) => g.en), ['A short clip of it in use', 'A chart'])
 })
+
+test('a promised clip goes away by itself when the work has one', () => {
+  assert.deepEqual(gaps({ ...bare, pending: ['gif', chart], clip: {} }, []), [chart])
+})

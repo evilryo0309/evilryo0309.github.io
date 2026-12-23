@@ -1,5 +1,6 @@
 import { startClips } from './clips.ts'
 import { startCovers } from './covers.ts'
+import { startGifs } from './gifs.ts'
 import { startDateDisc, startJourney } from './journey.ts'
 import { startSwitches } from './motion.ts'
 import { startOrder } from './order.ts'
@@ -12,6 +13,7 @@ startJourney()
 startDateDisc()
 startCovers()
 startClips()
+startGifs()
 
 const stage = document.querySelector('[data-stage]')
 if (stage) {
