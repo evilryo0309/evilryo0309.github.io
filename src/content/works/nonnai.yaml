@@ -2,6 +2,10 @@ name: nonnai
 date: 2026-12-12
 visibility: private
 highlight: true
+demo: /demos/nonnai/
+demoNote:
+  zh: 示範版。餐廳和資料都是虛構的，回答是錄好的重播。背後沒有模型，也沒有伺服器，所以只能選題目，不能自己打。
+  en: "A demo. The restaurant and its data are made up, and the answers are recordings. There is no model and no server behind it, so you pick a question and cannot type your own."
 stack: [Python, FastAPI, Next.js, SQLite, { zh: 本地 LLM, en: local LLM }]
 zh: 一個還在實驗的 AI agent：如果跑在餐廳自己的主機上，它能不能回答店長「成本為什麼變高、哪道菜最常被剩下」？計算都交給工具做，回答前會逐一驗證每個數字。目前只在我的筆電上、用模擬資料跑過。
 en: "An experiment: could an AI agent on a restaurant's own machine tell the manager why costs went up, or which dish is left over most? Tools do the arithmetic, and every number is checked before it answers. So far it has only run on my laptop, on simulated data."

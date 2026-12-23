@@ -32,6 +32,7 @@ const works = defineCollection({
       mentions: z.array(z.url()).default([]),
       site: z.url().optional(),
       demo: z.union([z.url(), z.string().regex(/^\/demos\/[\w-]+\/$/, 'write a demo as /demos/paper-boat/, or as a full address')]).optional(),
+      demoNote: both.optional(),
       stack: z.array(z.union([z.string(), both])).default([]),
       credit: both.optional(),
       built: z.array(both).default([]),

@@ -2,6 +2,10 @@ name: kinder-track
 date: 2026-09-25
 visibility: private
 highlight: true
+demo: /demos/kinder-track/
+demoNote:
+  zh: 示範版。孩子、班級和老師都是虛構的，資料只留在你的分頁，沒有連到真的後端。
+  en: "A demo. The children, classes and teachers are made up. Your changes stay in your own tab, and there is no real backend."
 stack: [TypeScript, React, Vite, Firebase]
 zh: 給一間幼兒園用的點名 PWA。老師在平板上點名，也可以替孩子選一隻怪獸或恐龍當夥伴；行政人員可以看所有班級、修正紀錄、匯出 CSV。
 en: A roll-call app for one kindergarten, built for tablets. Teachers take the roll and can pick a monster or a dinosaur as each child's buddy. Office staff see every class, correct records and export CSV.
