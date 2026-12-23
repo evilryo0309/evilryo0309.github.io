@@ -230,6 +230,27 @@ for (const [how, from] of [['nothing cached', origin], ['files cached', cachedOr
   })
 }
 
+/** A page turn that the demo takes no part in ends there as an error, and Unity's loader then stops the game. */
+test('a demo opened from its work page starts without an error from the page turn', async (t) => {
+  const paths = works.map((w) => ({ from: `/work/${w.slug}/`, demo: String(w.demo) })).filter((w) => w.demo.startsWith('/'))
+  assert.notEqual(paths.length, 0)
+  for (const size of [DESKTOP, PHONE]) await t.test(`${size.width}px`, async () => {
+    const { page, errors, close } = await open('/', { size, from: cachedOrigin })
+    await page.route('**/demos/**', (route) => route.fulfill({
+      contentType: 'text/html',
+      body: '<!doctype html><title>demo</title><p>demo</p><script>addEventListener("pagereveal", () => setTimeout(() => { window.shown = true }, 100))</script>',
+    }))
+    for (const { from, demo } of paths) {
+      await page.goto(cachedOrigin + from)
+      await page.locator(`main a[href="${demo}"]`).first().click()
+      await page.waitForURL(cachedOrigin + demo)
+      await page.waitForFunction(() => 'shown' in window)
+    }
+    assert.deepEqual(errors, [])
+    await close()
+  })
+})
+
 test('going back shows the page with the motion and language chosen since', async () => {
   const { page, errors, close } = await open('/', { before: watchTurn })
   const { origin: home } = new URL(page.url())
