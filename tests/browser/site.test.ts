@@ -67,7 +67,7 @@ test('the line under each written piece is no wider than the notes on a work pag
 })
 
 test('the first highlight shows its whole name on the first screen', async (t) => {
-  for (const size of [...SIZES, { width: 375, height: 667 }]) for (const lang of ['zh', 'en']) await t.test(`${size.width}px ${lang}`, async () => {
+  for (const size of [...SIZES, { width: 375, height: 667 }, { width: 414, height: 736 }]) for (const lang of ['zh', 'en']) await t.test(`${size.width}px ${lang}`, async () => {
     const { page, close } = await open('/', { size, before: lang === 'en' ? () => localStorage.setItem('lang', 'en') : undefined })
     const bottom = await page.locator('.reel-name').first().evaluate((name) => name.getBoundingClientRect().bottom)
     assert.ok(bottom <= size.height, `ends at ${bottom} on a screen ${size.height} high`)

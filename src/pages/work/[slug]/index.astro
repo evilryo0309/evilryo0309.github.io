@@ -7,6 +7,7 @@ import type { Piece } from '../../../core/writing.ts'
 import Base from '../../../layouts/Base.astro'
 import Cover from '../../../components/Cover.astro'
 import Fit from '../../../components/Fit.astro'
+import Joints from '../../../components/Joints.astro'
 import Marks from '../../../components/Marks.astro'
 import Shot from '../../../components/Shot.astro'
 import T from '../../../components/T.astro'
@@ -46,9 +47,9 @@ const caption = w.images.length === 1 ? w.images[0] : w.images.length ? undefine
         )}
         <dl>
           {w.stack.length > 0 && <div><dt><T zh="技術" en="Built with" /></dt><dd><T {...stackLine(w)} /></dd></div>}
-          {w.site && <div><dt><T zh="網站" en="Site" /></dt><dd><a href={w.site}>{bare(w.site)}</a></dd></div>}
+          {w.site && <div><dt><T zh="網站" en="Site" /></dt><dd><a href={w.site}><Joints text={bare(w.site)} /></a></dd></div>}
           <div><dt><T zh="程式碼" en="Code" /></dt><dd>
-            {w.repo ? <a href={w.branch ? `${w.repo}/tree/${w.branch}` : w.repo}>{bare(w.repo)}</a>
+            {w.repo ? <a href={w.branch ? `${w.repo}/tree/${w.branch}` : w.repo}><Joints text={bare(w.repo)} /></a>
               : w.visibility === 'private' ? <T zh="私有，沒有公開" en="Private, not published" />
               : <T zh="沒有上傳過" en="Never uploaded" />}
           </dd></div>
@@ -91,7 +92,7 @@ const caption = w.images.length === 1 ? w.images[0] : w.images.length ? undefine
         <h2><T zh="一段程式" en="A piece of the code" /></h2>
         <p><T {...w.code.note} /></p>
         <Code code={w.code.text.trimEnd()} lang={w.code.lang as ComponentProps<typeof Code>['lang']} theme="vesper" />
-        <p class="work-file">{w.repo ? <a href={`${w.repo}/blob/${w.branch ?? 'HEAD'}/${w.code.file}`}>{w.code.file}</a> : w.code.file}</p>
+        <p class="work-file">{w.repo ? <a href={`${w.repo}/blob/${w.branch ?? 'HEAD'}/${w.code.file}`}><Joints text={w.code.file} /></a> : w.code.file}</p>
       </section>
     )}
 
@@ -132,4 +133,5 @@ const caption = w.images.length === 1 ? w.images[0] : w.images.length ? undefine
       ))}
     </nav>
   </main>
+  <dialog class="zoom" data-zoom><button type="button"><T zh="關閉" en="Close" /></button></dialog>
 </Base>

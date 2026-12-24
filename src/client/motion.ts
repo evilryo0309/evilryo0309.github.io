@@ -1,3 +1,4 @@
+import { keepPlace } from './place.ts'
 import { save, saved } from './storage.ts'
 
 const root = document.documentElement
@@ -26,7 +27,7 @@ export function startSwitches() {
     save('localStorage', 'motion', root.dataset.motion!)
   })
   document.querySelector('[data-toggle="lang"]')?.addEventListener('click', () => {
-    speak(root.dataset.lang === 'en' ? 'zh' : 'en')
+    keepPlace(() => speak(root.dataset.lang === 'en' ? 'zh' : 'en'))
     save('localStorage', 'lang', root.dataset.lang!)
     const here = new URL(location.href)
     here.searchParams.delete('lang')

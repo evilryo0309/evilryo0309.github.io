@@ -32,8 +32,7 @@ export const PHONE = { width: 390, height: 844 }
 
 export interface Opened { page: Page; errors: string[]; close(): Promise<void> }
 
-export async function open(path: string, { size = DESKTOP, locale = 'zh-TW', reduced = false, from = origin, before, until = 'load' }: { size?: { width: number; height: number }; locale?: string; reduced?: boolean; from?: string; before?: () => void; until?: 'load' | 'networkidle' } = {}): Promise<Opened> {
-  const phone = size.width <= 860
+export async function open(path: string, { size = DESKTOP, phone = size.width <= 860, locale = 'zh-TW', reduced = false, from = origin, before, until = 'load' }: { size?: { width: number; height: number }; phone?: boolean; locale?: string; reduced?: boolean; from?: string; before?: () => void; until?: 'load' | 'networkidle' } = {}): Promise<Opened> {
   const context = await browser.newContext({ viewport: size, locale, isMobile: phone, hasTouch: phone, reducedMotion: reduced ? 'reduce' : 'no-preference' })
   if (before) await context.addInitScript(before)
   const page = await context.newPage()

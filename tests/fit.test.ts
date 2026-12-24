@@ -26,7 +26,8 @@ test('a long name takes more lines before it gets smaller than allowed, and no l
   assert.equal(long.lines.map((l) => l.text).join(''), 'nnnnnnnnnn-nnnnnnnn_nnnnnnnn')
 })
 
-test('a name breaks after a mark or before a capital, and nowhere else', () => {
+test('a name or an address breaks after a mark or before a capital, and nowhere else', () => {
   assert.deepEqual(joints('FSharpTechBook2017'), ['FSharp', 'Tech', 'Book2017'])
   assert.deepEqual(joints('masm-tools_a.b'), ['masm-', 'tools_', 'a.', 'b'])
+  assert.deepEqual(joints('github.com/evilryo0309/SockTuto'), ['github.', 'com/', 'evilryo0309/', 'Sock', 'Tuto'])
 })
