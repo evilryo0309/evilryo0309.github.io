@@ -1,7 +1,6 @@
 import { after, test } from 'node:test'
 import assert from 'node:assert/strict'
 import type { Page } from 'playwright-core'
-import { readWorks } from '../../scripts/read-works.ts'
 import { DESKTOP, PAGES, PHONE, open, origin, shut } from './browser.ts'
 
 const SMALL = { width: 360, height: 740 }
@@ -91,6 +90,9 @@ test('held sideways, every picture fits under the header', async () => {
 
 test('links and buttons that stand alone are 44px high and wide, and links in a sentence 24px high', async () => {
   const wrong = await sweep({ sizes: [SMALL, PHONE], paths: PAGES }, () => seen('a, button').filter((a) => !a.matches('.skip')).flatMap((a) => {
+    // A narrow picture on a cover may be small only when the same picture has its own, larger link further down.
+    const again = a.matches('.float') && seen('main a').some((b) => !b.matches('.float') && b.getAttribute('href') === a.getAttribute('href') && b.getBoundingClientRect().width >= 44)
+    if (again) return []
     const around = a.closest('p, li, dd, figcaption')
     const inSentence = getComputedStyle(a).display === 'inline' && !!around && around.textContent!.trim().length > a.textContent!.trim().length + 4
       && !a.closest('.written, .end-links, .hero-links, .tile, .gallery nav')
@@ -98,7 +100,7 @@ test('links and buttons that stand alone are 44px high and wide, and links in a 
     const width = Math.max(...boxes.map((r) => r.right)) - Math.min(...boxes.map((r) => r.left))
     const height = inSentence ? Math.min(...[...a.getClientRects()].map((r) => r.height)) : Math.max(...boxes.map((r) => r.bottom)) - Math.min(...boxes.map((r) => r.top))
     // Eight chapters stand in one row, so those are narrower.
-    const wanted = inSentence ? { width: 0, height: 23 } : { width: a.closest('.gallery nav') ? 38 : 44, height: 44 }
+    const wanted = inSentence ? { width: 0, height: 24 } : { width: a.closest('.gallery nav') ? 38 : 44, height: 44 }
     return width < wanted.width - 0.5 || height < wanted.height - 0.5 ? [`${says(a)} is ${width.toFixed(0)}x${height.toFixed(0)}`] : []
   }))
   assert.deepEqual([...new Set(wrong)], [])
