@@ -48,7 +48,7 @@ const works = defineCollection({
         hue: z.number().min(0).max(360).optional(),
         scene: z.string().refine((s) => s in scenes, 'no scene of that name in src/core/scenes').optional(),
         caption: both.optional(),
-        only: z.boolean().default(false),
+        only: z.boolean().optional(),
       }).strict().default({ tone: 'dark' }),
       images: z.array(both.extend({ file: image(), fileEn: image().optional() })).default([]),
       clip: z.preprocess((clip) => (clip === undefined || Array.isArray(clip) ? clip : [clip]), z.array(both.extend({ file: image(), still: image() })).min(1).optional()),

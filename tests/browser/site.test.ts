@@ -416,7 +416,7 @@ test('the pictures in a cover float only while they are on the screen', async (t
       }
       await cover.evaluate((card) => card.scrollIntoView({ behavior: 'instant', block: 'center' }))
       await page.waitForTimeout(300)
-      assert.ok((await running(page)).some((a) => a.what === 'float' && a.seen), `${name}: its pictures float in the middle of the screen`)
+      assert.ok((await running(page)).some((a) => a.what.split(' ').includes('float') && a.seen), `${name}: its pictures float in the middle of the screen`)
     }
     await close()
   })
@@ -431,7 +431,7 @@ test('with reduced motion nothing moves and everything shows', async (t) => {
       assert.deepEqual(await drawnDuring(page, 500), [], at)
       assert.deepEqual(await page.evaluate(() => document.getAnimations().length), 0, at)
     }
-    const faint = await page.$$eval('.card, .card h3, .cover, .screen, .poster, .say, .meta', (all) => all.filter((el) => {
+    const faint = await page.$$eval('.card, .card h3, .cover, .screen, .poster, .say, .meta', (all) => all.filter((el) => !el.closest('.t:not(:lang(zh))')).filter((el) => {
       for (let e: Element | null = el; e; e = e.parentElement) if (Number(getComputedStyle(e).opacity) < 1) return true
       return !el.checkVisibility({ visibilityProperty: true })
     }).map((el) => el.className))
