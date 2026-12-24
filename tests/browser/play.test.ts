@@ -74,6 +74,21 @@ test('a phone shows the picture of every work on the first screen', async (t) =>
   })
 })
 
+test('a phone shows the Play button of every playable work on the first screen, above the text', async (t) => {
+  for (const { size, before, name } of VIEWS.filter((v) => v.size === PHONE)) await t.test(name, async () => {
+    const { page, close } = await open('/', { size, before })
+    const late: string[] = []
+    for (const slug of playable) {
+      await page.goto(`${origin}/work/${slug}/`)
+      const button = (await page.locator('.play:visible').first().boundingBox())!
+      const text = (await page.locator('.work-say').boundingBox())!
+      if (button.y + button.height > Math.min(size.height, text.y)) late.push(`${slug}: the button ends at ${Math.round(button.y + button.height)}, the text starts at ${Math.round(text.y)}`)
+    }
+    assert.deepEqual(late, [])
+    await close()
+  })
+})
+
 test('at every point of the timeline the year is that of a work on the screen', async (t) => {
   for (const { size, name } of VIEWS.filter((v) => v.lang === 'zh')) for (const path of ['/', '/?from=2014']) await t.test(`${name} ${path}`, async () => {
     const { page, close } = await open(path, { size, reduced: true })

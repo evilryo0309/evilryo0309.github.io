@@ -83,8 +83,8 @@ html[data-lang='en'] .hero-line { font-stretch: 84%; line-height: 1; letter-spac
 .reel h2 { font-size: 14px; font-weight: 400; color: var(--soft); margin-bottom: 8px; }
 .reel ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 25.5vh); justify-content: space-between; gap: 18px; }
 .reel a { display: block; text-decoration: none; }
-.reel-name { font: 650 17px/1 var(--latin); display: inline-block; margin: 11px 10px 0 0; background: var(--night); box-shadow: 0 0 0 6px var(--night); border-radius: 1px; }
-.reel .mark { margin-right: 6px; font-size: 12px; line-height: 18px; padding: 0 6px; }
+.reel-name { font: 650 17px/1 var(--latin); display: block; width: fit-content; margin-top: 11px; background: var(--night); box-shadow: 0 0 0 6px var(--night); border-radius: 1px; }
+.reel .mark { margin: 8px 6px 0 0; font-size: 12px; line-height: 18px; padding: 0 6px; }
 
 .journey { width: 48.5vw; margin-left: auto; padding: 16vh var(--gutter) 0 0; }
 .journey-head { margin-bottom: 72px; }
@@ -202,7 +202,7 @@ html .is-asleep .float { animation-play-state: paused; }
 .clip figcaption { margin-top: 12px; }
 .work-notes { flex: 1 1 360px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px 72px; }
 .clip + .work-notes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
-.work-notes li { max-width: 34em; text-wrap: pretty; }
+:is(.work-notes li, .written li p) { max-width: 34em; text-wrap: pretty; }
 .work-notes li + li { margin-top: 12px; }
 .work-code { max-width: 980px; }
 :is(.work-code, .prose) pre { margin-top: 18px; padding: 22px 26px; border-radius: 5px; font: 15px/1.7 ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; background: oklch(0.115 0.018 var(--h)) !important; }
@@ -380,7 +380,8 @@ pre span[style*='#8B8B8B94'] { color: #8b8b8b !important; }
   .work-top { display: flex; flex-direction: column; gap: 0; padding: 20px 0 0; }
   .work-intro { display: contents; }
   .work-intro > * { margin-inline: var(--gutter); }
-  .work-intro > :is(.work-say, .plays, dl) { order: 1; }
+  .work-intro > .plays { order: 1; margin-top: 18px; }
+  .work-intro > :is(.work-say, dl) { order: 2; }
   .work-name { margin-top: 10px; }
   .work-say, .work-say [lang='en'] { font-size: 17px; margin-top: 18px; }
   .work-cover { margin-top: 20px; }

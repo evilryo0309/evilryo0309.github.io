@@ -39,6 +39,33 @@ test('the first screen says what this is, shows work, and links GitHub and Linke
   })
 })
 
+test('the marks of every highlight stand on one line of their own, under its name', async (t) => {
+  for (const size of SIZES) for (const lang of ['zh', 'en']) await t.test(`${size.width}px ${lang}`, async () => {
+    const { page, close } = await open('/', { size, before: lang === 'en' ? () => localStorage.setItem('lang', 'en') : undefined })
+    const wrong = await page.$$eval('.reel li', (all) => all.flatMap((li) => {
+      const name = li.querySelector('.reel-name')!.getBoundingClientRect()
+      const tops = [...li.querySelectorAll('.mark')].filter((m) => m.checkVisibility()).map((m) => m.getBoundingClientRect().top)
+      return tops.every((top) => top >= name.bottom && top === tops[0]) ? [] : [`${li.textContent!.trim().slice(0, 30)}: name ends at ${name.bottom}, marks at ${tops}`]
+    }))
+    assert.deepEqual(wrong, [])
+    await close()
+  })
+})
+
+test('the line under each written piece is no wider than the notes on a work page', async () => {
+  const { page, close } = await open('/')
+  const widths = { notes: [] as number[], written: [] as number[] }
+  for (const { slug } of works) {
+    await page.goto(`${origin}/work/${slug}/`)
+    for (const [key, selector] of [['notes', '.work-notes li'], ['written', '.written li p']] as const) {
+      widths[key].push(...await page.$$eval(selector, (all) => all.map((el) => Math.round(el.getBoundingClientRect().width))))
+    }
+  }
+  assert.ok(widths.written.length)
+  assert.ok(Math.max(...widths.written) <= Math.max(...widths.notes), `${Math.max(...widths.written)}px against ${Math.max(...widths.notes)}px`)
+  await close()
+})
+
 test('the first highlight shows its whole name on the first screen', async (t) => {
   for (const size of [...SIZES, { width: 375, height: 667 }]) for (const lang of ['zh', 'en']) await t.test(`${size.width}px ${lang}`, async () => {
     const { page, close } = await open('/', { size, before: lang === 'en' ? () => localStorage.setItem('lang', 'en') : undefined })
