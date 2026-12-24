@@ -6,7 +6,7 @@ repo: https://github.com/evilryo0309/ScrewMan
 demo: /demos/screwman/
 stack: [Unity, "C#", WebGL]
 zh: 我早期做的 2D 橫向捲軸跑酷遊戲，2015 年的作品。主角是一支海盜螺絲，名字就是這樣來的。他一直往右跑，地圖邊跑邊接上去，沒有終點，沿路吃葉子、躲障礙物。後來我找到當年的一份舊版，2026 年照它的規則重做成瀏覽器遊戲。畫面全部重畫，聲音由程式合成，沒有用到舊版的任何圖片、聲音、音樂或字型。
-en: An early game of mine from 2015, a 2D side-scrolling endless runner. The hero is a pirate screw, which gave the game its name. He runs right through a map that builds itself as he goes, collecting leaves and dodging obstacles. I found an old build of it, and in 2026 I remade it as a browser game that follows its rules. All art is redrawn and the sound is made by code. No picture, sound, music or font of the old build is used.
+en: An early game of mine from 2015, a 2D side-scrolling endless runner. The hero is a pirate screw, which gave the game its name. He runs to the right through a map that builds itself as he goes, collecting leaves and dodging obstacles. I found an old build of it, and in 2026 I remade it as a browser game that follows its rules. All art is redrawn and the sound is made by code. No picture, sound, music or font of the old build is used.
 built:
   - { zh: 照 2015 年的版本：三顆心、二段跳、按住滑壘、一片葉子 100 分。主角是海盜螺絲，有三角帽、眼罩、鉤子和木腿。, en: "Kept from the 2015 build: three hearts, the double jump, holding to slide and 100 points a leaf. The hero is the pirate screw, with his three-cornered hat, eyepatch, hook and peg leg." }
   - { zh: 地圖是六段手排的路，隨機接起來，沒有終點。跳多高、跑多快、障礙放在哪裡，都是從舊版量出來的。, en: "The map is six hand-built pieces joined at random, with no end. The jump heights, the speeds and the places of the obstacles were measured from the old build." }

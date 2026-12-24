@@ -41,7 +41,8 @@ test('nonnai opens its demo in the language of the page, says which language the
   assert.deepEqual(plays(nonnai), [{ zh: '/demos/nonnai/', en: '/demos/nonnai/?lang=en' }])
   assert.match(nonnai.demoNote.zh, /回答.*中文.*英文摘要/)
   assert.match(nonnai.demoNote.en, /answers are in Chinese.*English summar/)
-  assert.doesNotMatch(nonnai.demoNote.en, /demo is in Chinese/)
+  assert.doesNotMatch(nonnai.demoNote.en, /demo is in Chinese|by hand|I wrote/)
+  assert.doesNotMatch(nonnai.demoNote.zh, /手寫|我寫/)
   const trained = nonnai.learned.find((l) => l.zh.includes('訓練'))!
   assert.match(trained.zh, /30 題.*不能.*33 題.*比/)
   assert.match(trained.en, /30 questions.*do not compare.*33/)
