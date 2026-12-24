@@ -99,6 +99,6 @@ npm run test:browser   # 用 Chrome 看 dist/，要先 build
 ## 技術
 
 Astro 產生靜態頁面，封面動畫是 canvas，沒有前端框架，也沒有伺服器。字型是 Anybody、思源黑體和思源宋體，每次 build 只留用到的字。
-網站的程式和我寫的文字用 [MIT 授權](LICENSE)。`src/assets/` 的圖片和影片，以及作品頁引用的程式碼不包含在內，因為有些來自課程或別人的專案；字型是 OFL 1.1。*The site's code and my own text are under the MIT licence. It does not cover the pictures and clips in `src/assets/` or the code quoted on work pages, because some come from courses or other people's projects. The fonts are under OFL 1.1.*
+**只有網站的程式碼用 [MIT 授權](LICENSE)，我寫的文章和網站上其他所有文字都不授權轉用。** 文字包括首頁、作品頁和圖片說明，大多放在 `src/content/`，其餘寫在 `src/pages/` 和其他程式檔裡，一樣不授權。`src/assets/` 的圖片和影片，以及作品頁引用的程式碼也不在授權內，因為有些來自課程或別人的專案；字型是 OFL 1.1。***Only the site's code is under the MIT licence. My articles and all other text on the site are not licensed for reuse.** That text includes the home page, work pages and captions. Most of it is in `src/content/`. The rest is inside `src/pages/` and other code files, and is not licensed either. The licence also leaves out the pictures and clips in `src/assets/` and the code quoted on work pages, because some come from courses or other people's projects. The fonts are under OFL 1.1.*
 
 2021 年這裡是我的 Jekyll 部落格，唯一的一篇文章還在[原來的網址](https://evilryo0309.github.io/diary/2021/04/07/learning-footprint.html)。
