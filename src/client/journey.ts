@@ -98,7 +98,7 @@ export function startJourney() {
     if (year !== yearShown) {
       yearShown = year
       nowYear.textContent = String(year)
-      for (const a of dock.querySelectorAll('a')) a.toggleAttribute('aria-current', a.dataset.year === String(year))
+      for (const a of dock.querySelectorAll('a')) a.ariaCurrent = a.dataset.year === String(year) ? 'true' : null
     }
   }
 
