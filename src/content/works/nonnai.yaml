@@ -3,10 +3,9 @@ date: 2026-12-12
 visibility: private
 highlight: true
 demo: /demos/nonnai/
-demoInChinese: true
 demoNote:
-  zh: 示範版。餐廳和資料都是虛構的，回答是錄好的重播。背後沒有模型，也沒有伺服器，所以只能選題目，不能自己打。
-  en: "A demo. The restaurant and its data are made up, and the answers are recordings. There is no model and no server behind it, so you pick a question and cannot type your own. The demo is in Chinese."
+  zh: 示範版。餐廳和資料都是虛構的，回答是錄好的重播。背後沒有模型，也沒有伺服器，所以只能選題目，不能自己打。回答是中文，英文版在每則回答上面附了簡短的英文摘要。
+  en: "A demo. The restaurant and its data are made up, and the answers are recordings. There is no model and no server behind it, so you pick a question and cannot type your own. The answers are in Chinese, with a short English summary above each one."
 stack: [Python, FastAPI, Next.js, SQLite, { zh: 本地 LLM, en: local LLM }]
 zh: 一個還在實驗的 AI agent：如果跑在餐廳自己的主機上，它能不能回答店長「成本為什麼變高、哪道菜最常被剩下」？計算都交給工具做，回答前會逐一驗證每個數字。目前只在我的筆電上、用模擬資料跑過。
 en: "An experiment: could an AI agent on a restaurant's own machine tell the manager why costs went up, or which dish is left over most? Tools do the arithmetic, and every number is checked before it answers. So far it has only run on my laptop, on simulated data."
@@ -15,13 +14,13 @@ built:
     en: "Seven query tools that do all the arithmetic. The model only picks the tool and writes the answer."
   - zh: 送出回答前的數字檢查。草稿裡有數字找不到來源，就退回重寫，最多 2 次。還是不行，就說無法確認。
     en: "A number check before each answer goes out. If a number in the draft has no source, the draft goes back to be rewritten, at most twice. If that fails, the answer says it cannot confirm."
-  - zh: 一份 33 題的考卷，用來比較四個模型。每題跑 1 次，qwen3.5-4b 過 25 題，qwen3.5-9b 過 28 題，Breeze 過 12 題。Claude 每題跑 3 次，99 次過了 88 次。
-    en: "A set of 33 test questions to compare four models. With one run per question, qwen3.5-4b passed 25, qwen3.5-9b passed 28 and Breeze passed 12. Claude ran each question 3 times and passed 88 of 99 runs."
+  - zh: 一份 33 題的考卷，用來比較四個模型。每題跑 1 次，Qwen3.5-4B 過 25 題，Qwen3.5-9B 過 28 題，Llama-Breeze2-8B 過 12 題。Claude 每題跑 3 次，99 次過了 88 次。
+    en: "A set of 33 test questions to compare four models. With one run per question, Qwen3.5-4B passed 25, Qwen3.5-9B passed 28 and Llama-Breeze2-8B passed 12. Claude ran each question 3 times and passed 88 of 99 runs."
 learned:
   - zh: 數字查得到來源，不代表用對了地方。把上週的份數寫成這週的，檢查照樣會過。
     en: "A number with a source can still be the wrong number. If the answer gives last week's count as this week's, the check lets it through."
-  - zh: 我拿 Claude 的回答再訓練 qwen3.5-4b，成績反而變差，從過 20 題掉到 17 題。那時的考卷只有 30 題，所以不能和上面 33 題的分數直接比。它學會 Claude 的句型，沒學會什麼時候不能那樣說。
-    en: "Training qwen3.5-4b on Claude's answers made it worse. It went from passing 20 questions to 17. The test had only 30 questions then, so these scores do not compare with the ones out of 33 above. It learned how Claude phrases things, but not when those phrases are wrong."
+  - zh: 我拿 Claude 的回答再訓練 Qwen3.5-4B，成績反而變差，從過 20 題掉到 17 題。那時的考卷只有 30 題，所以不能和上面 33 題的分數直接比。它學會 Claude 的句型，沒學會什麼時候不能那樣說。
+    en: "Training Qwen3.5-4B on Claude's answers made it worse. It went from passing 20 questions to 17. The test had only 30 questions then, so these scores do not compare with the ones out of 33 above. It learned how Claude phrases things, but not when those phrases are wrong."
 cover: { tone: tint, hue: 38 }
 images:
   - file: ../../assets/shots/nonnai.png

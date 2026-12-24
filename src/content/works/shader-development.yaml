@@ -1,6 +1,6 @@
 name: ShaderDevelopmentFromScratchForUnityWithCg
 date: 2021-04-10
-dateNote: { zh: 上傳日期。repo 裡沒有可靠的製作日期, en: the upload date. The repo holds no reliable date for the work itself }
+dateNote: { zh: 這是上傳日期。repo 裡沒有可靠的製作日期。, en: "This is the upload date. The repo holds no reliable date for the work itself." }
 visibility: public
 repo: https://github.com/evilryo0309/ShaderDevelopmentFromScratchForUnityWithCg
 stack: [ShaderLab, Cg, Unity]

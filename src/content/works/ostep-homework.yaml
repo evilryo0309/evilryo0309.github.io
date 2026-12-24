@@ -1,6 +1,6 @@
 name: ostep-homework
 date: 2026-03-05
-dateNote: { zh: 我自己的第一個 commit, en: my own first commit }
+dateNote: { zh: 這是我自己第一個 commit 的日期。, en: "This is the date of my own first commit." }
 visibility: public
 highlight: true
 repo: https://github.com/evilryo0309/ostep-homework

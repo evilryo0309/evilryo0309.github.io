@@ -1,6 +1,6 @@
 name: DatingApp
 date: 2022-10-29
-dateNote: { zh: 第一個 commit，當時跟著課程做。自己的功能和新設計是 2026 年加上的, en: "the first commit, made along the course. My own feature and the new design were added in 2026" }
+dateNote: { zh: 這是第一個 commit 的日期，當時跟著課程做。自己的功能和新設計是 2026 年加上的。, en: "This is the date of the first commit, made along the course. My own feature and the new design were added in 2026." }
 visibility: public
 repo: https://github.com/evilryo0309/DatingApp
 stack: ["C#", ASP.NET Core, Angular, SQLite]

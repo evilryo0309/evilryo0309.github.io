@@ -1,6 +1,6 @@
 name: Laser Defender
 date: 2018
-dateNote: { zh: 原作的年份。這個版本是 2026 年重做的, en: the year of the original. This version was remade in 2026 }
+dateNote: { zh: 原作是 2018 年做的，這個版本是 2026 年重做的。, en: "The original is from 2018. This version was remade in 2026." }
 visibility: public
 highlight: true
 repo: https://github.com/evilryo0309/laser-defender
