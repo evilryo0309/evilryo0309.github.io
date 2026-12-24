@@ -30,11 +30,12 @@ code:
   note: { zh: 每次反彈都隨機偏一點點，而且不會太接近水平，所以球不會一直走同一條路。, en: "Each bounce turns the ball a little at random and never leaves it too flat, so it cannot repeat one path forever." }
 cover: { tone: dark, hue: 300 }
 clip:
-  file: ../../assets/clips/block-breaker.gif
+  file: ../../assets/clips/block-breaker.webp
   still: ../../assets/clips/block-breaker.png
   zh: 重做版的第一關。
   en: Level one of the remake, played in Chinese.
 images:
   - file: ../../assets/shots/block-breaker.png
+    fileEn: ../../assets/shots/block-breaker-en.png
     zh: 第四關「鐘擺」，在電腦瀏覽器裡的樣子。外圈那塊有刻度的磚塊打不掉，會像鐘擺一樣來回擺。
-    en: "Level four in a computer's browser. The brick with tick marks on the outer edge cannot be broken, and swings like a pendulum. The game is in Chinese here."
+    en: "Level four in a computer's browser. The brick with tick marks on the outer edge cannot be broken, and swings like a pendulum."

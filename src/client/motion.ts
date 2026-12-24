@@ -28,6 +28,9 @@ export function startSwitches() {
   document.querySelector('[data-toggle="lang"]')?.addEventListener('click', () => {
     speak(root.dataset.lang === 'en' ? 'zh' : 'en')
     save('localStorage', 'lang', root.dataset.lang!)
+    const here = new URL(location.href)
+    here.searchParams.delete('lang')
+    history.replaceState(history.state, '', here)
   })
   speak(root.dataset.lang === 'en' ? 'en' : 'zh')
   // The Back button can restore the page as it was left, before a choice made on a later page.

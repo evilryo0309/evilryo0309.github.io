@@ -1,0 +1,23 @@
+---
+import { Picture, getImage } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
+interface Props { shot: { file: ImageMetadata; fileEn?: ImageMetadata | undefined; zh: string; en: string }; widths: number[]; sizes: string; class?: string; style?: string; picture?: string; eager?: boolean; decorative?: boolean; opens?: boolean }
+const { shot, widths, sizes, class: name, style, picture, eager = false, decorative = false, opens = false } = Astro.props
+const { file, fileEn, zh, en } = shot
+const versions = fileEn
+  ? [{ file, lang: 'zh-Hant', alt: { alt: zh } }, { file: fileEn, lang: 'en', alt: { alt: en } }]
+  : [{ file, lang: undefined, alt: { alt: zh, 'data-alt-en': en } }]
+const shown = await Promise.all(versions.map(async ({ file, lang, alt }) => ({
+  file,
+  alt: decorative ? { alt: '' } : alt,
+  box: { class: [name, lang && 't'].filter(Boolean).join(' ') || undefined, lang, style },
+  widths: [...new Set(widths.map((w) => Math.min(w, file.width)))],
+  // Only a lazy picture stays unloaded while the other language hides it.
+  loading: eager && !lang ? 'eager' as const : 'lazy' as const,
+  full: opens ? (await getImage({ src: file, format: 'webp', width: file.width })).src : undefined,
+})))
+---
+{shown.map(({ file, alt, box, widths, loading, full }) => {
+  const props = { src: file, formats: ['avif' as const], fallbackFormat: 'webp' as const, widths, sizes, loading, class: picture, ...alt }
+  return full ? <a href={full} {...box}><Picture {...props} /></a> : <Picture {...props} pictureAttributes={box} />
+})}

@@ -30,11 +30,12 @@ code:
   note: { zh: 讓站著不動會輸的那幾行。飛船停得夠久，就有一個敵人朝它開火。第一次等得比較久，之後每次都比第一次短。, en: "The lines that make standing still lose. Once the ship has stayed put long enough, an enemy fires straight at it, and the waits after the first are shorter." }
 cover: { tone: dark }
 clip:
-  file: ../../assets/clips/laser-defender.gif
+  file: ../../assets/clips/laser-defender.webp
   still: ../../assets/clips/laser-defender.png
   zh: 重做版第一關的尾聲。
   en: The end of level one in the remake, played in Chinese.
 images:
   - file: ../../assets/shots/laser-defender.png
+    fileEn: ../../assets/shots/laser-defender-en.png
     zh: 第四關「大轉盤」，在電腦瀏覽器裡的樣子。大的那個敵人是這一關的頭目，外圈是它剩下的血量。
-    en: Level four in a computer's browser. The large enemy is the boss, and the ring around it is the health it has left. The game is in Chinese here.
+    en: Level four in a computer's browser. The large enemy is the boss, and the ring around it is the health it has left.

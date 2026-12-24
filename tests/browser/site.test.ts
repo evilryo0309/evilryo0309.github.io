@@ -39,6 +39,33 @@ test('the first screen says what this is, shows work, and links GitHub and Linke
   })
 })
 
+test('the marks of every highlight stand on one line of their own, under its name', async (t) => {
+  for (const size of SIZES) for (const lang of ['zh', 'en']) await t.test(`${size.width}px ${lang}`, async () => {
+    const { page, close } = await open('/', { size, before: lang === 'en' ? () => localStorage.setItem('lang', 'en') : undefined })
+    const wrong = await page.$$eval('.reel li', (all) => all.flatMap((li) => {
+      const name = li.querySelector('.reel-name')!.getBoundingClientRect()
+      const tops = [...li.querySelectorAll('.mark')].filter((m) => m.checkVisibility()).map((m) => m.getBoundingClientRect().top)
+      return tops.every((top) => top >= name.bottom && top === tops[0]) ? [] : [`${li.textContent!.trim().slice(0, 30)}: name ends at ${name.bottom}, marks at ${tops}`]
+    }))
+    assert.deepEqual(wrong, [])
+    await close()
+  })
+})
+
+test('the line under each written piece is no wider than the notes on a work page', async () => {
+  const { page, close } = await open('/')
+  const widths = { notes: [] as number[], written: [] as number[] }
+  for (const { slug } of works) {
+    await page.goto(`${origin}/work/${slug}/`)
+    for (const [key, selector] of [['notes', '.work-notes li'], ['written', '.written li p']] as const) {
+      widths[key].push(...await page.$$eval(selector, (all) => all.map((el) => Math.round(el.getBoundingClientRect().width))))
+    }
+  }
+  assert.ok(widths.written.length)
+  assert.ok(Math.max(...widths.written) <= Math.max(...widths.notes), `${Math.max(...widths.written)}px against ${Math.max(...widths.notes)}px`)
+  await close()
+})
+
 test('the first highlight shows its whole name on the first screen', async (t) => {
   for (const size of [...SIZES, { width: 375, height: 667 }]) for (const lang of ['zh', 'en']) await t.test(`${size.width}px ${lang}`, async () => {
     const { page, close } = await open('/', { size, before: lang === 'en' ? () => localStorage.setItem('lang', 'en') : undefined })
@@ -160,6 +187,7 @@ for (const size of SIZES) test(`at ${size.width}px no page scrolls sideways, cut
           if (el.checkVisibility() && el.offsetHeight > 46) say('more than one line in the header', el)
         }
         for (const img of document.querySelectorAll<HTMLImageElement>('.screen, .shots img')) {
+          if (!img.checkVisibility()) continue
           const r = img.getBoundingClientRect()
           const shown = img.offsetWidth / img.offsetHeight
           const own = Number(img.getAttribute('width')) / Number(img.getAttribute('height'))
@@ -388,7 +416,7 @@ test('the pictures in a cover float only while they are on the screen', async (t
       }
       await cover.evaluate((card) => card.scrollIntoView({ behavior: 'instant', block: 'center' }))
       await page.waitForTimeout(300)
-      assert.ok((await running(page)).some((a) => a.what === 'float' && a.seen), `${name}: its pictures float in the middle of the screen`)
+      assert.ok((await running(page)).some((a) => a.what.split(' ').includes('float') && a.seen), `${name}: its pictures float in the middle of the screen`)
     }
     await close()
   })
@@ -403,7 +431,7 @@ test('with reduced motion nothing moves and everything shows', async (t) => {
       assert.deepEqual(await drawnDuring(page, 500), [], at)
       assert.deepEqual(await page.evaluate(() => document.getAnimations().length), 0, at)
     }
-    const faint = await page.$$eval('.card, .card h3, .cover, .screen, .poster, .say, .meta', (all) => all.filter((el) => {
+    const faint = await page.$$eval('.card, .card h3, .cover, .screen, .poster, .say, .meta', (all) => all.filter((el) => !el.closest('.t:not(:lang(zh))')).filter((el) => {
       for (let e: Element | null = el; e; e = e.parentElement) if (Number(getComputedStyle(e).opacity) < 1) return true
       return !el.checkVisibility({ visibilityProperty: true })
     }).map((el) => el.className))

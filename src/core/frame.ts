@@ -1,5 +1,6 @@
 import { H, W } from './scene.ts'
 
+export const COVER_HOLDS = 3
 const TALLEST = 78
 const WIDEST = (90 * W) / H
 const GAP = 5
