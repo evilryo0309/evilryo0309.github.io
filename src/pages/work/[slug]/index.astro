@@ -92,7 +92,7 @@ const caption = w.images.length === 1 ? w.images[0] : w.images.length ? undefine
         <h2><T zh="一段程式" en="A piece of the code" /></h2>
         <p><T {...w.code.note} /></p>
         <Code code={w.code.text.trimEnd()} lang={w.code.lang as ComponentProps<typeof Code>['lang']} theme="vesper" />
-        <p class="work-file">{w.repo ? <a href={`${w.repo}/blob/${w.branch ?? 'HEAD'}/${w.code.file}`}><Joints text={w.code.file} /></a> : <Joints text={w.code.file} />}</p>
+        <p class="work-file">{w.repo ? <a href={`${w.repo}/blob/${w.branch ?? 'HEAD'}/${w.code.file}`}><Joints text={w.code.file} /></a> : w.code.file}</p>
       </section>
     )}
 
