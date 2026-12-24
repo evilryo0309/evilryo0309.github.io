@@ -26,7 +26,7 @@ code:
     still = StillFor - WatchAgain;
     watchFor = WatchFor;
     var lean = (float)Math.Atan2(Ship.X - shooter.X, Ship.Y - shooter.Y);
-    Shoot(shooter, lean, AimedSpeed, true, What.AimedBolt, log);
+    Shoot(shooter, lean, AimedSpeed * Field.AimedPace, true, What.AimedBolt, log);
   note: { zh: 讓站著不動會輸的那幾行。飛船停得夠久，就有一個敵人朝它開火。第一次等得比較久，之後每次都比第一次短。, en: "The lines that make standing still lose. Once the ship has stayed put long enough, an enemy fires straight at it, and the waits after the first are shorter." }
 cover: { tone: dark }
 clip:

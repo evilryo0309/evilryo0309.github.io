@@ -120,3 +120,8 @@ test('nonnai names each model as its article does', () => {
 test('the Linux kernel summary gives the unit of its longest support', () => {
   assert.match(work('linux-kernel-support').en, /3\.2, got 76 months\./)
 })
+
+test('Laser Defender shows the aimed shot as its game fires it now, at the pace of the field', () => {
+  const { text } = work('laser-defender').code as { text: string }
+  assert.equal(text.trimEnd().split('\n').at(-1), 'Shoot(shooter, lean, AimedSpeed * Field.AimedPace, true, What.AimedBolt, log);')
+})
