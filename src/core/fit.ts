@@ -21,7 +21,7 @@ function solve(text: string, table: WidthTable, size: number): FitLine {
   return { text, wdth: between(table.stops), wght: between(table.weights) }
 }
 
-export const joints = (name: string): string[] => name.split(/(?<=[_\-.])|(?<=[a-z0-9])(?=[A-Z])/)
+export const joints = (name: string): string[] => name.split(/(?<=[_\-./])|(?<=[a-z0-9])(?=[A-Z])/)
 
 function balance(name: string, n: number): string[] {
   const parts = joints(name)

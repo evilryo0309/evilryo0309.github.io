@@ -5,6 +5,7 @@ import { startDateDisc, startJourney } from './journey.ts'
 import { startSwitches } from './motion.ts'
 import { startOrder } from './order.ts'
 import { startTransitions } from './transitions.ts'
+import { startZoom } from './zoom.ts'
 
 startSwitches()
 startTransitions()
@@ -14,6 +15,7 @@ startDateDisc()
 startCovers()
 startClips()
 startGifs()
+startZoom()
 
 const stage = document.querySelector('[data-stage]')
 if (stage) {

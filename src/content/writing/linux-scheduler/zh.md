@@ -38,7 +38,7 @@ A、B、C 三個行程做一樣多的計算，在只有一顆 CPU 的虛擬機�
 <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:14px;line-height:1.5"><span>行程 C</span><span>0.88 秒做完</span></div><svg viewBox="0 0 70 100" preserveAspectRatio="none" width="100%" height="34" style="display:block;background:oklch(0.23 0.03 var(--h))"><path d="M0 100V0H1H2H3H4H5V1H6V0H7H8H9H10H11H12H13H14H15H16H17H18H19H20H21H22V95H23V100H24H25H26H27H28H29H30H31H32H33H34H35H36H37H38H39H40H41H42H43H44H45H46H47H48H49H50H51H52H53H54H55H56H57H58H59H60H61H62H63H64H65H66H67H68H69H70V100Z" style="fill:var(--tint)"/></svg>
 <div style="position:relative;height:22px;margin-top:6px;font-size:13px;line-height:18px;color:var(--soft)"><span style="position:absolute;left:0.00%;border-left:1px solid var(--soft);padding-left:5px">0 秒</span><span style="position:absolute;left:35.71%;border-left:1px solid var(--soft);padding-left:5px">1</span><span style="position:absolute;left:71.43%;border-left:1px solid var(--soft);padding-left:5px">2</span></div>
 </div>
-<figcaption style="margin-top:12px;font-size:14px;color:var(--soft)">色塊的高度是那一刻拿到多少 CPU，滿格就是獨佔。資料來自核心自己記下的每一次切換。這次的工作量比表格裡的小，所以秒數比較短。</figcaption>
+<figcaption style="margin-top:12px;color:var(--soft)">色塊的高度是那一刻拿到多少 CPU，滿格就是獨佔。資料來自核心自己記下的每一次切換。這次的工作量比表格裡的小，所以秒數比較短。</figcaption>
 </figure>
 
 一視同仁時，每個行程輪到大約 900 次，每次大約千分之一秒，所以看起來像同時在跑。偏心 C 時，C 只分 4 次就跑完，A 和 B 在前 0.88 秒完全沒有輪到。

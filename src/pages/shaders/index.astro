@@ -35,7 +35,7 @@ const clips = import.meta.glob<string>('../../assets/shaders/*/*.mp4', { eager: 
             return (
               <li class="tile" id={id}>
                 <div class="tile-view">
-                  <Picture src={still} formats={['avif']} fallbackFormat="webp" widths={[360, 720]} sizes="(max-width: 860px) 46vw, 23vw" alt={`${name} 的畫面`} data-alt-en={`${name} in Unity`} loading="lazy" />
+                  <Picture src={still} formats={['avif']} fallbackFormat="webp" widths={[360, 720]} sizes="(max-width: 860px) 112px, 23vw" alt={`${name} 的畫面`} data-alt-en={`${name} in Unity`} loading="lazy" />
                   {clip && <video data-src={clip} muted loop playsinline preload="none" aria-hidden="true"></video>}
                 </div>
                 <h3><Joints text={name} /></h3>
