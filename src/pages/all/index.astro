@@ -3,10 +3,12 @@ import Base from '../../layouts/Base.astro'
 import Cover from '../../components/Cover.astro'
 import Joints from '../../components/Joints.astro'
 import Marks from '../../components/Marks.astro'
+import Pieces from '../../components/Pieces.astro'
 import T from '../../components/T.astro'
 import { plain } from '../../core/text.ts'
-import { loadWorks, stackLine } from '../../works.ts'
+import { loadWorks, loadWriting, stackLine } from '../../works.ts'
 const { works } = await loadWorks()
+const pieces = await loadWriting(works)
 ---
 <Base title={{ zh: '清單｜Ian Ho', en: 'List | Ian Ho' }} description={{ zh: `Ian Ho 的 ${works.length} 件作品，一頁看完。`, en: `All ${works.length} works by Ian Ho on one page.` }} hue={works[0]!.hue}>
   <main id="main" class="all">
@@ -30,6 +32,10 @@ const { works } = await loadWorks()
           </ul>
         </section>
       ))}
+      <section class="all-pieces" aria-labelledby="written">
+        <h2 id="written"><T zh="寫下來的" en="Written down" /></h2>
+        <Pieces pieces={pieces} works={works} />
+      </section>
     </div>
   </main>
 </Base>

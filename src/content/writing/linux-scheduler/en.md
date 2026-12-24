@@ -1,6 +1,7 @@
 ---
 title: A scheduler that plays favourites
 summary: Three equally busy processes share one CPU. Raising the priority of one of them inside the Linux kernel cut its time from 9.4 seconds to 3.0.
+found: Priority changed who finishes first.
 ---
 
 ## The question

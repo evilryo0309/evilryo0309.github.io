@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { inline, plain } from '../src/core/text.ts'
+import { clauses, inline, plain } from '../src/core/text.ts'
 import { approach } from '../src/core/timeline.ts'
 
 test('project text keeps its code marks and links, and nothing else becomes html', () => {
@@ -33,4 +33,9 @@ test('the disc never sweeps faster than its limit, so quick scrolling cannot mak
 test('the disc settles exactly on its target', () => {
   assert.equal(approach(0.99999, 1, 0.016, { halfLife: 0.05, maxRate: 2 }), 1)
   assert.equal(approach(0, 1, 0.1, { halfLife: 0.1, maxRate: 99 }), 0.5)
+})
+
+test('a Chinese title may break after its commas and nowhere else', () => {
+  assert.deepEqual(clauses('地圖畫得少一點，記憶體幾乎沒有變少'), ['地圖畫得少一點，', '記憶體幾乎沒有變少'])
+  assert.deepEqual(clauses('偏心的排程器'), ['偏心的排程器'])
 })

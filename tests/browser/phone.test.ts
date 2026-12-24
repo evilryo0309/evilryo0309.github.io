@@ -163,10 +163,22 @@ test('a screenshot fits under the header with an edge around it, and a narrow cl
 })
 
 test('every sentence is 16px or more', async () => {
-  const wrong = await sweep({ sizes: [SMALL, PHONE], paths: PAGES }, () => seen('.hero-what p, .hero-tie, .say, .work-say, .work dd, .work dd small, figcaption, .work-when small, .plays small, .tile p, .chart > p, .chart-key, .prose p, .prose li, .prose td, .gallery p, .written p, .pending li, .post p').flatMap((el) => {
+  const wrong = await sweep({ sizes: [SMALL, PHONE], paths: PAGES }, () => seen('.hero-what p, .hero-tie, .say, .work-say, .work dd, .work dd small, figcaption, .work-when small, .plays small, .tile p, .chart > p, .chart-key, .prose p, .prose li, .prose td, .gallery p, .written p, .piece-found, .pending li, .post p').flatMap((el) => {
     const words = [...el.children].find((t) => t.matches('.t') && t.checkVisibility()) ?? el
     const size = parseFloat(getComputedStyle(words).fontSize)
     return size < 16 && says(el).length > 12 && !el.matches('.meta') ? [`${size}px: ${says(el)}`] : []
+  }))
+  assert.deepEqual(wrong, [])
+})
+
+test('a title in the list of write-ups has the width of its row, and a Chinese one breaks after a comma', async () => {
+  const wrong = await sweep({ sizes: [...UPRIGHT, SIDEWAYS], paths: ['/', '/all/'] }, () => seen('.piece-title').flatMap((title) => {
+    const row = title.closest('a')!
+    const lines = linesOf(title)
+    return [
+      ...(title.offsetWidth < row.offsetWidth - 40 ? [`${title.offsetWidth}px of ${row.offsetWidth} for ${says(title)}`] : []),
+      ...lines.slice(0, -1).filter((line) => /\p{Script=Han}/u.test(line.text) && !line.text.trim().endsWith('，')).map((line) => `breaks after ${line.text}`),
+    ]
   }))
   assert.deepEqual(wrong, [])
 })
@@ -189,8 +201,8 @@ test('no title or note leaves one word or two characters on its last line, and n
       return bad ? [`${lines.at(-2)!.text.slice(-14)} / ${last}`] : []
     }
     return [
-      ...seen('h1, h2, .prose h3, .written a, .work-when small, .plays small, .journey-head p, .end-line, figcaption').flatMap((el) => alone(el, 2)),
-      ...seen('.prose p, .prose li, .prose th, .say, .work-say, .work-notes li, .piece-sum').flatMap((el) => alone(el, 1)),
+      ...seen('h1, h2, .prose h3, .written a, .piece-title, .work-when small, .plays small, .journey-head p, .end-line, figcaption').flatMap((el) => alone(el, 2)),
+      ...seen('.prose p, .prose li, .prose th, .say, .work-say, .work-notes li, .piece-sum, .piece-found').flatMap((el) => alone(el, 1)),
     ]
   })
   assert.deepEqual(wrong, [])

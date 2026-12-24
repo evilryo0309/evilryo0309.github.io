@@ -62,6 +62,7 @@ const writing = defineCollection({
   schema: z.object({
     title: z.string().min(1),
     summary: z.string().min(1),
+    found: z.string().min(1).optional(),
     kind: z.enum(['article', 'case']).optional(),
     work: z.string().optional(),
     date: date.optional(),

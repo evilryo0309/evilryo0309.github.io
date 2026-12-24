@@ -1,6 +1,7 @@
 ---
 title: 偏心的排程器
 summary: 三個一樣忙的行程搶一顆 CPU。在 Linux 核心裡把其中一個的優先權調得很高，它從 9.4 秒縮短到 3.0 秒。
+found: 優先權改變的是誰先做完。
 kind: case
 work: linux-scheduler
 date: '2026-12-23'

@@ -1,6 +1,7 @@
 ---
 title: My answers looked right until I measured them again
 summary: I measured my OSTEP homework again and corrected nine answers. In the two biggest mistakes, I took the L1 cache for the TLB, and I blamed a loop for time that threads spent taking cache lines from each other.
+found: I measured my OSTEP homework again and corrected nine answers.
 ---
 
 One homework question in [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/) asks you to find the size of the TLB with a small program. The TLB is a small table in the CPU that remembers where recently used memory pages are. The program touches one number in each page and times it, with more and more pages. Once the pages no longer fit in the TLB, each access should get slower.

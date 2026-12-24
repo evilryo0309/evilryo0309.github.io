@@ -1,6 +1,7 @@
 ---
 title: Drawing less of the map barely saved any memory
 summary: The iae map used too much memory on an integrated GPU. I guessed that it drew too much, and I was wrong. It went over the limit because it kept up to 128 copies of the same font image.
+found: It went over the limit because it kept up to 128 copies of the same font image.
 ---
 
 iae draws code as a map you can zoom. Before I built the real version, I wanted to know one thing. Could web technology draw a very large codebase without running out of memory?

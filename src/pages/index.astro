@@ -5,10 +5,12 @@ import Cover from '../components/Cover.astro'
 import Marks from '../components/Marks.astro'
 import Order from '../components/Order.astro'
 import T from '../components/T.astro'
+import Pieces from '../components/Pieces.astro'
 import { packRows } from '../core/layout.ts'
-import { loadWorks } from '../works.ts'
+import { loadWorks, loadWriting } from '../works.ts'
 
 const { works, range } = await loadWorks()
+const pieces = await loadWriting(works)
 const years = [...Map.groupBy(works, (w) => w.year)]
 const oldest = works.at(-1)!.year
 const count = works.length
@@ -61,6 +63,10 @@ const named = (between: string, last: string) => tied.map((w, i) => `<a href="${
     </section>
 
     <div class="journey" data-journey>
+      <section class="home-pieces" aria-labelledby="written">
+        <h2 id="written"><T zh="寫下來的" en="Written down" /></h2>
+        <Pieces pieces={pieces} works={works} />
+      </section>
       <header class="journey-head" id="timeline">
         <p class="when-new"><T zh="往下捲，時間往回走。" en="Scroll down, and time runs backwards." /></p>
         <p class="when-old"><T zh={`從 ${oldest} 年出發，往下捲就是後來。`} en={`Starting in ${oldest}. Scroll down for what came after.`} /></p>

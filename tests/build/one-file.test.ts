@@ -1,7 +1,7 @@
 import { after, before, test } from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -55,8 +55,8 @@ test('new files alone give new pages', async (t) => {
     name: 'sealed-boat', visibility: 'private', repo: '', demo: '/demos/sealed-boat/', demoNote: '{ zh: 船是虛構的。, en: The boat is made up. }',
     code: "{ file: src/fold.ts, lang: ts, text: 'fold(paper)', note: { zh: 摺一次。, en: One fold. } }",
   }))
-  put('src/content/writing/folds/zh.md', head('摺法', "kind: article\nwork: tdd-practice\ndate: '2027-03-01'\n") + '## 第一摺\n\n內文。\n\n```csharp\nint a = 1;\n```\n')
-  put('src/content/writing/folds/en.md', head('Folds') + '## First fold\n\nText.\n')
+  put('src/content/writing/folds/zh.md', head('摺法', "found: 摺了八次。\nkind: article\nwork: tdd-practice\ndate: '2027-03-01'\n") + '## 第一摺\n\n內文。\n\n```csharp\nint a = 1;\n```\n')
+  put('src/content/writing/folds/en.md', head('Folds', 'found: It took eight folds.\n') + '## First fold\n\nText.\n')
   put('src/content/writing/launch/zh.md', head('下水', "kind: case\nwork: tdd-practice\ndate: '2027-03-02'\n") + '過程。\n')
   put('src/content/writing/launch/en.md', head('Launch') + "How it went. It's afloat.\n")
   const { status, output } = build()
@@ -77,6 +77,16 @@ test('new files alone give new pages', async (t) => {
     const page = read('work/tdd-practice/index.html')
     assert.match(page, /href="\/articles\/folds\/"/)
     assert.match(page, /href="\/cases\/launch\/"/)
+  })
+
+  await t.test('the home page and the list name every article and case page, with its work and what was found', () => {
+    const written = readdirSync(join(copy, 'src/content/writing'), { withFileTypes: true }).filter((d) => d.isDirectory())
+    for (const file of ['index.html', 'all/index.html']) {
+      const rows = read(file).match(/<ul class="pieces">.*?<\/ul>/s)![0].split('<li').slice(1)
+      assert.equal(rows.length, written.length)
+      assert.match(rows[0]!, /href="\/cases\/launch\/"[\s\S]*下水[\s\S]*Launch[\s\S]*tdd-practice/)
+      assert.match(rows[1]!, /href="\/articles\/folds\/"[\s\S]*摺法[\s\S]*Folds[\s\S]*tdd-practice[\s\S]*摺了八次。[\s\S]*It took eight folds\./)
+    }
   })
 
   await t.test('a work kept on a side branch links to that branch, for its code and for its excerpt', () => {
