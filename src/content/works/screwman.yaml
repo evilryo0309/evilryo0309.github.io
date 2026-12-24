@@ -1,27 +1,23 @@
 name: ScrewMan
 date: 2015
-dateNote: { zh: 原作的年份。這個版本是 2026 年重做的, en: the year of the original. This version was remade in 2026 }
+dateNote: { zh: 原作是 2015 年做的，這個版本是 2026 年重做的。, en: "The original is from 2015. This version was remade in 2026." }
 visibility: public
 repo: https://github.com/evilryo0309/ScrewMan
 demo: /demos/screwman/
 stack: [Unity, "C#", WebGL]
 zh: 我早期做的 2D 橫向捲軸跑酷遊戲，2015 年的作品。主角是一支海盜螺絲，名字就是這樣來的。他一直往右跑，地圖邊跑邊接上去，沒有終點，沿路吃葉子、躲障礙物。後來我找到當年的一份舊版，2026 年照它的規則重做成瀏覽器遊戲。畫面全部重畫，聲音由程式合成，沒有用到舊版的任何圖片、聲音、音樂或字型。
-en: An early game of mine from 2015, a 2D side-scrolling endless runner. The hero is a pirate screw, which gave the game its name. He runs to the right through a map that is joined up as he goes, takes leaves and dodges obstacles. I found an old build of it, and in 2026 I remade it as a browser game that follows its rules. All art is redrawn and the sound is made by code. No picture, sound, music or font of the old build is used.
+en: An early game of mine from 2015, a 2D side-scrolling endless runner. The hero is a pirate screw, which gave the game its name. He runs right through a map that builds itself as he goes, collecting leaves and dodging obstacles. I found an old build of it, and in 2026 I remade it as a browser game that follows its rules. All art is redrawn and the sound is made by code. No picture, sound, music or font of the old build is used.
 built:
   - { zh: 照 2015 年的版本：三顆心、二段跳、按住滑壘、一片葉子 100 分。主角是海盜螺絲，有三角帽、眼罩、鉤子和木腿。, en: "Kept from the 2015 build: three hearts, the double jump, holding to slide and 100 points a leaf. The hero is the pirate screw, with his three-cornered hat, eyepatch, hook and peg leg." }
   - { zh: 地圖是六段手排的路，隨機接起來，沒有終點。跳多高、跑多快、障礙放在哪裡，都是從舊版量出來的。, en: "The map is six hand-built pieces joined at random, with no end. The jump heights, the speeds and the places of the obstacles were measured from the old build." }
   - { zh: 速度每 5 到 10 秒在正常和兩倍之間切換。重做版在變快的前一秒先提示。, en: "Every 5 to 10 seconds the speed changes between normal and double. The remake warns one second before it goes up." }
   - { zh: 重做時修掉了原作的幾個意外。例如撞到之後有 0.6 秒不會再受傷，原作裡疊在一起的障礙會各扣一顆心。, en: "The remake fixes a few accidents of the original. After a hit, for one, he cannot be hurt for 0.6 seconds, where the original took a heart for each of several obstacles that stood together." }
-  - { zh: 原作有幾個地方很難，地圖沒有改簡單。測試讓自動玩家用正常和兩倍速度跑過每一段，再在 40 張隨機地圖上各跑 5 分鐘的路程，一顆心都不能少。, en: "Some places of the original are hard, and the map was not made easier. A test sends an automatic player over each piece at both speeds, then over 40 random maps for the distance of five minutes each, and it may not lose a heart." }
+  - { zh: 原作有幾個地方很難，地圖沒有改簡單。測試讓自動玩家用正常和兩倍速度跑過每一段，再在 40 張隨機地圖上各跑 5 分鐘的路程，一顆心都不能少。, en: "Some stretches of the original are hard, and the remake did not make them easier. A test sends an automatic player over each piece at both speeds, then over 40 random maps for the distance of five minutes each, and it may not lose a heart." }
   - { zh: 原作用滑鼠玩，左鍵跳、按住右鍵滑壘。重做版在手機上點左半邊跳、按住右半邊滑壘，電腦也能用鍵盤。, en: "The original was played with a mouse: the left button jumped and the right button, held, slid. On a phone the remake takes a tap on the left half to jump and a hold on the right half to slide, and on a computer it takes keys as well." }
 code:
   file: Assets/ScrewMan/Rules/Course.cs
   lang: csharp
   text: |
-    /// <summary>
-    /// Which chunk comes next. The old game took a number from 0 to 99 and its rest after dividing by 6, so the
-    /// first four chunks come up 17 times in 100 and the last two 16 times.
-    /// </summary>
     public static int Pick(Dice dice) => dice.Pick(100) % Chunks.All.Count;
   note: { zh: 挑下一段地圖的那一行。舊版從 0 到 99 取一個數字，再除以 6 取餘數，所以前四段各有 17% 的機會，後兩段各有 16%。重做版照著做。, en: "The line that picks the next piece of the map. The old build took a number from 0 to 99 and its remainder after dividing by 6, so each of the first four pieces comes up 17 times in 100 and each of the last two 16 times. The remake does the same." }
 cover: { tone: dark }

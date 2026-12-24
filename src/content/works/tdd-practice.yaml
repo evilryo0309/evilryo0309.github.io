@@ -1,6 +1,6 @@
 name: tdd-practice
 date: 2017-09-05
-dateNote: { zh: 2021 年 4 月上傳, en: uploaded in April 2021 }
+dateNote: { zh: 2021 年 4 月才上傳。, en: "I uploaded it in April 2021." }
 visibility: public
 repo: https://github.com/evilryo0309/tdd-practice
 stack: ["C#", Unity, NUnit]

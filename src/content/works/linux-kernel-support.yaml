@@ -1,11 +1,11 @@
 name: Linux kernel support
 date: 2026-12-23
-dateNote: { zh: 寫完這支爬蟲的日期。repo 裡的課程練習是 2024 年 5 月到 6 月做的, en: the date of this scraper. The course exercises in the repo are from May and June 2024 }
+dateNote: { zh: 這是寫完這支爬蟲的日期。repo 裡的課程練習是 2024 年 5 月到 6 月做的。, en: "This is the date of the scraper. The course exercises in the repo are from May and June 2024." }
 visibility: public
 repo: https://github.com/evilryo0309/Web_Scraping_in_Python_Selenium_Scrapy_ChatGPT_Prize_2024
 stack: [Python, BeautifulSoup, SVG]
 zh: 一個 Linux 核心能活多久？這支爬蟲讀維基百科的一頁，存下 3.0 以來 86 個版本的發布日期，和已經公布的停止支援日期，畫成一張圖。一般版本的支援期，中位數是 3 個月。長期支援版最久的 3.2 撐了 76 個月。
-en: How long does a Linux kernel live? This scraper reads one Wikipedia page, saves when each of the 86 versions since 3.0 came out and, where a date is known, when its support ends, and draws one chart. A regular version gets a median of 3 months. The longest-lived long-term version, 3.2, got 76.
+en: How long does a Linux kernel live? This scraper reads one Wikipedia page, saves when each of the 86 versions since 3.0 came out and, where a date is known, when its support ends, and draws one chart. A regular version gets a median of 3 months. The longest-lived long-term version, 3.2, got 76 months.
 credit:
   zh: 這支爬蟲是自己選題、自己寫的。同一個 repo 裡 `section_02` 到 `section_07` 的練習，跟著 Frank Andrade 的線上課程「Web Scraping in Python Selenium Scrapy ChatGPT Prize 2024」做。資料來自維基百科的 [Linux kernel version history](https://en.wikipedia.org/wiki/Linux_kernel_version_history)，以 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 授權。
   en: The topic and the code of this scraper are my own. The exercises in `section_02` to `section_07` of the same repo follow Frank Andrade's online course "Web Scraping in Python Selenium Scrapy ChatGPT Prize 2024". The data comes from Wikipedia's [Linux kernel version history](https://en.wikipedia.org/wiki/Linux_kernel_version_history), under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

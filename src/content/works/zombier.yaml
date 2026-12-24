@@ -1,12 +1,12 @@
 name: ZombieR
 date: 2014
-dateNote: { zh: 原作大約的年份。這個版本是 2026 年重做的, en: about the year of the original. This version was remade in 2026 }
+dateNote: { zh: 原作大約是 2014 年做的，這個版本是 2026 年重做的。, en: "The original is from around 2014. This version was remade in 2026." }
 visibility: public
 repo: https://github.com/evilryo0309/ZombieR
 demo: /demos/zombier/
 stack: [Unity, "C#", WebGL]
-zh: 3D 的恐怖殭屍生存遊戲，2014 年左右做的。我小時候很喜歡生存恐怖遊戲，所以自己做了一個。只有一個場景，玩家拿著一把槍，殭屍一波一波追過來，目標是活得愈久愈好。當年的檔案已經遺失。因為還是喜歡，2026 年憑記憶重做成瀏覽器遊戲。場景、槍和一直來的殭屍照舊，畫面和聲音都是新的。
-en: A 3D horror game about surviving zombies, made around 2014. I loved survival-horror games as a child, so I made one of my own. It has one scene. The player holds a gun, zombies keep coming in waves, and the aim is to survive as long as possible. The old files are lost, so I remade it from memory in 2026 as a browser game, for the love of it. The one scene, the gun and the endless zombies are as they were. The art and the sound are new.
+zh: 3D 的恐怖殭屍生存遊戲，2014 年左右做的。我小時候很喜歡生存恐怖遊戲，所以自己做了一個。只有一個場景，玩家拿著一把槍，殭屍一波一波追過來，目標是活得愈久愈好。當年的檔案已經遺失。因為還是喜歡，2026 年憑記憶重做成瀏覽器遊戲。還是一個場景、一把槍和一直來的殭屍。時鐘墓園、畫面和聲音都是新的。
+en: A 3D horror game about surviving zombies, made around 2014. I loved survival-horror games as a child, so I made one of my own. It has one scene. The player holds a gun, zombies keep coming in waves, and the aim is to survive as long as possible. The old files are lost, so I remade it from memory in 2026 as a browser game, for the love of it. It is still one scene, one gun and zombies that never stop. The art and the sound are new, and so is the graveyard clock.
 built:
   - { zh: 墓園是重做時新加的，排成一個時鐘。每 25 秒敲一次，每敲一次就來更多。兩點開始有跑的，四點開始有大隻的。, en: "New in the remake: a graveyard laid out as a clock. It strikes every 25 seconds, and each hour sends more. Runners come from two o'clock and big ones from four." }
   - { zh: 提燈的光就是體力，越少越暗、越窄。, en: "The light of the lamp is the player's health. The less there is, the dimmer and narrower it gets." }

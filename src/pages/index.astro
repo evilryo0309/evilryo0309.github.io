@@ -13,7 +13,7 @@ const years = [...Map.groupBy(works, (w) => w.year)]
 const oldest = works.at(-1)!.year
 const count = works.length
 const highlights = works.filter((w) => w.highlight)
-const tied = ['ian-ags', 'iae', 'studio', 'rebel-software'].map((slug) => {
+const tied = ['iae', 'rebel-software', 'ian-ags', 'studio'].map((slug) => {
   const w = works.find((w) => w.slug === slug)
   if (!w) throw new Error(`the opening names ${slug}, which is not a work here`)
   return w
