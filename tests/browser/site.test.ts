@@ -378,6 +378,16 @@ test('an address that names a year opens at that year in either order, and keeps
   })
 })
 
+test('the year on the screen is the one year link that a screen reader hears as current', async () => {
+  const { page, close } = await open('/', { reduced: true })
+  for (const year of ['2018', '2014']) {
+    await page.$eval(`[data-years] [data-year="${year}"]`, (a) => (a as HTMLElement).click())
+    await page.waitForFunction((year) => document.querySelector('[data-now-year]')!.textContent === year, year)
+    assert.deepEqual(await page.locator('[data-years] a[aria-current="true"]').allTextContents(), [year])
+  }
+  await close()
+})
+
 const watchCanvases = () => {
   const drawn: { where: string; seen: boolean }[] = []
   Object.assign(window, { drawn })
