@@ -1,4 +1,5 @@
 import type { Visibility } from './entry.ts'
+import { sharePicture } from './share.ts'
 
 export interface ShownWork { slug: string; name: string; visibility: Visibility; repo?: string | undefined; mentions?: readonly string[] | undefined }
 
@@ -58,3 +59,12 @@ export function siteProblems(files: ReadonlyMap<string, string>, works: readonly
   }
   return problems
 }
+
+export const shareProblems = (files: ReadonlyMap<string, string>): string[] =>
+  [...files].flatMap(([path, html]) => {
+    const page = path.match(/^((?:work|articles|cases)\/.+\/)index\.html$/)?.[1]
+    if (!page) return []
+    const picture = sharePicture(`/${page}`)
+    const shown = files.has(picture.slice(1)) && html.includes(`property="og:image" content="${ORIGIN}${picture}"`)
+    return shown ? [] : [`${path} has no share picture of its own`]
+  })

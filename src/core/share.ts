@@ -23,3 +23,5 @@ export function shareTitle({ zh, en }: Both): string {
   const name = en.replace(' | Ian Ho', '')
   return zh.startsWith(name) ? zh : `${name}｜${zh}`
 }
+
+export const sharePicture = (page: string): string => `/share${page.replace(/\/$/, '')}.png`

@@ -12,7 +12,8 @@ const { p, w } = Astro.props
 const Zh = (await render((await getEntry('writing', `${p.slug}/zh`))!)).Content
 const En = (await render((await getEntry('writing', `${p.slug}/en`))!)).Content
 ---
-<Base title={{ zh: `${p.title.zh}｜Ian Ho`, en: `${p.title.en} | Ian Ho` }} description={p.summary} hue={w.hue}>
+<Base title={{ zh: `${p.title.zh}｜Ian Ho`, en: `${p.title.en} | Ian Ho` }} description={p.summary} hue={w.hue}
+  picture={{ zh: `「${p.title.zh}」，旁邊有 ${w.name} 的封面和 ${p.date.slice(0, 4)} 年的圓盤`, en: `“${p.title.en}”, with the cover of ${w.name} and a disc for ${p.date.slice(0, 4)}` }}>
   <main id="main" class:list={['piece', `piece-${p.kind}`]}>
     <article>
       <div class="piece-top">

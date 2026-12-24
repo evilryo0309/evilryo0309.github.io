@@ -15,10 +15,23 @@ const put = (file: string, text: string) => {
   writeFileSync(join(copy, file), text)
 }
 const read = (file: string) => readFileSync(join(copy, 'dist', file), 'utf8')
+const meta = (file: string, name: string) => read(file).match(new RegExp(`<meta (?:name|property)="${name}" content="([^"]*)"`))?.[1] ?? ''
+const card = (file: string) => {
+  assert.equal(meta(file, 'og:image:width'), '1200')
+  assert.equal(meta(file, 'og:image:height'), '630')
+  assert.equal(meta(file, 'twitter:card'), 'summary_large_image')
+  assert.ok(meta(file, 'og:image:alt'))
+  assert.equal(meta(file, 'twitter:image:alt'), meta(file, 'og:image:alt'))
+  return { image: meta(file, 'og:image'), twitter: meta(file, 'twitter:image'), alt: meta(file, 'og:image:alt') }
+}
 const build = () => {
-  const { status, stdout, stderr } = spawnSync(process.execPath, ['node_modules/astro/bin/astro.mjs', 'build'], { cwd: copy, encoding: 'utf8', windowsHide: true })
-  const checked = status === 0 ? spawnSync(process.execPath, ['scripts/check-site.ts'], { cwd: copy, encoding: 'utf8', windowsHide: true }) : undefined
-  return { status: checked?.status ?? status, output: stdout + stderr + (checked?.stdout ?? '') + (checked?.stderr ?? '') }
+  let output = ''
+  for (const args of [['scripts/build-share.ts'], ['node_modules/astro/bin/astro.mjs', 'build'], ['scripts/check-site.ts']]) {
+    const { status, stdout, stderr } = spawnSync(process.execPath, args, { cwd: copy, encoding: 'utf8', windowsHide: true })
+    output += stdout + stderr
+    if (status !== 0) return { status, output }
+  }
+  return { status: 0, output }
 }
 
 const work = (over: Record<string, string>) => Object.entries({
@@ -113,10 +126,22 @@ test('new files alone give new pages', async (t) => {
   })
 
   await t.test('a link preview, which is read without running the page, holds both languages', () => {
-    const words = (file: string, name: string) => read(file).match(new RegExp(`<meta (?:name|property)="${name}" content="([^"]*)"`))![1]
-    assert.equal(words('work/paper-boat/index.html', 'description'), 'A paper boat. 一艘紙船。')
-    assert.equal(words('work/paper-boat/index.html', 'og:description'), 'A paper boat. 一艘紙船。')
-    assert.equal(words('articles/folds/index.html', 'og:title'), 'Folds｜摺法｜Ian Ho')
+    assert.equal(meta('work/paper-boat/index.html', 'description'), 'A paper boat. 一艘紙船。')
+    assert.equal(meta('work/paper-boat/index.html', 'og:description'), 'A paper boat. 一艘紙船。')
+    assert.equal(meta('articles/folds/index.html', 'og:title'), 'Folds｜摺法｜Ian Ho')
+  })
+
+  await t.test('a shared link to a work or a write-up shows a picture of its own, and any other page the general one', () => {
+    const own = [['work/paper-boat', 'paper-boat'], ['articles/folds', '摺法'], ['cases/launch', '下水']] as const
+    for (const [page, name] of own) {
+      const { image, twitter, alt } = card(`${page}/index.html`)
+      assert.equal(image, `https://evilryo0309.github.io/share/${page}.png`)
+      assert.equal(twitter, image)
+      assert.match(alt, new RegExp(name))
+      assert.ok(existsSync(join(copy, `dist/share/${page}.png`)))
+    }
+    assert.equal(card('index.html').image, 'https://evilryo0309.github.io/share.png')
+    assert.equal(card('all/index.html').image, 'https://evilryo0309.github.io/share.png')
   })
 
   await t.test('quotes stay straight, because the Chinese font draws curly ones a full character wide', () => {

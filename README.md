@@ -18,7 +18,7 @@ zh: 一句話說它是什麼。
 en: One line saying what it is.
 ```
 
-首頁、清單、作品頁和封面都會自己長出來。沒有圖片時，封面用日期畫一張。
+首頁、清單、作品頁、封面和分享圖都會自己長出來。沒有圖片時，封面用日期畫一張。
 
 以前做過、後來重做的作品，`date` 寫第一次做的年份，重做的時間寫在 `dateNote`，用完整的句子寫。
 
@@ -59,6 +59,10 @@ date: 2027-02-14
 
 首頁和清單在標題下面用一句話說它決定了什麼、發現了什麼。這句話寫在兩個檔的 `found`，從自己的內文照抄一句，`npm test` 會檢查。沒寫 `found` 時用 `summary`。
 
+## 分享圖
+
+把連結貼到別的地方時會跳出一張 1200×630 的圖。每件作品、每篇文章和案例都有自己的一張，用它的封面、名字和年份畫成，其他頁面用 `share.png`。圖由 `scripts/build-share.ts` 在每次 build 前畫好，放在 `public/share/`，不進 git。
+
 ## Shader 畫廊
 
 `/shaders/` 每個 shader 一格。說明寫在 `src/content/shaders.yaml`，畫面在 `src/assets/shaders/`，檔名和 shader repo 的 `Assets/` 一樣。`npm test` 會擋下少一格、多一格或少一張圖的情況。
@@ -78,6 +82,7 @@ node scripts/shaders/shoot.ts <shader repo 的資料夾> CH8/Glass   # 只拍一
 - 2026-12-23 以前的作品不在 `src/core/agreed.ts` 的名單裡。那天我看過所有舊作品，選出要放的。想放別的舊作品，要先加進名單。那天之後做的新作品不用動名單。
 - 連到我自己的某個 repo，但沒有作品把它寫在 `repo` 或 `mentions`。
 - 站內連結或圖片打不開、作品沒有自己的頁面、頁面裡有 email。
+- 作品、文章或案例沒有自己的分享圖。
 
 ## 怎麼執行
 

@@ -1,7 +1,7 @@
 /** Test Exclusion: file reading; the rules are in src/core/site-check.ts. */
 import { readFileSync, readdirSync } from 'node:fs'
 import { join, sep } from 'node:path'
-import { siteProblems } from '../src/core/site-check.ts'
+import { shareProblems, siteProblems } from '../src/core/site-check.ts'
 import { readWorks } from './read-works.ts'
 
 const dist = join(import.meta.dirname, '../dist')
@@ -16,7 +16,7 @@ const files = new Map(
     }),
 )
 
-const problems = siteProblems(files, works)
+const problems = [...siteProblems(files, works), ...shareProblems(files)]
 for (const p of problems) console.error(`✗ ${p}`)
 if (problems.length) process.exit(1)
 console.log(`✓ ${works.length} works on ${[...files.keys()].filter((f) => f.endsWith('.html')).length} pages; every link within the site opens and every work is an agreed one`)

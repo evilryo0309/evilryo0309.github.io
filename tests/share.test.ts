@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { shareText, shareTitle } from '../src/core/share.ts'
+import { sharePicture, shareText, shareTitle } from '../src/core/share.ts'
 
 test('the title of a link preview is in both languages, and names Ian once', () => {
   assert.equal(shareTitle({ zh: '清單｜Ian Ho', en: 'List | Ian Ho' }), 'List｜清單｜Ian Ho')
@@ -24,4 +24,9 @@ test('a long text gives a link preview its first sentences, so both languages fi
 test('a first sentence too long for a link preview is cut between words', () => {
   const text = shareText({ zh: '一艘紙船。', en: `${'A boat of paper, '.repeat(12)}and no more.` })
   assert.equal(text, `${'A boat of paper, '.repeat(8)}A… 一艘紙船。`)
+})
+
+test('the share picture of a page lies under its own address', () => {
+  assert.equal(sharePicture('/work/paper-boat/'), '/share/work/paper-boat.png')
+  assert.equal(sharePicture('/articles/folds/'), '/share/articles/folds.png')
 })

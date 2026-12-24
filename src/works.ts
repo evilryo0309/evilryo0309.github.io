@@ -1,31 +1,13 @@
 import { getCollection, type CollectionEntry } from 'astro:content'
 import type { Both } from './core/entry.ts'
-import { hueBeside } from './core/hue.ts'
 import { pairWriting, type Kind, type Piece } from './core/writing.ts'
-import { dayNumber, hueOf, type DayRange } from './core/timeline.ts'
+import type { DayRange } from './core/timeline.ts'
+import { placeWorks, type Placed } from './core/wall.ts'
 
-export type Work = CollectionEntry<'works'>['data'] & {
-  slug: string
-  href: string
-  day: number
-  year: number
-  hue: number
-  coverHue: number
-}
+export type Work = Placed<CollectionEntry<'works'>['data'] & { slug: string; href: string }>
 
 export async function loadWorks(): Promise<{ works: Work[]; range: DayRange }> {
-  const entries = (await getCollection('works')).sort((a, b) => b.data.date.localeCompare(a.data.date) || a.id.localeCompare(b.id))
-  const days = entries.map((e) => dayNumber(e.data.date))
-  const range = { first: Math.min(...days), last: Math.max(...days) }
-  const hues: number[] = []
-  entries.forEach((e, i) => {
-    const beside = [hues[i - 1], entries[i + 1]?.data.cover.hue].filter((h) => h !== undefined)
-    hues.push(e.data.cover.hue ?? hueBeside(beside))
-  })
-  return {
-    range,
-    works: entries.map((e, i) => ({ ...e.data, slug: e.id, href: `/work/${e.id}/`, day: days[i]!, year: Number(e.data.date.slice(0, 4)), hue: Math.round(hueOf(days[i]!, range)), coverHue: hues[i]! })),
-  }
+  return placeWorks((await getCollection('works')).map((e) => ({ ...e.data, slug: e.id, href: `/work/${e.id}/` })))
 }
 
 export async function loadWriting(works: readonly Work[]): Promise<Piece[]> {
