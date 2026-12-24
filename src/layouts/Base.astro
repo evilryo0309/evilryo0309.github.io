@@ -42,7 +42,12 @@ const absolute = (path: string) => new URL(path, Astro.site).href
       (() => {
         const root = document.documentElement
         const read = (k) => { try { return localStorage.getItem(k) } catch { return null } }
-        if (read('lang') === 'en') { root.dataset.lang = root.lang = 'en'; document.title = root.dataset.titleEn }
+        // The order that lang.js has on /demos/, on the same host: the address, then the visitor's choice, then the browser.
+        const known = (tag) => /^(?:zh|en)\b/i.exec(tag)?.[0].toLowerCase()
+        const named = known(new URLSearchParams(location.search).get('lang'))
+        // The links on the page do not carry the address's language, so the next page reads it from here.
+        if (named) try { localStorage.setItem('lang', named) } catch {}
+        if ((named ?? known(read('lang')) ?? known(navigator.language)) !== 'zh') { root.dataset.lang = root.lang = 'en'; document.title = root.dataset.titleEn }
         root.dataset.motion = read('motion') || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on')
         // Not in main.ts: the browser can start the page turn before that file arrives.
         addEventListener('pagereveal', ({ viewTransition }) => {
