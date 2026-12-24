@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { readWorks } from '../scripts/read-works.ts'
+import { plays } from '../src/core/play.ts'
 import type { Both } from '../src/core/entry.ts'
 
 const works = readWorks()
@@ -47,10 +48,14 @@ test('a still of an app that speaks English shows it in English on the English p
   assert.deepEqual(missing, [])
 })
 
-test('nonnai says in English that its demo is in Chinese, and why its two sets of scores do not compare', () => {
-  const { demoNote, learned } = work('nonnai') as unknown as { demoNote: Both; learned: Both[] }
-  assert.match(demoNote.en, /in Chinese/)
-  const trained = learned.find((l) => l.zh.includes('訓練'))!
+test('nonnai opens its demo in the language of the page, says which language the answers are in, and why its two sets of scores do not compare', () => {
+  const nonnai = work('nonnai') as unknown as Parameters<typeof plays>[0] & { demoNote: Both; learned: Both[] }
+  assert.deepEqual(plays(nonnai), [{ zh: '/demos/nonnai/', en: '/demos/nonnai/?lang=en' }])
+  assert.match(nonnai.demoNote.zh, /回答.*中文.*英文摘要/)
+  assert.match(nonnai.demoNote.en, /answers are in Chinese.*English summar/)
+  assert.doesNotMatch(nonnai.demoNote.en, /demo is in Chinese|by hand|I wrote/)
+  assert.doesNotMatch(nonnai.demoNote.zh, /手寫|我寫/)
+  const trained = nonnai.learned.find((l) => l.zh.includes('訓練'))!
   assert.match(trained.zh, /30 題.*不能.*33 題.*比/)
   assert.match(trained.en, /30 questions.*do not compare.*33/)
 })
@@ -68,4 +73,50 @@ test('no article title sets 重 next to 量 where it would read as the word for 
   const title = readFileSync(join(import.meta.dirname, '../src/content/writing/measuring-again/zh.md'), 'utf8').match(/^title: (.*)$/m)![1]!
   assert.match(title, /重新量/)
   assert.doesNotMatch(title, /重量/)
+})
+
+test('a note beside a date is one or more whole sentences', () => {
+  const fragments = works.flatMap(({ slug, dateNote }) => {
+    const note = dateNote as Both | undefined
+    return note && !(/^[A-Z0-9].*\.$/.test(note.en) && /。$/.test(note.zh)) ? [slug] : []
+  })
+  assert.deepEqual(fragments, [])
+})
+
+test('rebel.software shows a picture of the live site, and the English caption says it is in Chinese', () => {
+  const { images } = work('rebel-software') as unknown as { images?: Both[] }
+  assert.deepEqual((images ?? []).map((i) => /Chinese/.test(i.en)), [true])
+})
+
+test('MASM-tools lists nothing under what I made, because other people wrote the tools', () => {
+  const { zh, en, built } = work('masm-tools')
+  assert.equal(built, undefined)
+  assert.match(zh, /別人寫的/)
+  assert.match(en, /Other people wrote/)
+})
+
+test('ZombieR says the graveyard is new, and does not say its scene is as it was', () => {
+  const { zh, en } = work('zombier')
+  assert.match(zh, /墓園.*都是新的/)
+  assert.match(en, /so is the graveyard clock/)
+  assert.doesNotMatch(zh, /照舊/)
+  assert.doesNotMatch(en, /as they were/)
+})
+
+test('ScrewMan calls what is left after a division the remainder', () => {
+  assert.doesNotMatch(JSON.stringify(work('screwman')), /its rest after/)
+})
+
+test('nonnai names each model as its article does', () => {
+  const said = JSON.stringify(work('nonnai'))
+  const article = readFileSync(join(import.meta.dirname, '../src/content/writing/check-every-number/en.md'), 'utf8')
+  for (const model of ['Qwen3.5-4B', 'Qwen3.5-9B', 'Llama-Breeze2-8B']) {
+    assert.ok(article.includes(model), model)
+    assert.ok(said.includes(model), model)
+  }
+  assert.doesNotMatch(said, /qwen|(?<!Llama-)Breeze/)
+})
+
+test('the Linux kernel summary gives the unit of its longest support', () => {
+  assert.match(work('linux-kernel-support').en, /3\.2, got 76 months\./)
 })

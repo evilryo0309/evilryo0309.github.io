@@ -8,8 +8,8 @@ en: A freelance and teaching platform, built with a partner. The site is live, a
 built:
   - { zh: 和夥伴一起做了中英文網站，介紹外包開發和技術顧問，也可以用 email 索取一份免費的系統設計檢查清單。, en: "With a partner, a site in Chinese and English for development and consulting work, with a free system design checklist sent by email." }
   - { zh: 教學的部分主要是我做的：課程、課文和測驗的頁面，還沒有開放。, en: "The teaching side is mostly my work: the course, lesson and quiz pages, which are not open yet." }
-cover:
-  tone: paper
-  hue: 18
-  scene: duet
-  caption: { zh: 兩個人蓋同一個網站：左邊接案，右邊的課程還在畫線框。, en: "Two people building one site: jobs on the left, and a course still in outline on the right." }
+cover: { tone: dark, hue: 18 }
+images:
+  - file: ../../assets/shots/rebel-software-budget.png
+    zh: 網站上的外包預算試算。勾選需要的項目，右邊就算出參考的預算範圍。
+    en: The budget estimator on the live site. Tick what a project needs, and the box on the right adds up a rough price range. The page is in Chinese here, and the site has it in English too.

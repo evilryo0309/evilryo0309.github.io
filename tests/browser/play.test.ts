@@ -42,7 +42,7 @@ test('each work with a demo has a button under its summary that opens it in the 
         assert.ok(box.height >= 44, `${slug}: a button ${box.height} high`)
         await buttons.nth(i).click()
         await page.waitForURL(/\/demos\/[\w-]+\//)
-        assert.equal(new URL(page.url()).search, lang === 'en' && slug !== 'nonnai' ? '?lang=en' : '', slug)
+        assert.equal(new URL(page.url()).search, lang === 'en' ? '?lang=en' : '', slug)
       }
     }
     assert.deepEqual(shown.sort(), playable)

@@ -1,6 +1,6 @@
 name: SockTuto
 date: 2022-06-19
-dateNote: { zh: 第一個 commit。siteserver 是 2026 年重寫的, en: "the first commit. The server was rewritten in 2026" }
+dateNote: { zh: 這是第一個 commit 的日期。siteserver 是 2026 年重寫的。, en: "This is the date of the first commit. The server was rewritten in 2026." }
 visibility: public
 repo: https://github.com/evilryo0309/SockTuto
 stack: [C++, Linux, PHP]
