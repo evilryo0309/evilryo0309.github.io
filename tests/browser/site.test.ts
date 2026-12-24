@@ -108,9 +108,11 @@ test('the timeline shows every work, newest first, and turns round both ways', a
     await press('old')
     assert.deepEqual(await slugs(page, '.card-link'), newestFirst.toReversed())
     assert.equal(await page.locator('.journey-head [data-order-to="old"]').getAttribute('aria-pressed'), 'true')
+    assert.equal(new URL(page.url()).search, '?from=2014')
 
     await press('new')
     assert.deepEqual(await slugs(page, '.card-link'), newestFirst)
+    assert.equal(new URL(page.url()).search, '')
     assert.deepEqual(errors, [])
     await close()
   })
@@ -344,6 +346,11 @@ test('the title and the start of the text show on every detail page without scro
   })
 })
 
+const landing = (page: Page, year: string) => page.evaluate((year) => ({
+  bar: document.querySelector('.bar')!.getBoundingClientRect().bottom,
+  first: Math.min(...[...document.querySelectorAll(`${year} .cover, ${year} h3`)].map((e) => e.getBoundingClientRect().top)),
+}), year)
+
 test('a jump to a year lands its first title below an opaque header', async (t) => {
   for (const size of [DESKTOP, PHONE]) await t.test(`${size.width}px`, async () => {
     const { page, close } = await open('/', { size, reduced: true })
@@ -353,12 +360,20 @@ test('a jump to a year lands its first title below an opaque header', async (t) 
     for (const href of targets) {
       await page.evaluate((href) => { location.hash = ''; location.hash = href }, href)
       await page.waitForTimeout(50)
-      const { bar, first } = await page.evaluate((href) => ({
-        bar: document.querySelector('.bar')!.getBoundingClientRect().bottom,
-        first: Math.min(...[...document.querySelectorAll(`${href} .cover, ${href} h3`)].map((e) => e.getBoundingClientRect().top)),
-      }), href)
+      const { bar, first } = await landing(page, href)
       assert.ok(first >= bar, `${href} lands at ${first}, under a header that ends at ${bar}`)
     }
+    await close()
+  })
+})
+
+test('an address that names a year opens at that year in either order, and keeps the year', async (t) => {
+  for (const size of [DESKTOP, PHONE]) for (const path of ['/#y2018', '/?from=2014#y2018']) await t.test(`${path} at ${size.width}px`, async () => {
+    const { page, close } = await open(path, { size, reduced: true })
+    await page.waitForTimeout(300)
+    const { bar, first } = await landing(page, '#y2018')
+    assert.ok(first >= bar && first < size.height / 2, `2018 starts at ${first} on a screen ${size.height} high`)
+    assert.equal(page.url(), origin + path)
     await close()
   })
 })

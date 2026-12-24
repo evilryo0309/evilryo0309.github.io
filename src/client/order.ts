@@ -28,13 +28,13 @@ export function startOrder() {
     turnRound(journey)
     root.dataset.order = order
     for (const b of buttons) if (b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', String(b.dataset.orderTo === order))
-    history.replaceState(history.state, '', order === 'old' ? `?from=${oldest}` : location.pathname)
     listeners.forEach((fn) => fn())
   }
 
   for (const b of buttons) b.addEventListener('click', () => {
     const order = b.dataset.orderTo as Order
     set(order)
+    history.replaceState(history.state, '', order === 'old' ? `?from=${oldest}` : location.pathname)
     const head = journey.querySelector('.journey-head')!
     if (!b.checkVisibility()) head.querySelector<HTMLElement>(`[data-order-to="${order}"]`)!.focus({ preventScroll: true })
     head.scrollIntoView({ behavior: 'instant', block: 'start' })
