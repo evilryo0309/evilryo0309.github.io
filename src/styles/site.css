@@ -468,6 +468,10 @@ html:has(.zoom[open]) { overflow: hidden; }
   .hero-line { font-size: min(12.6vw, 5.6vh); }
   .reel li { width: min(56vw, 24vh); }
 }
+@media (max-width: 599px) and (max-height: 760px) {
+  .hero h1 { font-size: 24px; }
+  .hero-disc { width: 100px; }
+}
 @media (max-width: 389px) { .bar nav a[href^='https:'] { display: none; } }
 @media (max-width: 374px) {
   .name { font-size: 16px; }
