@@ -23,10 +23,10 @@ learned:
     en: "The first version does not take the roll offline. A class can have more than one teacher, and two offline rolls would leave the app to pick a winner. With no internet, it says the mark was not saved."
 cover: { tone: tint, hue: 88 }
 images:
-  - { file: ../../assets/shots/kinder-track-roll-call.png, zh: 點名，示範資料, en: "Roll call, demo data, in Chinese" }
-  - { file: ../../assets/shots/kinder-track-circle.png, zh: 早安圈，示範資料, en: "Morning circle, demo data, in Chinese" }
+  - { file: ../../assets/shots/kinder-track-roll-call.png, fileEn: ../../assets/shots/kinder-track-roll-call-en.png, zh: 點名，示範資料, en: "Roll call, demo data" }
+  - { file: ../../assets/shots/kinder-track-circle.png, fileEn: ../../assets/shots/kinder-track-circle-en.png, zh: 早安圈，示範資料, en: "Morning circle, demo data" }
 clip:
-  file: ../../assets/clips/kinder-track.gif
+  file: ../../assets/clips/kinder-track.webp
   still: ../../assets/clips/kinder-track.png
   zh: 左邊是老師的平板，兩個孩子改成遲到後送出。右邊是辦公室的螢幕，人數跟著更新。孩子、班級和老師都是虛構的。
   en: "On the left, a teacher's tablet: two children are changed to late and the roll is sent. On the right, the office screen gets the new numbers. The children, classes and teachers are made up, and the screens are in Chinese."

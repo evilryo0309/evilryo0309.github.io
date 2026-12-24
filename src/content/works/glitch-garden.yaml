@@ -30,11 +30,12 @@ code:
   note: { zh: 決定故障從哪條路來。只從來過最少次的路裡隨機挑，所以沒有一條路會一直空著，也沒有一條會被塞滿。, en: "Picks the lane a glitch comes down. It draws at random from the lanes with the fewest visits, so no lane stays empty and none is flooded." }
 cover: { tone: dark, hue: 100 }
 clip:
-  file: ../../assets/clips/glitch-garden.gif
+  file: ../../assets/clips/glitch-garden.webp
   still: ../../assets/clips/glitch-garden.png
   zh: 第三關的一段。
   en: Part of level three, played in Chinese.
 images:
   - file: ../../assets/shots/glitch-garden.png
+    fileEn: ../../assets/shots/glitch-garden-en.png
     zh: 第四關「整點」，在電腦瀏覽器裡的樣子。左邊的大數字是現在能花的分鐘，最上面那條路的石頭快被大塊咬破了。
-    en: "Level four in a computer's browser. The large number is the minutes left to spend. In the top lane, a big glitch has almost bitten through a stone. The game is in Chinese here."
+    en: "Level four in a computer's browser. The large number is the minutes left to spend. The bell in the middle is ringing, and every glitch inside its rings takes a hit."

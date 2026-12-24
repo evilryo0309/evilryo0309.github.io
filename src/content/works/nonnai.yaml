@@ -25,10 +25,11 @@ learned:
 cover: { tone: tint, hue: 38 }
 images:
   - file: ../../assets/shots/nonnai.png
-    zh: 用模擬資料和錄製的模型回覆，回答培根蛋黃麵這週賣了幾份。右側的紀錄裡，第一版草稿沒通過數字驗證，重寫後才通過。
-    en: Answering, on simulated data with recorded model replies, how many carbonaras sold this week. In the log on the right, the first draft fails the number check and the rewrite passes. The screen is in Chinese.
+    fileEn: ../../assets/shots/nonnai-en.png
+    zh: 用模擬資料和錄好的模型回覆，回答哪道菜最常被剩下。右邊的紀錄裡，第一版草稿的 12% 找不到來源，被擋下來重寫，第二版才通過。
+    en: "Answering, on simulated data with recorded model replies, which dish is left over most. In the log on the right, the first draft's 12% has no source and is stopped, and the rewrite passes. The recorded answer itself is in Chinese."
 clip:
-  file: ../../assets/clips/nonnai.gif
+  file: ../../assets/clips/nonnai.webp
   still: ../../assets/clips/nonnai.png
   zh: 問它哪道菜最常被剩下。第一版草稿的 12% 找不到來源，被擋下來重寫，第二版才送出。再問哪個員工放最多培根，它不回答。資料是模擬的，回答是錄好的重播。
   en: "Asked which dish is left over most, its first draft says 12%, a number with no source. The check stops it, and the rewrite goes out. Asked which employee uses the most bacon, it declines. The data is simulated, the answers are recordings, and the screen is in Chinese."

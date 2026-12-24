@@ -24,15 +24,28 @@ test('a work made years ago and remade in 2026 stands at the year it was first m
 
 const IN_CHINESE = ['block-breaker', 'datingapp', 'first-steps-in-unity', 'glitch-garden', 'kinder-track', 'laser-defender', 'ledgerly', 'linux-kernel-support', 'nonnai', 'screwman', 'socktuto', 'zombier']
 const IN_ENGLISH = ['text101.png']
+interface Picture extends Both { file: string; fileEn?: string }
 
 test('the English caption says so when a picture or a clip is in Chinese', () => {
   const silent = IN_CHINESE.flatMap((slug) => {
-    const { images, clip } = work(slug) as unknown as { images: (Both & { file: string })[]; clip?: (Both & { file: string }) | (Both & { file: string })[] }
+    const { images, clip } = work(slug) as unknown as { images: Picture[]; clip?: Picture | Picture[] }
     return [...images, ...[clip ?? []].flat()]
-      .filter((i) => !IN_ENGLISH.some((name) => i.file.endsWith(name)) && !/Chinese/.test(i.en))
+      .filter((i) => !i.fileEn && !IN_ENGLISH.some((name) => i.file.endsWith(name)) && !/Chinese/.test(i.en))
       .map((i) => i.file.split('/').at(-1))
   })
   assert.deepEqual(silent, [])
+})
+
+const WITH_AN_ENGLISH_MODE = ['block-breaker', 'first-steps-in-unity', 'glitch-garden', 'kinder-track', 'laser-defender', 'ledgerly', 'nonnai', 'screwman', 'zombier']
+const TALKS_IN_CHINESE = ['ledgerly-claude.png']
+
+test('a still of an app that speaks English shows it in English on the English page', () => {
+  const missing = WITH_AN_ENGLISH_MODE.flatMap((slug) => {
+    const images = work(slug).images as Picture[]
+    assert.ok(images.length, slug)
+    return images.map(({ file, fileEn }) => (fileEn ?? file).split('/').at(-1)!).filter((name) => !name.endsWith('-en.png') && ![...IN_ENGLISH, ...TALKS_IN_CHINESE].includes(name))
+  })
+  assert.deepEqual(missing, [])
 })
 
 test('nonnai says in English that its demo is in Chinese, and why its two sets of scores do not compare', () => {

@@ -31,3 +31,12 @@ test('a tap on a wide picture opens the picture itself, and the way back returns
   assert.equal(page.url(), work)
   await close()
 })
+
+test('the stills under First steps in Unity are not the ones on its cover', async () => {
+  const { page, close } = await open('/work/first-steps-in-unity/')
+  const files = (inside: string) => page.$$eval(`${inside} a`, (all) => all.map((a) => (a as HTMLAnchorElement).href))
+  const [cover, below] = [await files('.work-cover'), await files('.shots')]
+  assert.ok(cover.length && below.length)
+  assert.deepEqual(below.filter((href) => cover.includes(href)), [])
+  await close()
+})

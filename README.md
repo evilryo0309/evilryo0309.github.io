@@ -32,9 +32,9 @@ en: One line saying what it is.
 | `built`、`learned` | 做了什麼、學到什麼 |
 | `gallery` | 連到另一頁畫廊的連結，和放在連結上面的幾張圖 |
 | `code` | 一段真的程式碼，和它的說明 |
-| `images` | 畫面截圖，放在 `src/assets/shots/`，只用示範資料 |
-| `clip` | 一段操作的 GIF（`file`）和它的一格靜止畫面（`still`），放在 `src/assets/clips/`，只用示範資料。有好幾段時寫成清單。捲到附近才載入 GIF，關掉動畫時只顯示靜止畫面 |
-| `cover` | 封面的底色、色相和動畫（`src/core/scenes/`） |
+| `images` | 畫面截圖，放在 `src/assets/shots/`，只用示範資料。英文介面的那一張寫在 `fileEn`，英文頁會換成它 |
+| `clip` | 一段操作的 GIF 或會動的 WebP（`file`）和它的一格靜止畫面（`still`），放在 `src/assets/clips/`，只用示範資料。有好幾段時寫成清單。捲到附近才載入，關掉動畫時只顯示靜止畫面 |
+| `cover` | 封面的底色、色相和動畫（`src/core/scenes/`）。`images` 的前三張會放在封面上，寫 `only: true` 時下面就不再放一次 |
 | `branch` | 作品不在預設分支時，寫分支的名字。程式碼連結和 `code` 的檔案連結都會指到那裡 |
 | `credit` | 跟著誰的教材做的 |
 | `pending` | 還沒放上來的東西，頁面會寫明還沒有。寫 `gif`、`demo`、`pictures`、`learned`、`article` 或 `case`，東西放上來後會自己消失；也可以用自己的話寫，放上來後自己刪 |

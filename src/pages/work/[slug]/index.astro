@@ -11,6 +11,7 @@ import Marks from '../../../components/Marks.astro'
 import Shot from '../../../components/Shot.astro'
 import T from '../../../components/T.astro'
 import { plays } from '../../../core/play.ts'
+import { COVER_HOLDS } from '../../../core/frame.ts'
 import { gaps } from '../../../core/pending.ts'
 import { plain } from '../../../core/text.ts'
 import { loadWorks, loadWriting, stackLine, type Work } from '../../../works.ts'
@@ -27,6 +28,7 @@ const pending = gaps(w, written.map((p) => p.kind))
 const beside = [{ q: newer, zh: '再新一點', en: 'Newer' }, { q: older, zh: '再早一點', en: 'Older' }].filter((b): b is { q: Work; zh: string; en: string } => !!b.q)
 const games = plays(w)
 const bare = (url: string) => url.replace(/^https:\/\/|\/$/g, '')
+const below = w.cover.only ? w.images.slice(COVER_HOLDS) : w.images.length > 1 ? w.images : []
 const caption = w.images.length === 1 ? w.images[0] : w.images.length ? undefined : w.cover.caption
 ---
 <Base title={{ zh: `${w.name}｜Ian Ho`, en: `${w.name} | Ian Ho` }} description={{ zh: plain(w.zh), en: plain(w.en) }} hue={w.hue}>
@@ -93,9 +95,9 @@ const caption = w.images.length === 1 ? w.images[0] : w.images.length ? undefine
       </section>
     )}
 
-    {w.images.length > 1 && (
+    {below.length > 0 && (
       <div class="shots">
-        {w.images.map((img) => (
+        {below.map((img) => (
           <figure style={`--ratio:${(img.file.width / img.file.height).toFixed(3)}`}>
             <Shot shot={img} widths={[480, 1080, img.file.width]} sizes="(max-width: 860px) 92vw, 40vw" opens />
             <figcaption><T zh={img.zh} en={img.en} /></figcaption>

@@ -27,10 +27,11 @@ code:
 cover: { tone: dark }
 images:
   - file: ../../assets/shots/zombier.png
+    fileEn: ../../assets/shots/zombier-en.png
     zh: 重做版的四點整，在電腦瀏覽器裡的樣子。鐘塔的指針就是遊戲的時間。不是當年的畫面。
-    en: Four o'clock in the remake, in a computer's browser. The hands on the tower show the time in the game. This is not a picture of the original. The words on the screen are in Chinese.
+    en: Four o'clock in the remake, in a computer's browser. The hands on the tower show the time in the game. This is not a picture of the original.
 clip:
-  file: ../../assets/clips/zombier.gif
+  file: ../../assets/clips/zombier.webp
   still: ../../assets/clips/zombier.png
   zh: 重做版四點之後的 10 秒。轉盤上的紫色小點指出殭屍在哪一邊。由自動玩家操作。
   en: Ten seconds of the remake, after four o'clock. The purple dots on the dial show which side each zombie is on. An automatic player is at the controls, and the words on the screen are in Chinese.

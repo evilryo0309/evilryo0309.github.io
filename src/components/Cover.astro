@@ -1,5 +1,5 @@
 ---
-import { screensIn, wakeAt } from '../core/frame.ts'
+import { COVER_HOLDS, screensIn, wakeAt } from '../core/frame.ts'
 import { H, W, paletteFor } from '../core/scene.ts'
 import type { Work } from '../works.ts'
 import Shot from './Shot.astro'
@@ -7,7 +7,7 @@ interface Props { w: Work; sizes: string; eager?: boolean; decorative?: boolean;
 const { w, sizes, eager = false, decorative = false, opens = false } = Astro.props
 const loading = eager ? 'eager' : 'lazy'
 const { tone, scene, caption } = w.cover
-const screens = w.images.slice(0, 3)
+const screens = w.images.slice(0, COVER_HOLDS)
 const { height, gap } = screensIn(screens.map((s) => s.file.width / s.file.height))
 const alt = decorative || !caption ? { alt: '' } : { alt: caption.zh, 'data-alt-en': caption.en }
 ---

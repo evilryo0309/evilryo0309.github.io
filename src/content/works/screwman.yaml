@@ -26,11 +26,12 @@ code:
   note: { zh: 挑下一段地圖的那一行。舊版從 0 到 99 取一個數字，再除以 6 取餘數，所以前四段各有 17% 的機會，後兩段各有 16%。重做版照著做。, en: "The line that picks the next piece of the map. The old build took a number from 0 to 99 and its remainder after dividing by 6, so each of the first four pieces comes up 17 times in 100 and each of the last two 16 times. The remake does the same." }
 cover: { tone: dark }
 clip:
-  file: ../../assets/clips/screwman.gif
+  file: ../../assets/clips/screwman.webp
   still: ../../assets/clips/screwman.png
   zh: 重做的版本，從起跑到用完三顆心。蝸牛和食人花用跳的，木板從底下滑過去，中途速度變成兩倍。
   en: "One run of the remake, from the start until all three hearts are gone. He jumps the snails and the biting plants, slides under the planks, and halfway the speed doubles. The words on the screen are in Chinese."
 images:
   - file: ../../assets/shots/screwman.png
+    fileEn: ../../assets/shots/screwman-en.png
     zh: 重做版在電腦瀏覽器裡的樣子，這時速度是兩倍。海盜螺絲剛跳過食人花，前面吊著的木板要滑壘才過得去。不是 2015 年的畫面。
-    en: The remake in a computer's browser, at double speed. The pirate screw has just jumped a biting plant, and the hanging plank ahead can only be passed by sliding. This is not a picture from 2015. The words on the screen are in Chinese.
+    en: The remake in a computer's browser, at double speed. The pirate screw has just jumped a biting plant, and the hanging plank ahead can only be passed by sliding. This is not a picture from 2015.
