@@ -1,6 +1,7 @@
 ---
 title: Check where every number came from before you answer
 summary: nonnai is my experiment. It has only run on my own laptop, on simulated data. After the model writes a draft, a program looks up every number in it and sends the draft back when a number has no source. This is how it works, how often it sends a draft back, and what it cannot catch.
+found: After the model writes a draft, a program looks up every number in it and sends the draft back when a number has no source.
 ---
 
 In my simulated data, the restaurant threw away 80 grams of salmon this week. I asked a small model whether this week's salmon waste was abnormal. It rewrote its draft twice, and the last version still said 80 kilograms. That is a thousand times too much.

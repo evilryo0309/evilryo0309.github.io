@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { siteProblems } from '../src/core/site-check.ts'
+import { shareProblems, siteProblems } from '../src/core/site-check.ts'
 
 const works = [
   { slug: 'open', name: 'open', visibility: 'public', repo: 'https://github.com/evilryo0309/open' },
@@ -75,4 +75,19 @@ test('an email address is reported', () => {
 test('a link to a demo is not looked for in the build, because another repo serves /demos/', () => {
   assert.deepEqual(after('work/open/index.html', (h) => h + '<a href="/demos/open/">play</a><a href="https://evilryo0309.github.io/demos/open/">play</a>'), [])
   assert.deepEqual(after('work/open/index.html', (h) => h + '<a href="/demos-old/">x</a>'), ['work/open/index.html points at /demos-old/, which was not built'])
+})
+
+test('a work, an article or a case page without a share picture of its own is reported', () => {
+  const site = (card: string) => new Map([
+    ['index.html', '<meta property="og:image" content="https://evilryo0309.github.io/share.png">'],
+    ['work/open/index.html', '<meta property="og:image" content="https://evilryo0309.github.io/share/work/open.png">'],
+    ['articles/folds/index.html', `<meta property="og:image" content="https://evilryo0309.github.io${card}">`],
+    ['share/work/open.png', ''],
+    ['share/articles/folds.png', ''],
+  ])
+  assert.deepEqual(shareProblems(site('/share/articles/folds.png')), [])
+  assert.deepEqual(shareProblems(site('/share.png')), ['articles/folds/index.html has no share picture of its own'])
+  const files = site('/share/articles/folds.png')
+  files.delete('share/work/open.png')
+  assert.deepEqual(shareProblems(files), ['work/open/index.html has no share picture of its own'])
 })

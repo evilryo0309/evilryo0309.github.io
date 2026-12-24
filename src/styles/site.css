@@ -88,6 +88,17 @@ html[data-lang='en'] .hero-line { font-stretch: 84%; line-height: 1; letter-spac
 .reel-name { font: 650 17px/1 var(--latin); display: block; width: fit-content; margin-top: 11px; background: var(--night); box-shadow: 0 0 0 6px var(--night); border-radius: 1px; }
 .reel .mark { margin: 8px 6px 0 0; font-size: 12px; line-height: 18px; padding: 0 6px; }
 
+.pieces a { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 2px 14px; padding: 12px 0; text-decoration: none; }
+.pieces a::before { content: ''; width: 22px; height: 22px; margin-top: 4px; border-radius: 50%; background: conic-gradient(var(--tint) calc(var(--turn) * 1turn), var(--line) 0); }
+.pieces li + li { border-top: 1px solid var(--line); }
+.piece-title { font: var(--display-weight) 20px/1.45 var(--display); text-wrap: balance; }
+.clause { display: inline-block; }
+.piece-work { font: 600 15px/29px var(--latin); color: var(--tint); }
+.piece-found { grid-column: 2 / -1; font-size: 15px; color: var(--soft); text-wrap: pretty; }
+:is(.home-pieces, .all-pieces) h2 { font-size: 14px; font-weight: 400; color: var(--soft); margin-bottom: 8px; }
+.home-pieces { margin-bottom: 14vh; }
+.all-pieces { padding: 30px 0 0 76px; }
+
 .journey { width: 48.5vw; margin-left: auto; padding: 16vh var(--gutter) 0 0; }
 .journey-head { margin-bottom: 72px; }
 .journey-head p { font-size: clamp(26px, 2.7vw, 44px); line-height: 1.35; margin-bottom: 22px; text-wrap: balance; }
@@ -433,6 +444,12 @@ html:has(.zoom[open]) { overflow: hidden; }
   .all-year { grid-template-columns: 1fr; }
   .all-year h2 { padding: 8px 0 12px; }
   .all-year li a { grid-template-columns: minmax(0, 1fr) auto; }
+  .pieces a { grid-template-columns: 22px minmax(0, 1fr); }
+  .pieces a::before { grid-area: 1 / 1; }
+  .piece-work { grid-area: 1 / 2; }
+  .piece-title, .piece-found { grid-column: 2; }
+  .piece-found { font-size: 16px; line-height: 1.65; }
+  .all-pieces { padding-left: 0; }
   .all-stack, .all-flag { grid-column: 1 / -1; }
   .all-flag .mark { margin-top: 6px; }
   .all-year time { grid-area: 1 / 2; }

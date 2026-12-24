@@ -75,6 +75,24 @@ test('the first highlight shows its whole name on the first screen', async (t) =
   })
 })
 
+test('every write-up is one step from the first page, right after the highlights, and from the list', async (t) => {
+  const written = PAGES.filter((p) => /^\/(articles|cases)\//.test(p)).sort()
+  for (const size of SIZES) for (const [path, before] of [['/', '.reel'], ['/all/', '.all-year']] as const) await t.test(`${path} at ${size.width}px`, async () => {
+    const { page, close } = await open(path, { size })
+    assert.deepEqual(await page.$$eval('.pieces a', (all) => all.map((a) => a.getAttribute('href')!).sort()), written)
+    const { gap, first } = await page.evaluate((before) => {
+      const above = [...document.querySelectorAll(before)].at(-1)!.getBoundingClientRect().bottom
+      const { top } = document.querySelector('.pieces')!.getBoundingClientRect()
+      return { gap: top - above, first: (document.querySelector('.card')?.getBoundingClientRect().top ?? Infinity) > top }
+    }, before)
+    assert.ok(gap > 0 && gap < size.height / 2, `${gap}px below ${before}`)
+    assert.ok(first, 'the write-ups stand before the first card of the timeline')
+    await page.locator('.pieces a').first().click()
+    await page.waitForURL((url) => written.includes(url.pathname))
+    await close()
+  })
+})
+
 test('the timeline shows every work, newest first, and turns round both ways', async (t) => {
   for (const [how, size] of [['click', DESKTOP], ['tap', PHONE], ['keyboard', DESKTOP]] as const) await t.test(how, async () => {
     const { page, errors, close } = await open('/', { size })

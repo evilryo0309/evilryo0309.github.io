@@ -1,6 +1,7 @@
 ---
 title: 答案看起來都對，重新量一次才發現錯了
 summary: 我把自己的 OSTEP 作業重新量了一次，更正了九題。錯得最大的兩題，一題把 L1 快取當成 TLB，另一題把執行緒互搶快取行的時間，算成了迴圈的成本。
+found: 我把自己的 OSTEP 作業重新量了一次，更正了九題。
 kind: article
 work: ostep-homework
 date: 2026-12-23

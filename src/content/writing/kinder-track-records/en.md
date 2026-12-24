@@ -1,6 +1,7 @@
 ---
 title: How a school app with no server protects its records
 summary: This kindergarten roll-call app has no server of its own. Someone with the skills can skip its screens and send requests straight to the database. This page says what they would try, and what stops them.
+found: The access rules at the database are what decide.
 ---
 
 ## I attack it first

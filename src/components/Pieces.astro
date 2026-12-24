@@ -1,0 +1,20 @@
+---
+import T from './T.astro'
+import { clauses, plain } from '../core/text.ts'
+import { dayNumber, momentOf } from '../core/timeline.ts'
+import type { Piece } from '../core/writing.ts'
+import type { Work } from '../works.ts'
+
+interface Props { pieces: Piece[]; works: Work[] }
+const { pieces, works } = Astro.props
+const rows = pieces.map((p) => ({ p, w: works.find((w) => w.slug === p.work)!, turn: momentOf(dayNumber(p.date)).turn }))
+---
+<ul class="pieces">
+  {rows.map(({ p, w, turn }) => (
+    <li><a href={p.href} data-slug={w.slug} style={`--h:${w.coverHue};--turn:${turn.toFixed(3)}`}>
+      <span class="piece-title"><span class="t" lang="zh-Hant">{clauses(p.title.zh).map((c) => <span class="clause">{c}</span>)}</span><span class="t" lang="en">{p.title.en}</span></span>
+      <span class="piece-work">{w.name}</span>
+      <span class="piece-found"><T zh={plain(p.found.zh)} en={plain(p.found.en)} /></span>
+    </a></li>
+  ))}
+</ul>

@@ -2,12 +2,16 @@
 import '../styles/site.css'
 import T from '../components/T.astro'
 import type { Both } from '../core/entry.ts'
-import { shareText, shareTitle } from '../core/share.ts'
-interface Props { title: Both; description: Both; hue: number }
-const { title, description, hue } = Astro.props
+import { sharePicture, shareText, shareTitle } from '../core/share.ts'
+/** `picture` says what the page's own share picture shows. A page without one shows the general picture. */
+interface Props { title: Both; description: Both; hue: number; picture?: Both }
+const { title, description, hue, picture } = Astro.props
 const here = Astro.url.pathname
 const text = { content: shareText(description), 'data-zh': description.zh, 'data-en': description.en }
+const seen = picture ?? { zh: 'Ian Ho 的作品展', en: 'Ian Ho’s gallery of side projects' }
+const alt = { content: `${seen.en} ${seen.zh}`, 'data-zh': seen.zh, 'data-en': seen.en }
 const absolute = (path: string) => new URL(path, Astro.site).href
+const image = absolute(picture ? sharePicture(here) : '/share.png')
 ---
 <!doctype html>
 <html lang="zh-Hant" data-lang="zh" data-order="new" data-motion="off" data-title-zh={title.zh} data-title-en={title.en} style={`--h:${hue};--page-h:${hue}`}>
@@ -30,10 +34,13 @@ const absolute = (path: string) => new URL(path, Astro.site).href
     <meta property="og:title" content={shareTitle(title)} data-zh={title.zh} data-en={title.en} />
     <meta property="og:description" {...text} />
     <meta property="og:url" content={absolute(here)} />
-    <meta property="og:image" content={absolute('/share.png')} />
+    <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" {...alt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" {...alt} />
     <link rel="canonical" href={absolute(here)} />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="preload" href="/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin />
