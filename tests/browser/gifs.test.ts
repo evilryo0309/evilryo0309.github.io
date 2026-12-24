@@ -17,7 +17,10 @@ const pushAway = () => {
   document.adoptedStyleSheets = [style]
 }
 
-const gifsAsked = (page: Page) => page.evaluate(() => performance.getEntriesByType('resource').filter((e) => e.name.endsWith('.gif')).length)
+const gifsAsked = (page: Page) => page.evaluate(() => {
+  const clips = [...document.querySelectorAll<HTMLElement>('[data-gif]')].map((frame) => new URL(frame.dataset.gif!, location.href).href)
+  return performance.getEntriesByType('resource').filter((e) => clips.includes(e.name)).length
+})
 const toClip = async (page: Page) => {
   await page.locator('.clip').scrollIntoViewIfNeeded()
   await page.waitForTimeout(400)
@@ -29,7 +32,7 @@ const shown = (page: Page) => page.evaluate(async () => {
   const { left, top, width, height } = frame.getBoundingClientRect()
   const img = document.elementFromPoint(left + width / 2, top + height / 2) as HTMLImageElement
   await img.decode()
-  return { gif: img.currentSrc.endsWith('.gif'), alt: img.getAttribute('alt'), ratio: width / height, own: img.naturalWidth / img.naturalHeight, stretched: img.offsetWidth > img.naturalWidth + 1, fills: Math.abs(img.offsetWidth - width) < 1 && Math.abs(img.offsetHeight - height) < 1 }
+  return { gif: img.currentSrc === new URL((frame as HTMLElement).dataset.gif!, location.href).href, alt: img.getAttribute('alt'), ratio: width / height, own: img.naturalWidth / img.naturalHeight, stretched: img.offsetWidth > img.naturalWidth + 1, fills: Math.abs(img.offsetWidth - width) < 1 && Math.abs(img.offsetHeight - height) < 1 }
 })
 
 for (const slug of WITH_A_GIF) test(`${slug} loads its GIF only near the screen, and shows it whole`, async (t) => {
@@ -57,7 +60,7 @@ test('a work with two clips plays both', async (t) => {
     assert.equal(frames.length, 2)
     for (const frame of frames) {
       await frame.scrollIntoViewIfNeeded()
-      const gif = frame.locator('img[src$=".gif"]')
+      const gif = frame.locator(`img[src="${await frame.getAttribute('data-gif')}"]`)
       await gif.waitFor()
       assert.ok(await gif.evaluate(async (img: HTMLImageElement) => { await img.decode(); return img.offsetWidth <= img.naturalWidth + 1 }))
     }

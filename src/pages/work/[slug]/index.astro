@@ -8,6 +8,7 @@ import Base from '../../../layouts/Base.astro'
 import Cover from '../../../components/Cover.astro'
 import Fit from '../../../components/Fit.astro'
 import Marks from '../../../components/Marks.astro'
+import Shot from '../../../components/Shot.astro'
 import T from '../../../components/T.astro'
 import { plays } from '../../../core/play.ts'
 import { gaps } from '../../../core/pending.ts'
@@ -54,7 +55,7 @@ const caption = w.images.length === 1 ? w.images[0] : w.images.length ? undefine
         <div class="work-dial" aria-hidden="true"><canvas class="work-disc" data-date-disc data-year-only={w.date.length === 4 ? '' : undefined} data-day={w.day} data-first={range.first} data-last={range.last} data-days={sameYear.join(',')}></canvas></div>
       </div>
       <figure class="work-cover">
-        <Cover w={w} eager sizes="(max-width: 860px) 92vw, 52vw" />
+        <Cover w={w} eager opens sizes="(max-width: 860px) 92vw, 52vw" />
         {caption && <figcaption><T zh={caption.zh} en={caption.en} /></figcaption>}
       </figure>
     </div>
@@ -69,9 +70,9 @@ const caption = w.images.length === 1 ? w.images[0] : w.images.length ? undefine
     <div class="work-body">
       {w.clip?.map(({ file, still, zh, en }) => (
         <figure class="clip" style={`--ratio:${(file.width / file.height).toFixed(4)};--own:${file.width}px`}>
-          <div class="clip-frame" data-gif={file.src}>
+          <a class="clip-frame" href={file.src} data-gif={file.src}>
             <Picture src={still} formats={['avif']} fallbackFormat="webp" widths={[Math.min(480, still.width), still.width]} sizes={`(max-width: 860px) 92vw, min(60vw, ${file.width}px)`} alt={zh} data-alt-en={en} loading="lazy" />
-          </div>
+          </a>
           <figcaption><T zh={zh} en={en} /></figcaption>
         </figure>
       ))}
@@ -96,7 +97,7 @@ const caption = w.images.length === 1 ? w.images[0] : w.images.length ? undefine
       <div class="shots">
         {w.images.map((img) => (
           <figure style={`--ratio:${(img.file.width / img.file.height).toFixed(3)}`}>
-            <Picture src={img.file} formats={['avif']} fallbackFormat="webp" widths={[480, img.file.width]} sizes="(max-width: 860px) 92vw, 40vw" alt={img.zh} data-alt-en={img.en} loading="lazy" />
+            <Shot shot={img} widths={[480, 1080, img.file.width]} sizes="(max-width: 860px) 92vw, 40vw" opens />
             <figcaption><T zh={img.zh} en={img.en} /></figcaption>
           </figure>
         ))}

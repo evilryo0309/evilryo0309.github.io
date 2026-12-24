@@ -187,6 +187,7 @@ for (const size of SIZES) test(`at ${size.width}px no page scrolls sideways, cut
           if (el.checkVisibility() && el.offsetHeight > 46) say('more than one line in the header', el)
         }
         for (const img of document.querySelectorAll<HTMLImageElement>('.screen, .shots img')) {
+          if (!img.checkVisibility()) continue
           const r = img.getBoundingClientRect()
           const shown = img.offsetWidth / img.offsetHeight
           const own = Number(img.getAttribute('width')) / Number(img.getAttribute('height'))
