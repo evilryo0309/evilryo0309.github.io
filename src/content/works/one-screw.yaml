@@ -1,0 +1,54 @@
+name: One Screw
+date: 2026-12-25
+visibility: public
+highlight: true
+repo: https://github.com/evilryo0309/one-screw
+demo: /demos/one-screw/
+stack: [TypeScript, three.js, Vite, Blender]
+zh: 《一根螺絲》是瀏覽器解謎遊戲。發條小鎮上緊發條，最多跑 20 秒，最後一定出事。你把時間轉回去，用唯一的一根螺絲，在對的時刻鎖住一個零件，讓小鎮不出事，大家也都到得了。一共三場意外。
+en: A puzzle game for the browser. A wind-up town runs for up to 20 seconds and always ends in an accident. You turn time back and put your one screw into one moving part at the right moment, so that nothing crashes and everyone still arrives. There are three accidents to undo.
+built:
+  - { zh: 程式由 AI coding agent 寫，方向由我決定。做法是先寫測試，再寫程式，做完另外檢查一次。, en: "AI coding agents wrote the code, and I set the direction. The tests came first, and separate checks followed the work." }
+  - { zh: "遊戲規則和畫面分開，所以不開畫面也能把 11,690 種放法全部試過，也就是每個零件的每個時刻。每場意外只有一個零件救得了，而且一定不是出事的那兩個。", en: "The rules are kept apart from the drawing, so a test can try all 11,690 screws, one for each part at each moment, without a screen. In each accident only one part can save the town, and it is never one of the two that crash." }
+  - { zh: 放錯了，也會有一句話說出了什麼事，例如「沒撞，可是今天沒麵包」。沒有分數，也不限次數，點一下就能拿回螺絲。, en: "A wrong try gets a line that says what happened, such as \"No crash, but no bread today.\" There is no score and no limit on tries, and one tap takes the screw back out." }
+  - { zh: 同一座小鎮先用 Blender 畫了七種樣子，現在能玩的是白紙和夜燈兩種。玩到一半也能換，時間和螺絲都留在原地。, en: "The same town was first drawn in Blender in seven styles. Two of them can be played now, white paper and night lanterns. You can switch in the middle of a try, and the time and the screw stay where they are." }
+  - { zh: 模型由 Blender 腳本做，聲音由程式合成。沒有下載或買來的素材，也沒有用 AI 生成的圖片或聲音。, en: "Blender scripts build the models, and code makes the sounds. No art or sound was downloaded, bought or made by an image or sound model." }
+  - { zh: 可以用手指、滑鼠或鍵盤玩，有中文和英文。, en: "It plays with a finger, a mouse or the keys, in Chinese or English." }
+code:
+  file: src/rules/answers.ts
+  lang: ts
+  text: |
+    const { crash } = play(town, accident);
+    if (!crash) return ['nothing crashes'];
+    if (found.length === 0) return ['nothing saves the town'];
+    const obvious = crash.parts
+      .filter((part) => found.some((answer) => answer.part === part))
+      .map((part) => `stopping ${part} saves the town, and ${part} is in the crash`);
+  note: { zh: 檢查一場意外公不公平的幾行。沒有出事、怎麼放都救不了，或是鎖住出事的零件就能救，都不能當題目。, en: "Some of the lines that check whether an accident is a fair puzzle. It is not one if nothing crashes, if no screw can save the town, or if stopping one of the parts in the crash is enough." }
+cover: { tone: dark }
+clip:
+  file: ../../assets/clips/one-screw.webp
+  still: ../../assets/clips/one-screw.png
+  zh: 救回第一場意外的一次完整過程，由程式操作，圓點是手指的位置。電車和麵粉車相撞，把時間轉回去，鎖住橋，大家都到了。會看到第一場的答案。
+  en: "The first accident, from the crash to the save, so it gives that answer away. A script plays, and the dot is its finger. The words on the screen are in Chinese."
+images:
+  - file: ../../assets/shots/one-screw-crash.png
+    fileEn: ../../assets/shots/one-screw-crash-en.png
+    zh: 白紙，在手機上。第一場意外，電車和麵粉車撞在一起。
+    en: White paper, on a phone. The first accident, where the tram and the flour cart crash.
+  - file: ../../assets/shots/one-screw-choose.png
+    fileEn: ../../assets/shots/one-screw-choose-en.png
+    zh: 夜燈，在手機上。時間轉回來了，七個零件都露出螺絲孔，選一個鎖住。
+    en: Night lanterns, on a phone. Time is turned back, all seven parts show a screw hole, and you pick one to stop.
+  - file: ../../assets/shots/one-screw-saved.png
+    fileEn: ../../assets/shots/one-screw-saved-en.png
+    zh: 白紙，在手機上。螺絲鎖住了橋，這次大家都到了。
+    en: White paper, on a phone. The screw holds the bridge, and this time everyone arrives.
+  - file: ../../assets/shots/one-screw-white-paper.png
+    fileEn: ../../assets/shots/one-screw-white-paper-en.png
+    zh: 白紙，在電腦上。扇子是時間，一折一秒，紅色的地方是出事的那一秒。
+    en: White paper, on a computer. The fan is the time, one pleat for each second, and the red mark is the second of the crash.
+  - file: ../../assets/shots/one-screw-night-lanterns.png
+    fileEn: ../../assets/shots/one-screw-night-lanterns-en.png
+    zh: 夜燈，在電腦上。同一座小鎮、同一場意外，換成晚上的港口。
+    en: Night lanterns, on a computer. The same town and the same accident, now in a harbour at night.
