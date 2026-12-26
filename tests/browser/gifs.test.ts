@@ -50,7 +50,7 @@ for (const slug of WITH_A_GIF) test(`${slug} loads its GIF only near the screen,
 })
 
 test('the works with moving pictures play them on their own page', () => {
-  for (const slug of ['ai-coding-crash-course', 'block-breaker', 'datingapp', 'glitch-garden', 'iae', 'kinder-track', 'laser-defender', 'ledgerly', 'nonnai', 'screwman', 'zombier']) assert.ok(WITH_A_GIF.includes(slug), slug)
+  for (const slug of ['ai-coding-crash-course', 'block-breaker', 'datingapp', 'glitch-garden', 'iae', 'kinder-track', 'laser-defender', 'ledgerly', 'nonnai', 'one-screw', 'screwman', 'zombier']) assert.ok(WITH_A_GIF.includes(slug), slug)
 })
 
 test('a work with two clips plays both', async (t) => {

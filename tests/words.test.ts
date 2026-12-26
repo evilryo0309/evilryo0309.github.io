@@ -23,7 +23,7 @@ test('a work made years ago and remade in 2026 stands at the year it was first m
   }
 })
 
-const IN_CHINESE = ['block-breaker', 'datingapp', 'first-steps-in-unity', 'glitch-garden', 'kinder-track', 'laser-defender', 'ledgerly', 'linux-kernel-support', 'nonnai', 'screwman', 'socktuto', 'zombier']
+const IN_CHINESE = ['block-breaker', 'datingapp', 'first-steps-in-unity', 'glitch-garden', 'kinder-track', 'laser-defender', 'ledgerly', 'linux-kernel-support', 'nonnai', 'one-screw', 'screwman', 'socktuto', 'zombier']
 interface Picture extends Both { file: string; fileEn?: string }
 
 test('the English caption says so when a picture or a clip is in Chinese', () => {
@@ -36,7 +36,7 @@ test('the English caption says so when a picture or a clip is in Chinese', () =>
   assert.deepEqual(silent, [])
 })
 
-const WITH_AN_ENGLISH_MODE = ['block-breaker', 'first-steps-in-unity', 'glitch-garden', 'kinder-track', 'laser-defender', 'ledgerly', 'nonnai', 'screwman', 'zombier']
+const WITH_AN_ENGLISH_MODE = ['block-breaker', 'first-steps-in-unity', 'glitch-garden', 'kinder-track', 'laser-defender', 'ledgerly', 'nonnai', 'one-screw', 'screwman', 'zombier']
 const TALKS_IN_CHINESE = ['ledgerly-claude.png']
 
 test('a still of an app that speaks English shows it in English on the English page', () => {
@@ -124,4 +124,18 @@ test('the Linux kernel summary gives the unit of its longest support', () => {
 test('Laser Defender shows the aimed shot as its game fires it now, at the pace of the field', () => {
   const { text } = work('laser-defender').code as { text: string }
   assert.equal(text.trimEnd().split('\n').at(-1), 'Shoot(shooter, lean, AimedSpeed * Field.AimedPace, true, What.AimedBolt, log);')
+})
+
+test('One Screw is a highlight that opens in the language of the page, and says that agents wrote the code', () => {
+  const { highlight, repo, built, ...rest } = work('one-screw')
+  assert.deepEqual([highlight, repo], [true, 'https://github.com/evilryo0309/one-screw'])
+  assert.deepEqual(plays(rest as Parameters<typeof plays>[0]), [{ zh: '/demos/one-screw/', en: '/demos/one-screw/?lang=en' }])
+  assert.ok((built as Both[]).some(({ zh, en }) => /agent 寫/.test(zh) && /agents wrote/.test(en)))
+})
+
+test('One Screw shows both of its looks, on a phone and on a computer', () => {
+  const { images } = work('one-screw') as unknown as { images: Both[] }
+  for (const [look, device] of [['White paper', 'phone'], ['White paper', 'computer'], ['Night lanterns', 'phone'], ['Night lanterns', 'computer']] as const) {
+    assert.ok(images.some(({ en }) => en.includes(look) && en.includes(device)), `${look} on a ${device}`)
+  }
 })
