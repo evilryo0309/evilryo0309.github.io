@@ -23,7 +23,7 @@ test('a work made years ago and remade in 2026 stands at the year it was first m
   }
 })
 
-const IN_CHINESE = ['block-breaker', 'datingapp', 'first-steps-in-unity', 'glitch-garden', 'kinder-track', 'laser-defender', 'ledgerly', 'linux-kernel-support', 'nonnai', 'one-screw', 'screwman', 'socktuto', 'zombier']
+const IN_CHINESE = ['block-breaker', 'datingapp', 'first-steps-in-unity', 'glitch-garden', 'kinder-track', 'laser-defender', 'ledgerly', 'linux-kernel-support', 'nonnai', 'one-screw', 'screwman', 'socktuto', 'three-shops', 'zombier']
 interface Picture extends Both { file: string; fileEn?: string }
 
 test('the English caption says so when a picture or a clip is in Chinese', () => {
@@ -36,7 +36,7 @@ test('the English caption says so when a picture or a clip is in Chinese', () =>
   assert.deepEqual(silent, [])
 })
 
-const WITH_AN_ENGLISH_MODE = ['block-breaker', 'first-steps-in-unity', 'glitch-garden', 'kinder-track', 'laser-defender', 'ledgerly', 'nonnai', 'one-screw', 'screwman', 'zombier']
+const WITH_AN_ENGLISH_MODE = ['block-breaker', 'first-steps-in-unity', 'glitch-garden', 'kinder-track', 'laser-defender', 'ledgerly', 'nonnai', 'one-screw', 'screwman', 'three-shops', 'zombier']
 const TALKS_IN_CHINESE = ['ledgerly-claude.png']
 
 test('a still of an app that speaks English shows it in English on the English page', () => {
@@ -138,4 +138,22 @@ test('One Screw shows both of its looks, on a phone and on a computer', () => {
   for (const [look, device] of [['White paper', 'phone'], ['White paper', 'computer'], ['Night lanterns', 'phone'], ['Night lanterns', 'computer']] as const) {
     assert.ok(images.some(({ en }) => en.includes(look) && en.includes(device)), `${look} on a ${device}`)
   }
+})
+
+test('Three Shops is listed, not a highlight, and links its result page and its source in both languages', () => {
+  const { highlight, repo, zh, en, demo } = work('three-shops')
+  assert.deepEqual({ highlight, repo, demo }, { highlight: undefined, repo: 'https://github.com/evilryo0309/three-shops', demo: undefined })
+  for (const said of [zh, en]) assert.match(said, /\[[^\]]+\]\(\/three-shops\/\)/)
+})
+
+test('Three Shops says that the result is too close to call, and that this does not make the three equal', () => {
+  const { zh, en, learned } = work('three-shops') as unknown as Both & { learned: Both[] }
+  assert.match(zh, /分不出來/)
+  assert.match(en, /too close to call/)
+  assert.ok(learned.some(({ zh, en }) => /不等於三種一樣好/.test(zh) && /does not mean that the three are equal/.test(en)))
+})
+
+test('Three Shops shows its result page on a phone and on a computer', () => {
+  const { images } = work('three-shops') as unknown as { images: Both[] }
+  assert.deepEqual(images.map(({ en }) => en.match(/phone|computer/)?.[0]), ['phone', 'computer'])
 })

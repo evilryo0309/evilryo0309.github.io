@@ -62,9 +62,9 @@ const image = absolute(picture ? sharePicture(here) : '/share.png')
           viewTransition.ready.catch(() => {})
           viewTransition.skipTransition()
         })
-        // A game page has no @view-transition rule, so Chrome rejects the page turn there, and Unity's loader takes that as its own failure.
+        // A game page and the result page of Three Shops have no @view-transition rule, so Chrome rejects the page turn there, and Unity's loader takes that as its own failure.
         addEventListener('pageswap', ({ viewTransition, activation }) => {
-          if (!viewTransition || !activation?.entry.url || !new URL(activation.entry.url).pathname.startsWith('/demos/')) return
+          if (!viewTransition || !activation?.entry.url || !/^\/(demos|three-shops)\//.test(new URL(activation.entry.url).pathname)) return
           viewTransition.ready.catch(() => {})
           viewTransition.skipTransition()
         })

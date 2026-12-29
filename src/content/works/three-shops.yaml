@@ -1,0 +1,23 @@
+name: Three Shops
+date: 2026-12-28
+visibility: public
+repo: https://github.com/evilryo0309/three-shops
+stack: [TypeScript, Node.js, SQLite]
+zh: 同一家編出來的小網路商店，用三種方式蓋出來，再請寫程式的 AI agent 在每一種店做同樣的三個修改需求。改得對不對，由它看不到的測試判定。一共試了 81 次，三種店的結果太接近，分不出來。這是一次小規模的先導測試。[看結果頁](/three-shops/)。
+en: The same small made-up online shop, built three ways. An AI coding agent got the same three change requests in each, and tests it never saw judged the result. After 81 tries, the three came out too close to call. It is a small pilot. [See the result page](/three-shops/).
+built:
+  - { zh: 第一種是一個程式配一個資料庫。第二種照工作拆成五個服務，各有自己的資料庫。第三種也是五個服務，不過照資料表來拆，共用一個資料庫，還放進四個常見的錯。, en: "The first shop is one program with one database. The second is five services, one for each job, each with its own database. The third is also five services, but cut along the data tables, on one shared database, with four common mistakes." }
+  - { zh: 每一種店都由不同的 agent 蓋了三次。每個需求在每次蓋出來的店裡各試三次，所以每一種店試了 27 次。, en: "Separate agents built each kind of shop three times. Each request was tried three times in each build, so each kind of shop got 27 tries." }
+  - { zh: 成功的次數是 27、27 和 25 次。試一次大約花 0.48、0.51 和 0.50 美元。, en: "Of those 27 tries, 27, 27 and 25 worked. A typical try cost US$ 0.48, 0.51 and 0.50." }
+  - { zh: 差距要多大才繼續做，第一次嘗試以前就定好了。沒有一項差到那麼多，所以停在這裡，原本 270 次的完整實驗沒有做。, en: "How large a gap had to be to go on was fixed before the first try. No gap was that large, so it stopped there, and the full run of 270 tries did not take place." }
+learned:
+  - { zh: 分不出來，不等於三種一樣好。這裡只試了三個需求，每個都要動到店裡好幾項工作。只動到一項的需求、更大的店和別的模型，都沒有試。, en: "Too close to call does not mean that the three are equal. Only three requests were tried, and each needs several jobs of the shop. Requests that need only one job, a bigger shop and other models were not tried." }
+images:
+  - file: ../../assets/shots/three-shops-phone.png
+    fileEn: ../../assets/shots/three-shops-phone-en.png
+    zh: 結果頁，在手機上。最上面就寫了三種店的數字。
+    en: The result page, on a phone. The numbers of all three shops are near the top.
+  - file: ../../assets/shots/three-shops-wide.png
+    fileEn: ../../assets/shots/three-shops-wide-en.png
+    zh: 結果頁，在電腦上。一棟房子是一個程式，一扇窗是店裡的一個部分，一個圓筒是一個資料庫。
+    en: The result page, on a computer. A house is a program, a window is a part of the shop, and a drum is a database.

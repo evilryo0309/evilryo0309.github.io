@@ -77,6 +77,12 @@ test('a link to a demo is not looked for in the build, because another repo serv
   assert.deepEqual(after('work/open/index.html', (h) => h + '<a href="/demos-old/">x</a>'), ['work/open/index.html points at /demos-old/, which was not built'])
 })
 
+test('a link to the result page of Three Shops is not looked for in the build, because another repo serves /three-shops/', () => {
+  const linked = (href: string) => after('work/open/index.html', (h) => h + `<a href="${href}">x</a>`)
+  assert.deepEqual(linked('/three-shops/'), [])
+  for (const gone of ['/three-shopsx/', '/three-shops-old/', '/work/three-shops/', '/three-shop/']) assert.deepEqual(linked(gone), [`work/open/index.html points at ${gone}, which was not built`])
+})
+
 test('a work, an article or a case page without a share picture of its own is reported', () => {
   const site = (card: string) => new Map([
     ['index.html', '<meta property="og:image" content="https://evilryo0309.github.io/share.png">'],
