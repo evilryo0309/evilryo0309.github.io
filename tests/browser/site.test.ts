@@ -331,6 +331,18 @@ test('a game opens from its work page each time the same visitor follows the lin
   })
 })
 
+test('the result page of Three Shops opens from its work page and logs no error', async (t) => {
+  for (const size of [DESKTOP, PHONE]) await t.test(`${size.width}px`, async () => {
+    const { page, errors, close } = await open('/work/three-shops/', { size })
+    await page.route('**/three-shops/', (route) => new URL(route.request().url()).pathname === '/three-shops/' ? route.fulfill({ contentType: 'text/html', body: `${GAME}<link rel="icon" href="data:,">` }) : route.continue())
+    await page.locator('.work-say a[href="/three-shops/"]:visible').click()
+    await page.waitForURL(`${origin}/three-shops/`)
+    await page.waitForFunction(() => document.title !== 'loading')
+    assert.deepEqual({ title: await page.title(), errors }, { title: 'open', errors: [] })
+    await close()
+  })
+})
+
 test('the title and the start of the text show on every detail page without scrolling', async (t) => {
   for (const size of [DESKTOP, PHONE]) await t.test(`${size.width}px`, async () => {
     const { page, close } = await open('/', { size })
