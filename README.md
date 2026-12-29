@@ -43,7 +43,7 @@ en: One line saying what it is.
 
 `zh`、`en` 和其他文字欄位可以寫 `[字](網址)` 的連結。連到這個網站自己的檔案時從 `/` 寫起，例如 `[shader](/shaders/)`。不要寫完整的網址，那樣在上線前和本機預覽時打不開，`npm test` 會擋下來。
 
-`/demos/` 底下是 [demos](https://github.com/evilryo0309/demos) 那個 repo 發布的，不在這裡的 build 裡，所以 build 不檢查那些連結，本機預覽時也打不開。demo 上線以後，才把連結寫進作品。
+`/demos/` 底下是 [demos](https://github.com/evilryo0309/demos) 那個 repo 發布的，不在這裡的 build 裡，所以 build 不檢查那些連結，本機預覽時也打不開。demo 上線以後，才把連結寫進作品。`/three-shops/` 也一樣，它是 [three-shops](https://github.com/evilryo0309/three-shops) 那個 repo 發布的結果頁。
 
 ## 加一篇文章或案例頁
 

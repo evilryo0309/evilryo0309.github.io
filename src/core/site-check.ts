@@ -5,8 +5,8 @@ export interface ShownWork { slug: string; name: string; visibility: Visibility;
 
 const HOME = 'index.html'
 const ORIGIN = 'https://evilryo0309.github.io'
-/** Another repo publishes the demos under this site's address, so they are never in this build. */
-const DEMOS = '/demos/'
+/** Other repos publish these under this site's address, so they are never in this build. */
+const PUBLISHED_ELSEWHERE = ['/demos/', '/three-shops/']
 const EMAIL = /mailto:|[\w.+-]+@[\w-]+(\.[\w-]+)*\.[a-z]{2,}/i
 const pageOf = (slug: string) => `work/${slug}/index.html`
 
@@ -15,7 +15,7 @@ function targets(html: string): string[] {
   const sets = [...html.matchAll(/\ssrcset="([^"]*)"/g)].flatMap((m) => m[1]!.split(',').map((s) => s.trim().split(/\s+/)[0]!))
   return [...single, ...sets]
     .filter((url) => /^(\/(?!\/)|\.)/.test(url) || url.startsWith(`${ORIGIN}/`))
-    .filter((url) => !url.replace(ORIGIN, '').startsWith(DEMOS))
+    .filter((url) => !PUBLISHED_ELSEWHERE.some((path) => url.replace(ORIGIN, '').startsWith(path)))
 }
 
 function fileFor(url: string, page: string): string {
